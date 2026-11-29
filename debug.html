@@ -228,7 +228,13 @@ var WORLD_TOP = -1100;
   };
   var HERO_ORDER = ['naiwa', 'naipi', 'naima'];
   function heroDef(id) { return HERO_DEFS[id] || HERO_DEFS.naiwa; }
+  // 调试台开着时：角色 / 武器 / 技能 / 敌人 / 穿搭 一律视为已解锁，不走关卡解锁机制
+  function debugAllUnlocked() {
+    try { return typeof debugWanted === 'function' && debugWanted(); } catch (e) { return false; }
+  }
+
   function heroUnlocked(id) {
+    if (debugAllUnlocked()) return true;
     if (!SAVE) return id === 'naiwa';
     if (SAVE.unlocked.heroes && SAVE.unlocked.heroes.indexOf(id) >= 0) return true;
     var df = HERO_DEFS[id];
@@ -1228,6 +1234,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       : ((SAVE && SAVE.progress && SAVE.progress.stage) ? Math.max(1, SAVE.progress.stage | 0) : 1);
     run.mode = mode || '';                 // 'dummy' = 训练木桩，不计分不掉落
     run.unlocked = ['grunt', 'wizard'];
+    // 调试台：所有敌人直接进池，不看关卡解锁
+    if (debugAllUnlocked()) {
+      for (var dk in ENEMY_TYPES) {
+        if (!Object.prototype.hasOwnProperty.call(ENEMY_TYPES, dk)) continue;
+        if (run.unlocked.indexOf(dk) < 0) run.unlocked.push(dk);
+      }
+    }
     run.stageNew = [];
     run.gateSeen = {};
     run.usedElites = [];
@@ -1322,7 +1335,10 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     diaper: 0, bikini: 0
   };
   // 每个角色能穿哪些（简化：全部通用，尿布/比基尼按角色给）
-  function outfitOwned(k) { return !!(SAVE && (SAVE.unlocked.outfits || []).indexOf(k) >= 0); }
+  function outfitOwned(k) {
+    if (debugAllUnlocked()) return true;      // 测试台：穿搭全解锁
+    return !!(SAVE && (SAVE.unlocked.outfits || []).indexOf(k) >= 0);
+  }
   function outfitList() { return Object.keys(OUTFIT_INFO); }
   // 买穿搭
   function buyOutfit(k) {
@@ -2054,8 +2070,16 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return list[list.length - 1];
   }
 
-  // 掉落池：按存档里已解锁的武器（D4）
+  // 掉落池：按存档里已解锁的武器（D4）；调试台开着时全给
   function weaponKeys() {
+    if (debugAllUnlocked()) {
+      var allW = [];
+      for (var ak in WEAPONS) {
+        if (!Object.prototype.hasOwnProperty.call(WEAPONS, ak)) continue;
+        if (!WEAPONS[ak].heroOnly) allW.push(ak);   // 专属武器仍不进通用掉落
+      }
+      return allW;
+    }
     if (!SAVE) return ['sword', 'wand'];
     var owned = SAVE.unlocked.weapons || [];
     var out = [];
@@ -2067,8 +2091,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (!out.length) out = ['sword', 'wand'];
     return out;
   }
-  // 超技能掉落池（D4）
+  // 超技能掉落池（D4）；调试台开着时全给
   function superKeys() {
+    if (debugAllUnlocked()) return Object.keys(SUPER_SKILLS);
     if (!SAVE) return ['moonlight', 'cage'];
     var owned = SAVE.unlocked.supers || [];
     var out = [];
@@ -8794,7 +8819,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     var btype;
     if (st === 1) btype = 'duduboss';          // 第 1 关固定肌肉肥嘟嘟
     else {
-      var ownedB = (SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : [];
+      var ownedB = debugAllUnlocked() ? Object.keys(ENEMY_TYPES)
+        : ((SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : []);
       // 正式大 BOSS 池：优先用已解锁的「大 BOSS 档」
       var cand = [];
       for (var bi = 0; bi < ENEMY_BIGBOSS_POOL.length; bi++) {
@@ -8897,6 +8923,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         if (run.unlocked.indexOf(ek) < 0) run.unlocked.push(ek);
       }
     }
+    // 调试台：全敌人进池
+    if (debugAllUnlocked()) {
+      for (var dk2 in ENEMY_TYPES) {
+        if (!Object.prototype.hasOwnProperty.call(ENEMY_TYPES, dk2)) continue;
+        if (run.unlocked.indexOf(dk2) < 0) run.unlocked.push(dk2);
+      }
+    }
   }
 
   // 通关后解锁敌人：1 普通 + 1 精英 + 1 大 BOSS（第 2/5/8… 关）
@@ -8963,8 +8996,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (!run.usedElites) run.usedElites = [];
     var st = run.stage || 1;
     if (st === 1) return 'druid';
-    // D4：已解锁的精英里随机
-    var owned = (SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : ELITE_ORDER;
+    // D4：已解锁的精英里随机；调试台全开
+    var owned = debugAllUnlocked() ? Object.keys(ENEMY_TYPES)
+      : ((SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : ELITE_ORDER);
     var cand = ELITE_ORDER.filter(function (t) {
       return owned.indexOf(t) >= 0 && run.usedElites.indexOf(t) < 0;
     });
@@ -9050,8 +9084,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (R.bossType && R.bossType !== 'grunt' && (R.bossType === 'boss' || ENEMY_TYPES[R.bossType])) return R.bossType;
     // 第 1 关第 1 只小 Boss 固定牛来妈妈
     if ((run.stage || 1) === 1 && (run.miniKilled || 0) === 0) return 'boss';
-    // D4：已解锁的普通怪可以当小 BOSS（策划兜底规则）
-    var owned = (SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : [];
+    // D4：已解锁的普通怪可以当小 BOSS（策划兜底规则）；调试台全开
+    var owned = debugAllUnlocked() ? Object.keys(ENEMY_TYPES)
+      : ((SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : []);
     var formal = owned.filter(function (k) {
       return (k === 'boss' || k === 'duduboss' || k === 'mini' || k === 'meimo') && ENEMY_TYPES[k];
     });
@@ -15591,6 +15626,39 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     try { if ($('dbg-weapon')) $('dbg-weapon').value = df.weaponA; } catch (e) {  }
   }
 
+  // 调试台：一键全解锁（角色 / 武器 / 技能 / 敌人 / 穿搭）
+  function dbgUnlockAll() {
+    if (!SAVE) return;
+    var ids;
+    for (ids = 0; ids < HERO_ORDER.length; ids++) {
+      if (SAVE.unlocked.heroes.indexOf(HERO_ORDER[ids]) < 0) SAVE.unlocked.heroes.push(HERO_ORDER[ids]);
+    }
+    for (ids in WEAPONS) {
+      if (!Object.prototype.hasOwnProperty.call(WEAPONS, ids)) continue;
+      if (SAVE.unlocked.weapons.indexOf(ids) < 0) SAVE.unlocked.weapons.push(ids);
+    }
+    for (ids in SUPER_SKILLS) {
+      if (!Object.prototype.hasOwnProperty.call(SUPER_SKILLS, ids)) continue;
+      if (SAVE.unlocked.supers.indexOf(ids) < 0) SAVE.unlocked.supers.push(ids);
+    }
+    for (ids in ENEMY_TYPES) {
+      if (!Object.prototype.hasOwnProperty.call(ENEMY_TYPES, ids)) continue;
+      if (SAVE.unlocked.enemies.indexOf(ids) < 0) SAVE.unlocked.enemies.push(ids);
+      if (SAVE.unlocked.bestiary.indexOf(ids) < 0) SAVE.unlocked.bestiary.push(ids);
+    }
+    for (ids in OUTFIT_INFO) {
+      if (!Object.prototype.hasOwnProperty.call(OUTFIT_INFO, ids)) continue;
+      if (SAVE.unlocked.outfits.indexOf(ids) < 0) SAVE.unlocked.outfits.push(ids);
+    }
+    // 一次性解锁所有关卡（出征门里能直接挑）
+    var maxS = Math.max(SAVE.progress.stage | 0, 1);
+    for (var s = 1; s <= maxS; s++) {
+      if (SAVE.progress.clearedStages.indexOf(s) < 0) SAVE.progress.clearedStages.push(s);
+    }
+    writeSave();
+    say('调试：全部解锁（角色 / 武器 / 技能 / 敌人 / 穿搭）', '#9dffb0', 2.4);
+  }
+
   function buildDebugPanel() {    if (!debugWanted()) return;
     DEBUG.on = true;
     var css = 'position:fixed;left:8px;top:8px;width:286px;max-height:94vh;overflow-y:auto;z-index:99999;' +
@@ -15610,7 +15678,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       '<div style="' + row + '"><select id="dbg-hero" style="' + sel + '">' +
       HERO_ORDER.map(function (k) { return '<option value="' + k + '">' + HERO_DEFS[k].name + '（' + WEAPONS[HERO_DEFS[k].weaponA].name + '）</option>'; }).join('') +
       '</select>' +
-      '<button id="dbg-hero-set" style="' + btn + '">切换</button></div>';
+      '<button id="dbg-hero-set" style="' + btn + '">切换</button></div>' +
+      '<div style="' + row + '"><button id="dbg-unlock-all" style="' + btn + '">一键全解锁（角色/武器/技能/敌人/穿搭）</button></div>';
 
     h += '<div style="color:#8fe3ff;margin-top:6px">武器</div>' +
       '<div style="' + row + '"><select id="dbg-weapon" style="' + sel + '">' + dbgOpts(WEAPONS, function (w) { return w.name; }) + '</select>' +
@@ -15728,6 +15797,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       else { box.style.left = 'auto'; box.style.right = '8px'; }
     };
     $('dbg-hero-set').onclick = function () { dbgSwitchHero($('dbg-hero').value); };
+    $('dbg-unlock-all').onclick = function () { dbgUnlockAll(); };
     $('dbg-weapon-set').onclick = function () { equipWeapon($('dbg-weapon').value); say('装上 ' + WEAPONS[$('dbg-weapon').value].name, '#ffe98a', 1.2); };
     var doSpawn = function (n) {
       var t = $('dbg-enemy').value;
