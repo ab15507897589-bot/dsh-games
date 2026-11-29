@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
 <title>奶蛙闯野记：牛来大作战</title>
 <style>html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}</style></head><body><canvas id="game" tabindex="0"></canvas>
-<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"奶蛙闯野记：牛来大作战","rules":{"hp":100,"kiMax":100,"runSpeed":380,"jumpPower":900,"gravity":2100,"startWeapon":"","startSuper":"","startStatus":"","summonType":"","bossType":"","superCd":22,"superCost":60,"miniHpBase":560,"bigHpBase":1700,"runMul":1.42,"ramCd":3,"fatReflect":0.3,"diveRadius":120,"comboHits":4,"comboWindow":0.46,"attackDamage":10,"skill1Cost":40,"skill1Cd":6,"skill1Damage":34,"skill1Radius":150,"skill1Dur":1.2,"skill2Cost":45,"skill2Cd":6,"skill2Damage":52,"skill2Speed":760,"dodgeCd":1.1,"dodgeTime":0.2,"dodgeSpeed":620,"kiGainHit":4,"kiGainKill":10,"kiRegen":1.1,"enemyDamage":12,"chargerSpeed":520,"bossHp":320,"bossDamage":18,"healAmount":20,"kiAmount":30,"levelLength":30000,"levelStep":2000,"levelLengthCap":40000,"campCount":12,"miniCount":2,"eliteIdleSpawn":25,"eliteStatusChance":0.3,"bossSummonDmg":12,"reviveHp":0.4,"debugTool":0,"debugPortrait":0,"debugLandscape":0,"maxParticles":220,"stages":3,"dashCd":0.6,"dashTime":0.2,"dashSpeed":980,"dashAtkMul":2.2,"diveMul":1.8,"diveSpeed":1150,"miniBossHp":220,"healChance":0.45,"healSelf":14},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"pickup":{"tile":false,"custom":false},"boss":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","pickup":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHbG93aW5nIHBhcGVyIGxhbnRlcm4uIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIFNvZnQgZ2xvdyAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNDIiIHI9Ijg0IiBmaWxsPSIjZmZkNjZiIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQyIiByPSI2MCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBIYW5naW5nIHN0cmluZyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iMTYiIHgyPSIxMjgiIHkyPSI0NiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9wIGNhcCAtLT4KICA8cmVjdCB4PSI5MiIgeT0iNDQiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBSaWJzIC0tPgogIDxwYXRoIGQ9Ik0xMTIgNjBjMCA0MiAxNiA2OCAxNiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNMTQ0IDYwYzAgNDItMTYgNjgtMTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGEyYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTEyOCA2MHY5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIExhbnRlcm4gYm9keSAtLT4KICA8cGF0aCBkPSJNODggNjJjMCA1NCAxOCA4NCA0MCA4NHM0MC0zMCA0MC04NGMwLTYtOC0xMi0yMC0xMmgtNDBjLTEyIDAtMjAgNi0yMCAxMnoiIGZpbGw9IiNmZmM5NGQiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTTg4IDY2aDgwIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkyIDE0NmMwIDggOCAxMiAxNCAxMmg0NGM2IDAgMTQtNCAxNC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQm90dG9tIGNhcCAtLT4KICA8cmVjdCB4PSI5NCIgeT0iMTUwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gVGFzc2VsIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxNjYiIHgyPSIxMjgiIHkyPSIxOTIiIHN0cm9rZT0iI2U4NWQzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE5MmM0IDEyIDEyIDEyIDE2IDB6IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gSW5uZXIgZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTE2IiByeD0iMjIiIHJ5PSIzMCIgZmlsbD0iI2ZmZjNjNCIgb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=","boss":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIueJm+adpeWkp+eOiyI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIxMDgiIGZpbGw9ImhzbCgzMzMgNjAlIDYyJSkiIHN0cm9rZT0iaHNsKDMzMyA0NSUgMjglKSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI5MiIgZmlsbD0iaHNsKDMzMyA0NSUgMjIlKSI+54mbPC90ZXh0Pjwvc3ZnPgo="}};</script>
+<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"奶蛙闯野记：牛来大作战","rules":{"hp":100,"kiMax":100,"runSpeed":380,"jumpPower":900,"gravity":2100,"startWeapon":"","startSuper":"","startStatus":"","summonType":"","bossType":"","superCd":22,"superCost":60,"miniHpBase":560,"bigHpBase":1700,"runMul":1.42,"ramCd":3,"fatReflect":0.3,"diveRadius":120,"comboHits":4,"comboWindow":0.46,"attackDamage":10,"skill1Cost":40,"skill1Cd":6,"skill1Damage":34,"skill1Radius":150,"skill1Dur":1.2,"skill2Cost":45,"skill2Cd":6,"skill2Damage":52,"skill2Speed":760,"dodgeCd":1.1,"dodgeTime":0.2,"dodgeSpeed":620,"kiGainHit":4,"kiGainKill":10,"kiRegen":1.1,"enemyDamage":12,"chargerSpeed":520,"bossHp":320,"bossDamage":18,"healAmount":20,"kiAmount":30,"levelLength":30000,"levelStep":2000,"levelLengthCap":40000,"campCount":12,"miniCount":2,"eliteIdleSpawn":25,"eliteStatusChance":0.3,"bossSummonDmg":12,"reviveHp":0.4,"debugTool":0,"debugPortrait":0,"debugLandscape":0,"skipUi":0,"autoDieAfter":0,"forceHero":"","maxParticles":220,"stages":3,"dashCd":0.6,"dashTime":0.2,"dashSpeed":980,"dashAtkMul":2.2,"diveMul":1.8,"diveSpeed":1150,"miniBossHp":220,"healChance":0.45,"healSelf":14},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"pickup":{"tile":false,"custom":false},"boss":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","pickup":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHbG93aW5nIHBhcGVyIGxhbnRlcm4uIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIFNvZnQgZ2xvdyAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNDIiIHI9Ijg0IiBmaWxsPSIjZmZkNjZiIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQyIiByPSI2MCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBIYW5naW5nIHN0cmluZyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iMTYiIHgyPSIxMjgiIHkyPSI0NiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9wIGNhcCAtLT4KICA8cmVjdCB4PSI5MiIgeT0iNDQiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBSaWJzIC0tPgogIDxwYXRoIGQ9Ik0xMTIgNjBjMCA0MiAxNiA2OCAxNiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNMTQ0IDYwYzAgNDItMTYgNjgtMTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGEyYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTEyOCA2MHY5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIExhbnRlcm4gYm9keSAtLT4KICA8cGF0aCBkPSJNODggNjJjMCA1NCAxOCA4NCA0MCA4NHM0MC0zMCA0MC04NGMwLTYtOC0xMi0yMC0xMmgtNDBjLTEyIDAtMjAgNi0yMCAxMnoiIGZpbGw9IiNmZmM5NGQiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTTg4IDY2aDgwIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkyIDE0NmMwIDggOCAxMiAxNCAxMmg0NGM2IDAgMTQtNCAxNC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQm90dG9tIGNhcCAtLT4KICA8cmVjdCB4PSI5NCIgeT0iMTUwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gVGFzc2VsIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxNjYiIHgyPSIxMjgiIHkyPSIxOTIiIHN0cm9rZT0iI2U4NWQzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE5MmM0IDEyIDEyIDEyIDE2IDB6IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gSW5uZXIgZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTE2IiByeD0iMjIiIHJ5PSIzMCIgZmlsbD0iI2ZmZjNjNCIgb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=","boss":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIueJm+adpeWkp+eOiyI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIxMDgiIGZpbGw9ImhzbCgzMzMgNjAlIDYyJSkiIHN0cm9rZT0iaHNsKDMzMyA0NSUgMjglKSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI5MiIgZmlsbD0iaHNsKDMzMyA0NSUgMjIlKSI+54mbPC90ZXh0Pjwvc3ZnPgo="}};</script>
 <script>
 (function () {
   'use strict';
@@ -28,6 +28,7 @@
     levelLength: 30000, levelStep: 2000, levelLengthCap: 40000,
     campCount: 12, miniCount: 2, eliteIdleSpawn: 25, eliteStatusChance: 0.3,
     bossSummonDmg: 12, reviveHp: 0.4, debugTool: 0, debugPortrait: 0, debugLandscape: 0,
+    skipUi: 0, autoDieAfter: 0, forceHero: '',
     maxParticles: 220,
     stages: 3, dashCd: 0.6, dashTime: 0.2, dashSpeed: 980,
     dashAtkMul: 2.2, diveMul: 1.8, diveSpeed: 1150, miniBossHp: 220,
@@ -103,30 +104,418 @@ var WORLD_TOP = -1100;
   var newBest = false;
 
   var RECORD_KEY = 'naiwa-niulai/record/v1';
-  var record = loadRecord();
-  // 读取本地最高分记录（沙箱里可能失败，兜底空记录）
-  function loadRecord() {
-    var d = { bestScore: 0, bestCombo: 0, bestStage: 0, unlocked: [], bossKills: 0, tutorialDone: 0 };
+  var SAVE_KEY = 'naiwa-niulai/save/v2';
+  // 兼容层：老代码到处读 record.xxx，这里让它始终等于存档里的统计字段
+  var record = { bestScore: 0, bestCombo: 0, bestStage: 0, unlocked: [], bossKills: 0, tutorialDone: 0 };
+  var SAVE = null;          // 单角色单存档（null = 还没创建角色）
+
+  // 新档骨架：一个存档，一个角色在玩
+  function defaultSave(heroId) {
+    return {
+      v: 2, created: Date.now(), lastPlay: Date.now(),
+      hero: { id: heroId || 'naiwa', outfit: 'default' },
+      progress: { stage: 1, clearedStages: [], bestStage: 0, bestScore: 0, loseStreak: 0 },
+      currency: { milkCoin: 0 },
+      unlocked: {
+        heroes: ['naiwa'], outfits: ['default', 'pajama'],
+        weapons: ['fist'], supers: ['moonlight', 'cage'],
+        bestiary: [],
+        enemies: ['grunt', 'wizard', 'druid', 'boss', 'duduboss'],   // D4：第 1 关的固定名单
+        hub: ['gate', 'wardrobe', 'jar']
+      },
+      heroes: {
+        naiwa: { runs: 0, deaths: 0, bossKills: 0, maxCombo: 0, outfit: 'default', weaponLv: 0 },
+        naipi: { runs: 0, deaths: 0, bossKills: 0, maxCombo: 0, outfit: 'default', weaponLv: 0 },
+        naima: { runs: 0, deaths: 0, bossKills: 0, maxCombo: 0, outfit: 'default', weaponLv: 0 }
+      },
+      stats: { totalRuns: 0, deaths: 0, bossKills: 0, maxCombo: 0, tutorialDone: 0 },
+      hub: { jarLv: 1, wardrobeLv: 1, gateLv: 1 },
+      settings: { music: 1, sfx: 1, shake: 1, particles: 1, quality: 1 }
+    };
+  }
+
+  // record ← 存档统计字段（老代码全部照旧读 record）
+  function syncRecordFromSave() {
+    if (!SAVE) return;
+    record.bestScore = Number(SAVE.progress.bestScore) || 0;
+    record.bestCombo = Number(SAVE.stats.maxCombo) || 0;
+    record.bestStage = Number(SAVE.progress.bestStage) || 0;
+    record.unlocked = Array.isArray(SAVE.unlocked.bestiary) ? SAVE.unlocked.bestiary.slice(0, 40) : [];
+    record.bossKills = Number(SAVE.stats.bossKills) || 0;
+    record.tutorialDone = Number(SAVE.stats.tutorialDone) || 0;
+  }
+  // 存档 ← record（写完立刻落盘）
+  function syncSaveFromRecord() {
+    if (!SAVE) return;
+    SAVE.progress.bestScore = Number(record.bestScore) || 0;
+    SAVE.stats.maxCombo = Number(record.bestCombo) || 0;
+    SAVE.progress.bestStage = Number(record.bestStage) || 0;
+    SAVE.unlocked.bestiary = Array.isArray(record.unlocked) ? record.unlocked.slice(0, 40) : [];
+    SAVE.stats.bossKills = Number(record.bossKills) || 0;
+    SAVE.stats.tutorialDone = Number(record.tutorialDone) || 0;
+  }
+
+  // 读档（沙箱里可能失败，一律兜底为「没有存档」）
+  function loadSave() {
+    var raw2 = null;
+    try { raw2 = window.localStorage.getItem(SAVE_KEY); } catch (e) {  }
+    if (raw2) {
+      try {
+        var o2 = JSON.parse(raw2);
+        if (o2 && typeof o2 === 'object' && o2.v === 2 && o2.hero && o2.progress) {
+          SAVE = o2;
+          // 补齐老档缺字段，别再写一堆 if
+          var d0 = defaultSave(o2.hero.id);
+          for (var k1 in d0) if (SAVE[k1] === undefined) SAVE[k1] = d0[k1];
+          for (var k2 in d0.progress) if (SAVE.progress[k2] === undefined) SAVE.progress[k2] = d0.progress[k2];
+          for (var k3 in d0.settings) if (SAVE.settings[k3] === undefined) SAVE.settings[k3] = d0.settings[k3];
+          if (!SAVE.heroes) SAVE.heroes = d0.heroes;
+          return SAVE;
+        }
+      } catch (e) {  }
+    }
+    // 迁移：旧 record/v1 → 单档，原键备份不删
+    var legacy = null;
     try {
       var raw = window.localStorage.getItem(RECORD_KEY);
-      if (raw) {
-        var o = JSON.parse(raw);
-        if (o && typeof o === 'object') {
-          d.bestScore = Number(o.bestScore) || 0;
-          d.bestCombo = Number(o.bestCombo) || 0;
-          d.bestStage = Number(o.bestStage) || 0;
-          d.unlocked = Array.isArray(o.unlocked) ? o.unlocked.slice(0, 40) : [];
-          d.bossKills = Number(o.bossKills) || 0;
-          d.tutorialDone = Number(o.tutorialDone) || 0;
-        }
-      }
+      if (raw) legacy = JSON.parse(raw);
     } catch (e) {  }
-    return d;
+    if (legacy && typeof legacy === 'object') {
+      SAVE = defaultSave('naiwa');
+      SAVE.progress.bestScore = Number(legacy.bestScore) || 0;
+      SAVE.progress.bestStage = Number(legacy.bestStage) || 0;
+      SAVE.progress.stage = Math.max(1, (Number(legacy.bestStage) || 0) + 1);
+      SAVE.stats.maxCombo = Number(legacy.bestCombo) || 0;
+      SAVE.stats.bossKills = Number(legacy.bossKills) || 0;
+      SAVE.stats.tutorialDone = Number(legacy.tutorialDone) || 0;
+      SAVE.unlocked.bestiary = Array.isArray(legacy.unlocked) ? legacy.unlocked.slice(0, 40) : [];
+      try {
+        var shaped = JSON.stringify(SAVE);
+        window.localStorage.setItem(SAVE_KEY, shaped);
+        window.localStorage.setItem(RECORD_KEY + '-backup', JSON.stringify(legacy));
+        window.localStorage.removeItem(RECORD_KEY);
+      } catch (e) {  }
+      return SAVE;
+    }
+    return null;
   }
-  // 写入本地最高分记录
-  function saveRecord() {
-    try { window.localStorage.setItem(RECORD_KEY, JSON.stringify(record)); } catch (e) {  }
+
+  function writeSave() {
+    if (!SAVE) return;
+    syncSaveFromRecord();
+    SAVE.lastPlay = Date.now();
+    try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); } catch (e) {  }
   }
+  // 旧的写入入口仍然有效（doEndGame 等处调用），转成写新档
+  function saveRecord() { writeSave(); }
+
+  // 应用设置到运行时
+  function applySettings() {
+    if (!SAVE || !SAVE.settings) return;
+    musicOn = !!SAVE.settings.music;
+    sfxOn = !!SAVE.settings.sfx;
+    var pv = Number(SAVE.settings.particles);
+    R.maxParticles = pv === 0 ? 120 : (pv === 2 ? 360 : 220);
+  }
+
+  function hasSave() { return !!(SAVE && SAVE.hero && SAVE.hero.id); }
+
+  // 角色表（体型 / 移速 / 生命 / 初始武器 / 解锁关卡）
+  var HERO_DEFS = {
+    naiwa: { id: 'naiwa', name: '奶蛙', unlockStage: 0, sizeMul: 1, spdMul: 1, hp: 100, weaponA: 'fist', tag: '均衡 · 教学' },
+    naipi: { id: 'naipi', name: '奶皮', unlockStage: 4, sizeMul: 0.8, spdMul: 1.2, hp: 80, weaponA: 'sling', tag: '高机动 · 低容错' },
+    naima: { id: 'naima', name: '奶妈', unlockStage: 7, sizeMul: 1, spdMul: 0.95, hp: 110, weaponA: 'staff', tag: '续航 · 慢速' }
+  };
+  var HERO_ORDER = ['naiwa', 'naipi', 'naima'];
+  function heroDef(id) { return HERO_DEFS[id] || HERO_DEFS.naiwa; }
+  function heroUnlocked(id) {
+    if (!SAVE) return id === 'naiwa';
+    if (SAVE.unlocked.heroes && SAVE.unlocked.heroes.indexOf(id) >= 0) return true;
+    var df = HERO_DEFS[id];
+    return !!df && df.unlockStage === 0;
+  }
+  var curHero = { id: 'naiwa', outfit: 'default' };
+
+  loadSave();
+  if (SAVE) { syncRecordFromSave(); applySettings(); curHero.id = SAVE.hero.id; curHero.outfit = SAVE.hero.outfit || 'default'; }
+
+  /* ===== 开局界面状态（D1）=====
+     phase: title → menu → create → playing → lost → menu
+     settings 是叠在 menu 上的一层，不单独占 phase */
+  var uiT = 0;                       // 界面动画计时（elapsed 只在打关时走，这里要独立的）
+  var slotRects = [];                // HUD 双武器槽的可点击矩形（drawHUD 每帧填）
+  var settingsOpen = false;
+  var createRoll = [];               // 建角页随机出的 3 套穿搭
+  var createOutfit = 'default';
+  var menuSel = 1;                   // 主菜单默认停在「继续游戏」
+
+  function enterMenu() {
+    phase = 'menu';
+    settingsOpen = false;
+    paused = false;
+    menuSel = hasSave() ? 1 : 0;
+    emitPhase();
+  }
+  // 建角：从已解锁穿搭里随机抽 3 套展示
+  function beginCreate() {
+    if (hasSave()) return;           // 一档制：已有存档就不再建
+    phase = 'create';
+    createRoll = rollOutfitShowcase(3);
+    createOutfit = createRoll[0] || 'default';
+    emitPhase();
+  }
+  var OUTFIT_INFO = {
+    default: { name: '默认款', rare: '普通', body: '#f7f3e6' },
+    pajama: { name: '睡衣', rare: '普通', body: '#cbd9ff' },
+    raincoat: { name: '雨衣', rare: '普通', body: '#ffe066' },
+    swim: { name: '泳装', rare: '稀有', body: '#8fe3ff' },
+    cape: { name: '冠军披风', rare: '传说', body: '#ffb84d' },
+    cloak: { name: '牛来斗篷', rare: '传说', body: '#b48cff' },
+    diaper: { name: '尿布款', rare: '普通', body: '#ffffff' },
+    kinder: { name: '幼儿园', rare: '普通', body: '#ffe0a8' },
+    muddy: { name: '泥巴装', rare: '稀有', body: '#b08a5a' },
+    bikini: { name: '比基尼', rare: '普通', body: '#ff8fa8' },
+    nurse: { name: '护士装', rare: '稀有', body: '#eaf6ff' },
+    star: { name: '星尘长裙', rare: '传说', body: '#c9a6ff' }
+  };
+  function outfitName(k) { return (OUTFIT_INFO[k] && OUTFIT_INFO[k].name) || '默认款'; }
+  // 只从「已解锁」里抽，随机展示不是随机生成新衣服
+  function rollOutfitShowcase(n) {
+    var pool2 = (SAVE && SAVE.unlocked.outfits && SAVE.unlocked.outfits.length) ? SAVE.unlocked.outfits.slice() : ['default'];
+    // 打乱
+    for (var i = pool2.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = pool2[i]; pool2[i] = pool2[j]; pool2[j] = t;
+    }
+    var out = pool2.slice(0, Math.min(n, pool2.length));
+    while (out.length < n) out.push('default');
+    return out;
+  }
+  // 确认建角：写档 → 进据点前的第一关
+  function confirmCreate() {
+    if (hasSave()) { enterMenu(); return; }
+    SAVE = defaultSave('naiwa');
+    SAVE.hero.outfit = createOutfit;
+    SAVE.heroes.naiwa.outfit = createOutfit;
+    curHero.id = 'naiwa';
+    curHero.outfit = createOutfit;
+    syncRecordFromSave();
+    writeSave();
+    toast('奶蛙醒来啦 —— 先去据点看看', '#b6ff9d', 2.6);
+    enterHub();
+  }
+  function continueSave() {
+    if (!hasSave()) { beginCreate(); return; }
+    curHero.id = SAVE.hero.id;
+    curHero.outfit = SAVE.hero.outfit || 'default';
+    syncRecordFromSave();
+    enterHub();
+  }
+
+  /* ===== D3 据点 =====
+     一屏横版场景，走位 + 靠近交互点按 J。
+     交互点：出征门 / 衣柜 / 奶罐 / 训练木桩 / 图鉴台 / 公告板 / 纪念牌 / 邮筒 */
+  var HUB_W = 1280;                 // 一屏宽，不横向滚动（策划 §4.1）
+  var hub = {
+    x: HUB_W * 0.5, y: 0, vx: 0, vy: 0, grounded: true, facing: 1,
+    near: null, panel: '', sel: 0, outfitSel: 0, scroll: 0, hintT: 0, walked: 0
+  };
+  var HUB_GROUND = 620;
+  function hubPoints() {
+    var p = [
+      { id: 'wardrobe', name: '衣柜', x: HUB_W * 0.10, hint: '换角色 · 换穿搭', color: '#c9a6ff' },
+      { id: 'jar', name: '奶罐', x: HUB_W * 0.22, hint: '奶币 · 买穿搭', color: '#ffe066' },
+      { id: 'memorial', name: '纪念牌', x: HUB_W * 0.33, hint: '上次倒在哪', color: '#ff9d8a', need: 'death1' },
+      { id: 'dummy', name: '训练木桩', x: HUB_W * 0.44, hint: '试武器 · 不计分', color: '#ffb36e', need: 'clear1' },
+      { id: 'codex', name: '图鉴台', x: HUB_W * 0.55, hint: '怪物 / 武器 / 道具', color: '#8fd8ff', need: 'codex5' },
+      { id: 'board', name: '公告板', x: HUB_W * 0.66, hint: '解锁进度 · 成就', color: '#9fd8ff', need: 'runs3' },
+      { id: 'mail', name: '邮筒', x: HUB_W * 0.77, hint: '每日签到', color: '#ffd166', need: 'clear2' },
+      { id: 'gate', name: '出征门', x: HUB_W * 0.90, hint: '选关卡 · 出门闯关', color: '#9dffb0' }
+    ];
+    for (var i = 0; i < p.length; i++) p[i].open = hubPointOpen(p[i]);
+    return p;
+  }
+  function hubPointOpen(pt) {
+    if (!pt.need || !SAVE) return true;
+    if (pt.need === 'clear1') return (SAVE.progress.clearedStages || []).indexOf(1) >= 0;
+    if (pt.need === 'clear2') return (SAVE.progress.clearedStages || []).indexOf(2) >= 0;
+    if (pt.need === 'codex5') return (SAVE.unlocked.bestiary || []).length >= 5;
+    if (pt.need === 'runs3') return (SAVE.stats.totalRuns | 0) >= 3;
+    if (pt.need === 'death1') return (SAVE.stats.deaths | 0) >= 1;
+    return true;
+  }
+  function enterHub() {
+    phase = 'hub';
+    settingsOpen = false;
+    paused = false;
+    hub.panel = '';
+    hub.x = HUB_W * 0.5;
+    hub.y = HUB_GROUND - 39;
+    hub.vx = 0; hub.vy = 0; hub.grounded = true; hub.facing = 1;
+    if (!hub.walked) { hub.hintT = 4; hub.walked = 1; }
+    syncRecordFromSave();
+    emitPhase();
+  }
+  // 据点面板里按 J 确认
+  function hubPanelPick() {
+    if (hub.panel === 'gate') {
+      var list = hubStageList();
+      var it = list[Math.min(hub.sel, list.length - 1)];
+      if (!it) return;
+      hub.panel = '';
+      startGame(it.stage);
+    } else if (hub.panel === 'wardrobe') {
+      var hs = hubHeroList();
+      var hh = hs[Math.min(hub.sel, hs.length - 1)];
+      if (hh) switchHero(hh.id);
+    } else if (hub.panel === 'jar') {
+      // 奶罐里也能直接买/穿
+      var ol = outfitList();
+      var ok = ol[Math.min(hub.outfitSel, ol.length - 1)];
+      if (ok) { if (outfitOwned(ok)) wearOutfit(ok); else buyOutfit(ok); }
+    } else {
+      hub.panel = '';
+    }
+  }
+
+  function updateHub(dt) {
+    if (hub.hintT > 0) hub.hintT -= dt;
+    // 调试/自动试玩：据点直接出门（不绕出征门 UI）
+    if (R.skipUi > 0.5) {
+      if (hub.panel) { hub.panel = ''; return; }
+      var autoStage = (SAVE && SAVE.progress && SAVE.progress.stage) ? Math.max(1, SAVE.progress.stage | 0) : 1;
+      startGame(autoStage);
+      return;
+    }
+    if (hub.panel) return;                       // 面板打开时冻结走位
+    var mv = 0;
+    if (keys['a'] || keys['arrowleft'] || joyDir() < -0.25) mv = -1;
+    if (keys['d'] || keys['arrowright'] || joyDir() > 0.25) mv = 1;
+    hub.vx = mv * 320;
+    if (mv) hub.facing = mv;
+    hub.vy += 2100 * dt;
+    hub.x += hub.vx * dt;
+    hub.y += hub.vy * dt;
+    if (hub.y >= HUB_GROUND - 39) { hub.y = HUB_GROUND - 39; hub.vy = 0; hub.grounded = true; }
+    else hub.grounded = false;
+    hub.x = clamp(hub.x, 80, HUB_W - 80);
+    // 找最近的交互点
+    var pts = hubPoints(), best = null, bd = 999;
+    for (var i = 0; i < pts.length; i++) {
+      if (!pts[i].open) continue;
+      var d = Math.abs(pts[i].x - hub.x);
+      if (d < 110 && d < bd) { bd = d; best = pts[i]; }
+    }
+    hub.near = best;
+  }
+  function joyDir() { return joy ? clamp(joy.dx / 60, -1, 1) : 0; }
+  function hubJump() {
+    if (hub.grounded && !hub.panel) { hub.vy = -820; hub.grounded = false; }
+  }
+  function hubInteract() {
+    if (!hub.near) return;
+    var id = hub.near.id;
+    if (id === 'gate') { hub.panel = 'gate'; hub.sel = 0; }
+    else if (id === 'wardrobe') { hub.panel = 'wardrobe'; hub.sel = 0; }
+    else if (id === 'jar') { hub.panel = 'jar'; hub.sel = 0; }
+    else if (id === 'dummy') { startDummy(); }
+    else if (id === 'codex') { hub.panel = 'codex'; hub.sel = 0; }
+    else if (id === 'board') { hub.panel = 'board'; hub.sel = 0; }
+    else if (id === 'memorial') { hub.panel = 'memorial'; hub.sel = 0; }
+    else if (id === 'mail') { hub.panel = 'mail'; hub.sel = 0; }
+    tone(760, 0.09, 'triangle', 0.05, 1000);
+  }
+  // 出征门：可选关卡列表
+  function hubStageList() {
+    var out = [];
+    var maxS = Math.max(1, SAVE ? (SAVE.progress.stage | 0) : 1);
+    for (var s = 1; s <= maxS; s++) {
+      var cleared = SAVE && (SAVE.progress.clearedStages || []).indexOf(s) >= 0;
+      out.push({ stage: s, cleared: cleared, main: (s === maxS && !cleared) });
+    }
+    return out;
+  }
+  // 衣柜：角色列表
+  function hubHeroList() {
+    var out = [];
+    for (var i = 0; i < HERO_ORDER.length; i++) {
+      var id = HERO_ORDER[i], df = HERO_DEFS[id];
+      out.push({ id: id, name: df.name, tag: df.tag, unlocked: heroUnlocked(id), cur: (curHero.id === id), need: df.unlockStage });
+    }
+    return out;
+  }
+  function switchHero(id) {
+    if (!heroUnlocked(id)) { toast('通关第 ' + heroDef(id).unlockStage + ' 关解锁', '#ffd166', 2); return; }
+    if (curHero.id === id) return;
+    curHero.id = id;
+    SAVE.hero.id = id;
+    SAVE.hero.outfit = (SAVE.heroes[id] && SAVE.heroes[id].outfit) || 'default';
+    curHero.outfit = SAVE.hero.outfit;
+    writeSave();
+    toast('换成了 ' + heroDef(id).name + '（进度不变）', '#9dffb0', 2.2);
+    tone(820, 0.14, 'sine', 0.06, 1100);
+  }
+  // 训练木桩：进关但无敌人（复用关卡，刷一堆假人）
+  function startDummy() {
+    startGame(SAVE ? SAVE.progress.stage : 1, 'dummy');
+  }
+  function clearSave() {
+    try {
+      window.localStorage.removeItem(SAVE_KEY);
+      window.localStorage.removeItem(RECORD_KEY);
+    } catch (e) {  }
+    SAVE = null;
+    curHero.id = 'naiwa'; curHero.outfit = 'default';
+    record = { bestScore: 0, bestCombo: 0, bestStage: 0, unlocked: [], bossKills: 0, tutorialDone: 0 };
+    settingsOpen = false;
+    enterMenu();
+    toast('存档已清空', '#ff9d8a', 1.8);
+  }
+  // 小提示条（复用 banner 但不影响战斗播报语义）
+  function toast(text, color, secs) { banner = text; bannerColor = color || '#fff'; bannerT = secs || 2; }
+
+  // ---- 主菜单 / 设置 / 建角 的按钮布局（全部用屏幕坐标，触屏与鼠标共用）----
+  function menuBtnRects() {
+    var bw = Math.min(360, cssW * 0.44), bh = 54, gap = 12;
+    var cxm = cssW / 2, y0 = cssH * 0.46;
+    var list = [];
+    list.push({ id: 'new', label: '新 游 戏', y: y0, w: bw, h: bh, color: '#9dffb0', disabled: hasSave() });
+    list.push({ id: 'cont', label: '继续游戏', y: y0 + bh + gap, w: bw, h: bh, color: '#ffe066', disabled: !hasSave() });
+    list.push({ id: 'set', label: '设 置', y: y0 + (bh + gap) * 2, w: bw, h: bh, color: '#9fd8ff' });
+    for (var i = 0; i < list.length; i++) { list[i].x = cxm - bw / 2; }
+    return list;
+  }
+  function settingsBtnRects() {
+    var bw = Math.min(280, cssW * 0.36), bh = 44, gap = 12;
+    var cxm = cssW / 2, y0 = cssH * 0.28;
+    var items = [
+      { id: 'music', label: '音乐　' + (musicOn ? '开' : '关'), color: '#c9a6ff' },
+      { id: 'sfx', label: '音效　' + (sfxOn ? '开' : '关'), color: '#8fd8ff' },
+      { id: 'shake', label: '震动　' + ((SAVE && SAVE.settings.shake) ? '开' : '关'), color: '#ffd166' },
+      { id: 'part', label: '粒子　' + ['低', '中', '高'][(SAVE ? SAVE.settings.particles : 1) | 0], color: '#9dffb0' },
+      { id: 'clear', label: '清空存档', color: '#ff7a5c' },
+      { id: 'back', label: '返 回', color: '#ffffff' }
+    ];
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      out.push({ id: items[i].id, label: items[i].label, color: items[i].color,
+        x: cxm - bw / 2, y: y0 + i * (bh + gap), w: bw, h: bh });
+    }
+    return out;
+  }
+  function createBtnRects() {
+    var n = Math.max(1, createRoll.length);
+    var cw = Math.min(190, (cssW - 160) / n - 16), ch = cw * 1.28, gap = 18;
+    var total = n * cw + (n - 1) * gap;
+    var x0 = cssW / 2 - total / 2, y0 = cssH * 0.34;
+    var out = [];
+    for (var i = 0; i < n; i++) out.push({ id: 'outfit' + i, idx: i, x: x0 + i * (cw + gap), y: y0, w: cw, h: ch });
+    var bw = Math.min(300, cssW * 0.38), bh = 52;
+    out.push({ id: 'reroll', label: '换一批', x: cssW / 2 - bw - 10, y: y0 + ch + 24, w: bw, h: bh, color: '#9fd8ff' });
+    out.push({ id: 'createGo', label: '开 始 冒 险', x: cssW / 2 + 10, y: y0 + ch + 24, w: bw, h: bh, color: '#9dffb0' });
+    return out;
+  }
+  function hitRect(x, y, r) { return !!r && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; }
   var petSeq = 0;   // 召唤物归属编号
   var foxSummonLock = 0;   // 全局召唤间隔：保证白狐一只一只出现
   var foxSummonerId = 0;   // 全场唯一在召唤的酱板鸭（它死了才换人）
@@ -776,8 +1165,16 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 开一局：重置英雄 / 掉落 / 统计，再生成地图
-  function startGame() {
+  function startGame(stageOverride, mode) {
     ensureAudio();
+    // 调试：强制使用某个角色 + 解锁（forceHero）
+    if (R.forceHero && HERO_DEFS[R.forceHero]) {
+      curHero.id = R.forceHero;
+      if (SAVE) {
+        if (SAVE.unlocked.heroes.indexOf(R.forceHero) < 0) SAVE.unlocked.heroes.push(R.forceHero);
+        SAVE.hero.id = R.forceHero;
+      }
+    }
     // 手机端：尝试锁定横屏（部分浏览器需要用户手势后才允许）
     try {
       if (screen && screen.orientation && screen.orientation.lock) {
@@ -795,8 +1192,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     s_shield: 0, s_ghost: 0, s_dragon: 0, s_meteor: 0,
       s_arrowRain: 0, s_phoenix: 0, s_mouse: 0, s_mega: 0 };
     bossActive = false; bossRef = null; bossSpawned = false;
-    hero.maxHp = R.hp; hero.maxKi = R.kiMax;
+    // 角色差异：体型 / 生命（移速在 updateHero 里乘）
+    var hdef = heroDef(curHero.id);
+    hero.maxHp = hdef.hp; hero.maxKi = R.kiMax;
     hero.hp = hero.maxHp; hero.ki = hero.maxKi * 0.5;
+    hero.sizeMul = hdef.sizeMul; hero.spdMul = hdef.spdMul;
     hero.invuln = 0; hero.hurtT = 0; hero.attackT = 0; hero.attackId = 0;
     hero.comboIdx = 0; hero.comboT = 0; hero.attackLock = 0;
     hero.s1Cd = 0; hero.s2Cd = 0; hero.dodgeT = 0; hero.dodgeCd = 0; hero.laughT = 0; hero.shieldT = 0;
@@ -816,10 +1216,17 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     hero.status = null;
     attackBuffer = 0; attackHeld = false;
     if (R.startStatus && STATUS[R.startStatus]) applyStatus(hero, R.startStatus);
-    hero.weapon = rollWeapon();
+    // 开局武器：角色自带的 A 槽（奶蛙拳头 / 奶皮弹弓 / 奶妈奶杖）
+    hero.weaponA = heroInitialWeapon();
+    hero.weaponB = '';
+    hero.weaponSlot = 'A';
+    hero.weapon = hero.weaponA;
     enemies.length = 0; projectiles.length = 0; particles.length = 0; floaters.length = 0;
     // 必须在 buildLevel 之前定好关卡号：单关长度和怪物解锁都依赖 run.stage
-    run.stage = 1;
+    run.stage = stageOverride
+      ? Math.max(1, stageOverride | 0)
+      : ((SAVE && SAVE.progress && SAVE.progress.stage) ? Math.max(1, SAVE.progress.stage | 0) : 1);
+    run.mode = mode || '';                 // 'dummy' = 训练木桩，不计分不掉落
     run.unlocked = ['grunt', 'wizard'];
     run.stageNew = [];
     run.gateSeen = {};
@@ -829,12 +1236,27 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     run.mods = { dmg: 0, hp: 0, dodge: 0, ki: 0, fin: 0, revive: 0 };
     run.tut = null;
     choice.open = false; choice.cards = [];
-    hero.revives = 1;
+    hero.revives = 1 + ((SAVE && SAVE.progress && SAVE.progress.loseStreak >= 3) ? 1 : 0);   // D5：连败 3 局多给一条命
+    if (SAVE && SAVE.progress && SAVE.progress.loseStreak >= 3) {
+      toast('这关你卡了 3 次，这次多给你一条命', '#ffd166', 3);
+    }
     buildLevel();
+    if (run.mode === 'dummy') { enemies.length = 0; spawnDummyTargets(); }   // 训练木桩：清掉敌人，放假人
     cam.x = 0; cam.lockX = null;
     autoDir = 0;
     runBanner();
     emitPhase();
+  }
+  // 训练木桩：在玩家附近放 3 个不还手的假人
+  function spawnDummyTargets() {
+    // 训练模式不做解锁推进，安全地复用普通怪但清空伤害
+    var kinds = ['grunt', 'wizard', 'grass'];
+    for (var i = 0; i < kinds.length; i++) {
+      var d = spawnEnemy(kinds[i], 520 + i * 300);
+      d.spec = Object.assign({}, d.spec, { dmg: 0, speed: 0, atkCD: 1e9 });
+      d.dummy = true;
+      d.maxHp = 999999; d.hp = 999999;
+    }
   }
 
   // 开局横幅
@@ -868,7 +1290,104 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     paused = false;
     say('第 ' + run.stage + ' 关 · ' + biome.name, '#fff6c0', 2.6);
     addParticles(hero.x, hero.y, '#fff6c0', 20, 320);
+    // 存档：主线推进到本关（清关后 stage 已经 +1）
+    if (SAVE) {
+      SAVE.progress.stage = Math.max(SAVE.progress.stage | 0, run.stage);
+      var prevStage = run.stage - 1;
+      var firstClear = prevStage >= 1 && SAVE.progress.clearedStages.indexOf(prevStage) < 0;
+      if (firstClear) SAVE.progress.clearedStages.push(prevStage);
+      if (run.stage - 1 > (SAVE.progress.bestStage | 0)) SAVE.progress.bestStage = run.stage - 1;
+      SAVE.currency.milkCoin = (SAVE.currency.milkCoin | 0) + Math.max(0, prevStage) * 20;   // 首通奖励
+      // D4：首通才发解锁
+      if (firstClear) {
+        run.stageNewW = [];
+        run.stageNewS = [];
+        var gotW = grantStageUnlocks(prevStage);
+        var gotE = grantEnemyUnlocks(prevStage);
+        var gotAll = gotW.concat(gotE);
+        if (gotAll.length) say('本关新解锁：' + gotAll.join(' / '), '#ffe066', 3.2);
+      }
+      SAVE.progress.loseStreak = 0;    // 通关清零连败
+      checkHeroUnlocks();
+      writeSave();
+    }
     emitPhase();
+  }
+
+  // D8：穿搭价格表
+  var OUTFIT_PRICE = {
+    default: 0, pajama: 0, raincoat: 80, kinder: 80,
+    swim: 200, muddy: 200, nurse: 200,
+    cape: 500, cloak: 500, star: 500,
+    diaper: 0, bikini: 0
+  };
+  // 每个角色能穿哪些（简化：全部通用，尿布/比基尼按角色给）
+  function outfitOwned(k) { return !!(SAVE && (SAVE.unlocked.outfits || []).indexOf(k) >= 0); }
+  function outfitList() { return Object.keys(OUTFIT_INFO); }
+  // 买穿搭
+  function buyOutfit(k) {
+    if (!SAVE) return;
+    if (outfitOwned(k)) { wearOutfit(k); return; }
+    var price = OUTFIT_PRICE[k] || 0;
+    if ((SAVE.currency.milkCoin | 0) < price) { toast('奶币不够（需要 ' + price + '）', '#ff9d8a', 2); return; }
+    SAVE.currency.milkCoin -= price;
+    SAVE.unlocked.outfits.push(k);
+    writeSave();
+    toast('买到了「' + outfitName(k) + '」', '#9dffb0', 2.2);
+    tone(900, 0.16, 'sine', 0.06, 1200);
+  }
+  // 穿上（每个角色各穿各的）
+  function wearOutfit(k) {
+    if (!SAVE || !outfitOwned(k)) return;
+    if (!SAVE.heroes[curHero.id]) SAVE.heroes[curHero.id] = { runs: 0, deaths: 0, bossKills: 0, maxCombo: 0, outfit: 'default', weaponLv: 0 };
+    SAVE.heroes[curHero.id].outfit = k;
+    SAVE.hero.outfit = k;
+    curHero.outfit = k;
+    writeSave();
+  }
+  // 当前穿搭
+  function curOutfit() {
+    if (SAVE && SAVE.heroes && SAVE.heroes[curHero.id] && SAVE.heroes[curHero.id].outfit) return SAVE.heroes[curHero.id].outfit;
+    return curHero.outfit || 'default';
+  }
+
+  // 通关后按 bestStage 解锁角色（奶皮第 4 关 / 奶妈第 7 关）
+  function checkHeroUnlocks() {
+    if (!SAVE) return;
+    for (var i = 0; i < HERO_ORDER.length; i++) {
+      var id = HERO_ORDER[i], df = HERO_DEFS[id];
+      if (!df || !df.unlockStage) continue;
+      if ((SAVE.progress.bestStage | 0) >= df.unlockStage && SAVE.unlocked.heroes.indexOf(id) < 0) {
+        SAVE.unlocked.heroes.push(id);
+        toast('解锁新角色：' + df.name + '！在据点衣柜里换人', '#ffe066', 3);
+      }
+    }
+  }
+
+  // D8：累计死亡解锁穿搭（结算页用）
+  var OUTFIT_DEATH_GOALS = [
+    { key: 'raincoat', name: '雨衣', death: 5 },
+    { key: 'kinder', name: '幼儿园', death: 15 },
+    { key: 'nurse', name: '护士装', death: 25 }
+  ];
+  function checkOutfitUnlocks() {
+    if (!SAVE) return;
+    var deaths = SAVE.stats.deaths | 0;
+    if (!Array.isArray(SAVE.unlocked.outfits)) SAVE.unlocked.outfits = ['default', 'pajama'];
+    for (var i = 0; i < OUTFIT_DEATH_GOALS.length; i++) {
+      var g = OUTFIT_DEATH_GOALS[i];
+      if (deaths >= g.death && SAVE.unlocked.outfits.indexOf(g.key) < 0) {
+        SAVE.unlocked.outfits.push(g.key);
+        toast('解锁穿搭：' + g.name + '（据点衣柜可换）', '#ffe066', 3);
+      }
+    }
+    // 通关系
+    if ((SAVE.progress.clearedStages || []).indexOf(1) >= 0 && SAVE.unlocked.outfits.indexOf('swim') < 0) {
+      // 泳装：不死通关第 1 关（用 lossStreak=0 近似）
+      if ((SAVE.progress.loseStreak | 0) === 0) { SAVE.unlocked.outfits.push('swim'); }
+    }
+    if ((SAVE.stats.maxCombo | 0) >= 100 && SAVE.unlocked.outfits.indexOf('cape') < 0) SAVE.unlocked.outfits.push('cape');
+    if ((SAVE.stats.bossKills | 0) >= 5 && SAVE.unlocked.outfits.indexOf('cloak') < 0) SAVE.unlocked.outfits.push('cloak');
   }
 
   // ===== 三选一面板：过关成长 / 精英战利品共用 =====
@@ -947,6 +1466,24 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }, 20);
   }
 
+  // D4：第 1 关第 3 只怪 → 魔法棒 / 泡泡枪 二选一，直接进 B 槽
+  function firstKillChoice() {
+    var cards = [
+      { key: 'wand', name: '魔法棒', desc: '中长魔法弹 · 技能：龙 / 陨石', color: '#c9a6ff' },
+      { key: 'bubblegun', name: '泡泡枪', desc: '泡泡飘浮减速 · 技能：泡泡墙', color: '#ff9ecb' }
+    ];
+    openChoice(cards, '捡到武器 · 二选一', '选中直接进第二武器槽，Tab 切换', function (card) {
+      equipWeapon(card.key);
+      saveUnlock('weapons', card.key);        // 选中的永久进掉落池
+      var other = card.key === 'wand' ? 'bubblegun' : 'wand';
+      saveUnlock('weapons', other);           // 没选的也进池，之后关卡能掉
+      if (SAVE) writeSave();
+      say('B 槽：' + WEAPONS[card.key].name + '（Tab 切换）', '#ffe066', 2.4);
+      addParticles(hero.x, hero.y, WEAPONS[card.key].glow, 22, 320);
+      tone(880, 0.18, 'triangle', 0.07, 1300);
+    }, 15);
+  }
+
   // 精英战利品：武器 / 复活币 / 补给
   function openEliteLoot() {
     // 排除手里这把，否则「换把武器」可能抽到同一把，选了等于白选
@@ -988,7 +1525,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     for (var i = 0; i < n; i++) {
       pickups.push({
         kind: 'lootPick', item: items[i],
-        x: clamp(x + (i - (n - 1) / 2) * 165, cam.x + 80, cam.x + VIEW_W - 80),
+        x: x + (i - (n - 1) / 2) * 165,
         y: by, t: 0, bubble: true, life: 15
       });
     }
@@ -1079,8 +1616,10 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (hero.hp > 0) return;
     if (hero.revives > 0) {
       hero.revives--;
+      // 原地复活：气血各回 40%，无敌 2 秒
       hero.hp = Math.max(1, Math.round(hero.maxHp * R.reviveHp));
-      hero.invuln = 2.2;
+      hero.ki = Math.min(hero.maxKi, Math.round(hero.maxKi * R.reviveHp));
+      hero.invuln = 2.0;
       hero.hurtT = 0;
       combo = 0; comboTimer = 0;
       // 把贴脸的杂兵推开，给玩家一个反击窗口
@@ -1095,7 +1634,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       addParticles(hero.x, hero.y, '#ffd95e', 40, 520);
       shake = Math.max(shake, 0.6);
       flash = Math.max(flash, 0.3);
-      say('复活！本关还剩 ' + hero.revives + ' 次', '#ffd95e', 2.4);
+      say('原地复活！气血 40% · 无敌 2 秒（还剩 ' + hero.revives + ' 次）', '#ffd95e', 2.6);
+      addFloater(hero.x, hero.y - 90, '无敌 2 秒', '#cfe8ff', true);
       tone(520, 0.4, 'triangle', 0.08, 1200);
       return;
     }
@@ -1135,7 +1675,24 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       var ut = run.unlocked[ui];
       if (record.unlocked.indexOf(ut) < 0) record.unlocked.push(ut);
     }
-    saveRecord();
+    // 存档：局数 / 死亡 / 连败计数
+    if (SAVE) {
+      SAVE.stats.totalRuns = (SAVE.stats.totalRuns | 0) + 1;
+      SAVE.stats.deaths = (SAVE.stats.deaths | 0) + 1;
+      var hid = SAVE.hero.id;
+      if (!SAVE.heroes[hid]) SAVE.heroes[hid] = { runs: 0, deaths: 0, bossKills: 0, maxCombo: 0, outfit: 'default', weaponLv: 0 };
+      SAVE.heroes[hid].runs = (SAVE.heroes[hid].runs | 0) + 1;
+      SAVE.heroes[hid].deaths = (SAVE.heroes[hid].deaths | 0) + 1;
+      if (bestCombo > (SAVE.heroes[hid].maxCombo | 0)) SAVE.heroes[hid].maxCombo = bestCombo;
+      SAVE.progress.loseStreak = (SAVE.progress.loseStreak | 0) + 1;   // 连败保护用
+      // 结算奶币：分数/100 + 最高关×5 + 击杀/2
+      SAVE.currency.milkCoin = (SAVE.currency.milkCoin | 0)
+        + Math.floor(score / 100) + (run.stage | 0) * 5 + Math.floor((run.killCount | 0) / 2);
+      checkHeroUnlocks();
+      checkOutfitUnlocks();
+    }
+    syncRecordFromSave();
+    writeSave();
     emitPhase();
   }
 
@@ -1290,9 +1847,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
   // 牛奶：每层伤害 +10%；奶盖：每层移速 +30%
   function heroAtkBuff() {
-    // 牛奶 + 空中优势（滞空超过 0.8 秒，下落期伤害 +25%）
+    // 牛奶 + 空中优势（滞空超过 0.8 秒，下落期伤害 +25%）+ A 槽强化层数
     var air = (hero.airT > 0.8) ? 0.25 : 0;
-    return 1 + 0.1 * ((hero.milk && hero.milk.length) || 0) + air;
+    return (1 + 0.1 * ((hero.milk && hero.milk.length) || 0) + air) * weaponLvBonus();
   }
   function heroSpdBuff() { return 1 + 0.3 * ((hero.lid && hero.lid.length) || 0); }
 
@@ -1367,8 +1924,27 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       key: 'bubblegun', name: '泡泡枪', kind: 'bubble', speed: 300, flight: 2.2, dmgMul: 1.90, lock: 0.26,
       color: '#ff9ecb', glow: '#ffe0f0', status: 'slow', range: '飘浮', category: 'ranged',
       s1: 'bubbleWall', s2: 'moonBubble'
+    },
+    // ===== 角色专属初始武器（A 槽，不进掉落池）=====
+    // 奶皮 · 弹弓：扇形 3 颗小石头，第四击大石头（完整实现在 D6）
+    sling: {
+      key: 'sling', name: '弹弓', kind: 'throw', speed: 560, flight: 0.9, dmgMul: 0.7, lock: 0.486,
+      color: '#c8a06a', glow: '#ffe0b0', status: '', range: '扇形', category: 'ranged',
+      s1: 'fastMan', s2: 'catapult', heroOnly: 'naipi', pellets: 3
+    },
+    // 奶妈 · 奶杖：自动连接的持续奶光（完整实现在 D7）
+    staff: {
+      key: 'staff', name: '奶杖', kind: 'beam', speed: 0, flight: 0.3, dmgMul: 1.2, lock: 0.3,
+      color: '#ffd6ea', glow: '#fff0f6', status: '', range: '6 身位', category: 'magic',
+      s1: 'milkSuck', s2: 'milkFlood', heroOnly: 'naima'
     }
   };
+  // 角色自带的 A 槽武器
+  function heroInitialWeapon() {
+    var df = heroDef(curHero.id);
+    if (R.startWeapon && WEAPONS[R.startWeapon]) return R.startWeapon;   // 调试台可覆盖
+    return (df && WEAPONS[df.weaponA]) ? df.weaponA : 'fist';
+  }
 
   /* 武器分类：近战 / 远程 / 魔法 / 召唤 */
   var WEAPON_CATS = {
@@ -1397,13 +1973,75 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   var WEAPON_EXTRA = ['mirror', 'pesticide', 'bubblegun'];
   // 本关新解锁的武器 / 超级技能：出现权重大幅提高，进入下一关后与旧的同权
   var FRESH_UNLOCK_WEIGHT = 4;          // 新解锁 = 4 倍权重
+  /* ===== D4 三套解锁节拍 =====
+     敌人 / 超技能：每 3 关（2/5/8/11…）
+     武器：每 2 关（4/6/8/10…），第 16 关全解锁
+     解锁表存在 SAVE.unlocked.* 里，跨局保留 */
+  var ENEMY_NORMAL_POOL = ['grass', 'thrower', 'duck', 'caterpillar', 'flower', 'beetle', 'charger', 'ragegrass'];
+  var ENEMY_ELITE_POOL = ['travelfrog', 'moth', 'axeDuck', 'niuyeye'];
+  var ENEMY_BIGBOSS_POOL = ['meimo', 'mandarin', 'heishan', 'niuyeye'];
+  var WEAPON_REMAIN_POOL = ['bow', 'snake', 'gun', 'tongue', 'mirror', 'pesticide', 'bubblegun'];
+  var SUPER_REMAIN_POOL = ['burnAll', 'deathway', 'revive', 'laugh', 'gardenia'];
+
+  function enemyUnlockGate(stage) { return stage >= 2 && stage % 3 === 2; }        // 2/5/8/11…
+  function superUnlockGate(stage) { return stage >= 2 && (stage === 2 || stage % 3 === 2); }
+  function weaponUnlockGate(stage) { return stage >= 4 && stage % 2 === 0; }        // 4/6/8/10…
+
+  function saveUnlock(kind, key) {
+    if (!SAVE) return false;
+    var arr = SAVE.unlocked[kind];
+    if (!Array.isArray(arr)) { arr = []; SAVE.unlocked[kind] = arr; }
+    if (arr.indexOf(key) >= 0) return false;
+    arr.push(key);
+    return true;
+  }
+  // 从池子里抽 n 个还没解锁的
+  function drawFromPool(pool, owned, n) {
+    var left = pool.filter(function (k) { return owned.indexOf(k) < 0; });
+    var out = [];
+    for (var i = 0; i < n && left.length; i++) {
+      var idx = Math.floor(Math.random() * left.length);
+      out.push(left.splice(idx, 1)[0]);
+    }
+    return out;
+  }
+
+  // 通关一关后调用（首通才给）：武器 + 超技能
+  function grantStageUnlocks(stage) {
+    if (!SAVE) return [];
+    var got = [];
+    var wOwned = SAVE.unlocked.weapons || [];
+    var sOwned = SAVE.unlocked.supers || [];
+    // 第 1 关通关：奶酪；第 2 关通关：剑
+    if (stage === 1) { if (saveUnlock('weapons', 'cheese')) got.push('奶酪'); }
+    else if (stage === 2) { if (saveUnlock('weapons', 'sword')) got.push('剑'); }
+    else if (weaponUnlockGate(stage)) {
+      var w = drawFromPool(WEAPON_REMAIN_POOL, wOwned, 1);
+      for (var i = 0; i < w.length; i++) if (saveUnlock('weapons', w[i])) got.push(WEAPONS[w[i]] ? WEAPONS[w[i]].name : w[i]);
+    }
+    // 第 1 关超技能：月光i人 + 画地为牢
+    if (stage === 1) {
+      if (saveUnlock('supers', 'moonlight')) got.push('月光i人');
+      if (saveUnlock('supers', 'cage')) got.push('画地为牢');
+    } else if (superUnlockGate(stage)) {
+      var s2 = drawFromPool(SUPER_REMAIN_POOL, sOwned, 1);
+      for (var j = 0; j < s2.length; j++) if (saveUnlock('supers', s2[j])) got.push(SUPER_SKILLS[s2[j]] ? SUPER_SKILLS[s2[j]].name : s2[j]);
+    }
+    return got;
+  }
+  function freshWeight(unlockStage) { return ((run.stage || 1) === unlockStage) ? FRESH_UNLOCK_WEIGHT : 1; }
+  // 兼容旧调用：现在「解锁」由 SAVE.unlocked 决定，权重只看是不是本关刚解锁
   function weaponUnlockStage(k) {
-    if (k === 'tongue' || k === 'mirror') return 2;
-    if (k === 'pesticide' || k === 'bubblegun') return 3;
+    if (!SAVE) return 1;
+    var arr = SAVE.unlocked.weapons || [];
+    // 本局新解锁的 → 本关权重高
+    if (run.stageNewW && run.stageNewW.indexOf(k) >= 0) return run.stage || 1;
     return 1;
   }
-  function superUnlockStage(k) { return k === 'gardenia' ? 2 : 1; }
-  function freshWeight(unlockStage) { return ((run.stage || 1) === unlockStage) ? FRESH_UNLOCK_WEIGHT : 1; }
+  function superUnlockStage(k) {
+    if (run.stageNewS && run.stageNewS.indexOf(k) >= 0) return run.stage || 1;
+    return 1;
+  }
   function freshWeaponWeight(k) { return freshWeight(weaponUnlockStage(k)); }
   function freshSuperWeight(k) { return freshWeight(superUnlockStage(k)); }
   // 按权重随机取一个
@@ -1416,19 +2054,62 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return list[list.length - 1];
   }
 
-  // 掉落池：奶蛙舌鞭要进第二关地图才解锁
+  // 掉落池：按存档里已解锁的武器（D4）
   function weaponKeys() {
-    // 舌鞭：第 2 关起出现，或者局外解锁「打到第 3 关」后第 1 关就能掉
-    var tongue = (run.stage || 1) >= 2 || (record.bestStage || 0) >= 3;
-    var extra = [];
-    var stg = run.stage || 1;
-    if (stg >= 2 || (record.bestStage || 0) >= 3) extra.push('mirror');
-    if (stg >= 3) extra.push('pesticide', 'bubblegun');
-    if (tongue) return WEAPON_ORDER.concat(['tongue']).concat(extra);
-    return WEAPON_ORDER.slice();
+    if (!SAVE) return ['sword', 'wand'];
+    var owned = SAVE.unlocked.weapons || [];
+    var out = [];
+    for (var i = 0; i < owned.length; i++) {
+      var k = owned[i];
+      if (WEAPONS[k] && !WEAPONS[k].heroOnly) out.push(k);   // 专属武器不进掉落池
+    }
+    // 兜底：存档异常时至少给两把
+    if (!out.length) out = ['sword', 'wand'];
+    return out;
+  }
+  // 超技能掉落池（D4）
+  function superKeys() {
+    if (!SAVE) return ['moonlight', 'cage'];
+    var owned = SAVE.unlocked.supers || [];
+    var out = [];
+    for (var i = 0; i < owned.length; i++) if (SUPER_SKILLS[owned[i]]) out.push(owned[i]);
+    if (!out.length) out = ['moonlight', 'cage'];
+    return out;
   }
   // 当前武器定义
   function weaponDef() { return WEAPONS[hero.weapon] || WEAPONS.fist; }
+
+  /* ===== D2 双武器槽 =====
+     A 槽 = 角色自带的初始武器（只读，永远不丢）
+     B 槽 = 路上捡到的武器（可空，捡新的替换旧的）
+     hero.weaponSlot: 'A' | 'B'，weaponDef() 只看当前槽 */
+  function curWeaponKey() { return hero.weapon; }
+  function slotWeaponKey(slot) {
+    return slot === 'B' ? (hero.weaponB || '') : (hero.weaponA || 'fist');
+  }
+  function activateSlot(slot) {
+    var k = slotWeaponKey(slot);
+    if (!k || !WEAPONS[k]) return false;
+    hero.weaponSlot = slot;
+    hero.weapon = k;
+    hero.comboIdx = 0;            // 切槽重置连击段，防跨槽续段
+    hero.attackLock = Math.max(hero.attackLock || 0, 0.15);   // 抬手 0.15s，防无限切取消后摇
+    return true;
+  }
+  function toggleWeaponSlot() {
+    if (phase !== 'playing' || paused || choice.open) return;
+    if (!hero.weaponB) { say('还没有第二把武器 —— 捡一把就有了', '#ffd166', 1.6); return; }
+    activateSlot(hero.weaponSlot === 'A' ? 'B' : 'A');
+    tone(hero.weaponSlot === 'B' ? 760 : 560, 0.09, 'triangle', 0.05, 900);
+    addParticles(hero.x, hero.y - 20, WEAPONS[hero.weapon].glow, 8, 180);
+  }
+  // A 槽强化加成：每层 +8%，最多 5 层，只作用于 A 槽
+  function weaponLvBonus() {
+    if (hero.weaponSlot !== 'A') return 1;
+    var id = curHero.id;
+    var lv = (SAVE && SAVE.heroes && SAVE.heroes[id] && SAVE.heroes[id].weaponLv) || 0;
+    return 1 + 0.08 * Math.max(0, Math.min(5, lv));
+  }
   // 怪物的攻击分类：近战 / 远程 / 魔法（和武器同一套分类）
   function enemyAtkCat(e) {
     var t = ENEMY_TYPES[e && e.type];
@@ -1468,12 +2149,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     out.push({ k: '击败大 BOSS 3 次', done: (record.bossKills || 0) >= 3, reward: '起始自带「你好烧啊」' });
     return out;
   }
-  // 捡到武器就换上（不能手动切）
+  // 捡到武器 → 进 B 槽（A 槽不动）
   function equipWeapon(key) {
     if (!WEAPONS[key]) return;
-    hero.weapon = key;
-    hero.comboIdx = 0;
+    hero.weaponB = key;
+    activateSlot('B');
     addFloater(hero.x, hero.y - 96, '获得【' + WEAPONS[key].name + '】', '#ffe066', true);
+    addFloater(hero.x, hero.y - 68, 'B 槽 · Tab 切回' + (WEAPONS[hero.weaponA] ? WEAPONS[hero.weaponA].name : ''), '#9fd8ff');
     addParticles(hero.x, hero.y, WEAPONS[key].glow, 16, 240);
     tone(720, 0.12, 'triangle', 0.06, 1180);
   }
@@ -1485,6 +2167,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   function tryJump() {
     if (phase !== 'playing' || paused || cinematicT > 0) return;
     if (statusLocked(hero)) return;
+    if (heroLocked()) return;
     // 二段跳：地面起跳算一次，空中还能再跳一次
     if (hero.grounded) hero.jumps = 0;
     if (hero.jumps >= 2) return;
@@ -1588,6 +2271,23 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       tone(320, 0.18, 'sawtooth', 0.06, 300);
       return;
     }
+
+    // ===== D6 弹弓第四击：大石头（穿透 3 个目标）=====
+    if (w.key === 'sling') {
+      var bigDia = HERO_H * 0.8;
+      projectiles.push({
+        kind: 'slingBig', x: hero.x + hero.facing * 36, y: hero.y - 8,
+        vx: hero.facing * 520, vy: -60, r: bigDia * 0.5,
+        dmg: Math.round(R.attackDamage * w.dmgMul * 3 * 1.3), life: 1.1, gravity: 30,
+        pierce: 3, status: '', hits: {}, facing: hero.facing, born: 0
+      });
+      addParticles(hero.x + hero.facing * 40, hero.y - 8, '#ffe0b0', 18, 300);
+      shake = Math.max(shake, 0.2);
+      tone(300, 0.18, 'square', 0.07, 620);
+      return;
+    }
+    // ===== D7 奶杖第四击：不适用（奶光没有连段）=====
+    if (w.key === 'staff') return;
 
     // 泡泡枪第四击：大泡泡把最前面的敌人整个包住 2 秒（纯控制，无伤害）
     if (w.key === 'bubblegun') {
@@ -1771,6 +2471,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   function tryAttack() {
     if (phase !== 'playing' || paused || cinematicT > 0) return;
     if (statusMuted(hero)) return;
+    if (heroLocked()) return;
     if (pickWeaponBubble()) return;   // 气泡优先：按攻击键就是选择
     if (statusLocked(hero)) return;
     if (hero.hurtT > 0) return;
@@ -1793,7 +2494,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (hero.comboT <= 0) hero.comboIdx = 0;
     hero.comboIdx = hero.comboIdx >= hits ? 1 : hero.comboIdx + 1;
     hero.attackId++;
-    hero.attackLock = w.lock;
+    hero.attackLock = w.lock * (hero.fastManT > 0 ? 0.5 : 1);   // D6 快男：攻速 ×2
     hero.comboT = R.comboWindow;
     hero.dashAtk = hero.dashT > 0;
 
@@ -1813,6 +2514,27 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     hero.attackT = 0.16;
     var baseDmg = R.attackDamage * w.dmgMul;
+
+    // ===== D6 弹弓：扇形 3 颗小石头 =====
+    if (w.key === 'sling') {
+      var pellets = w.pellets || 3;
+      for (var pi3 = 0; pi3 < pellets; pi3++) {
+        var spread = (pi3 - (pellets - 1) / 2) * 0.13;
+        projectiles.push({
+          kind: 'slingStone', x: hero.x + hero.facing * 30, y: hero.y - 6,
+          vx: hero.facing * w.speed * Math.cos(spread),
+          vy: w.speed * Math.sin(spread) - 70, r: 11,
+          dmg: Math.max(3, Math.round(baseDmg)), life: 0.85, gravity: 40,
+          pierce: 0, status: '', hits: {}, facing: hero.facing, born: 0
+        });
+      }
+      addParticles(hero.x + hero.facing * 34, hero.y - 10, '#ffe0b0', 8, 180);
+      tone(560, 0.08, 'square', 0.04, 420);
+      return;
+    }
+
+    // ===== D7 奶杖：普攻是自动连接的奶光，不走按键出招 =====
+    if (w.key === 'staff') return;   // 伤害在 updateMilkBeam 里按帧结算
 
     // 枪炮普通攻击：直线高速子弹
     if (w.key === 'gun') {
@@ -1935,10 +2657,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
   };
   var SUPER_ORDER = ['moonlight', 'deathway', 'revive', 'cage', 'laugh', 'burnAll', 'gardenia'];
-  // 已解锁的超级技能池：邪恶栀子花要第二关才解锁
-  function superOrder() {
-    return SUPER_ORDER.filter(function (k) { return k !== 'gardenia' || (run.stage || 1) >= 2; });
-  }
+  // 已解锁的超级技能池（D4：查存档）
+  function superOrder() { return superKeys(); }
 
   function dropSuperSkill(x, y) {
     var pool = superOrder();
@@ -3860,6 +4580,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     else if (w.s1 === 'fenPet') skillFenPet();
     else if (w.s1 === 'poisonCloud') skillPoisonCloud();
     else if (w.s1 === 'bubbleWall') skillBubbleWall();
+    else if (w.s1 === 'fastMan') skillFastMan();
+    else if (w.s1 === 'milkSuck') skillMilkSuck();
   }
 
   // 二技能（U）：按当前武器分派
@@ -3884,6 +4606,108 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     else if (w.s2 === 'blackHole') skillBlackHole();
     else if (w.s2 === 'giantSword') skillGiantSword();
     else if (w.s2 === 'tongueSpit') skillTongueSpit();
+    else if (w.s2 === 'catapult') { startCatapult(); return; }
+    else if (w.s2 === 'milkFlood') skillMilkFlood();
+  }
+
+  // ===== D6 弹弓技能 =====
+  // 一技能 · 快男：5 秒内攻速翻倍
+  function skillFastMan() {
+    hero.fastManT = 5;
+    addFloater(hero.x, hero.y - 100, '快男！攻速 ×2', '#ffe066', true);
+    addParticles(hero.x, hero.y, '#ffe0b0', 20, 300);
+    tone(760, 0.14, 'square', 0.06, 1300);
+  }
+  // 二技能 · 投石机：按下开始蓄力，松手释放
+  function startCatapult() {
+    if (hero.catapultT > 0) return;          // 已在蓄力
+    hero.catapultT = 0.001;                  // >0 表示蓄力中
+    hero.catapultHold = 0;
+    say('蓄力中… 松手投石', '#ffe0b0', 1.2);
+  }
+  function releaseCatapult() {
+    if (!(hero.catapultT > 0)) return;
+    var ratio = clamp(hero.catapultHold / 2, 0, 1);       // 0~1，2 秒满
+    var sizeMul = 1.5 + 1.5 * ratio;                       // 1.5x → 3x
+    var dmg = Math.round(R.attackDamage * 0.7 * 3 * 1.3 * sizeMul);
+    projectiles.push({
+      kind: 'slingBig', x: hero.x + hero.facing * 40, y: hero.y - 10,
+      vx: hero.facing * (420 + 260 * ratio), vy: -520 - 140 * ratio,
+      r: HERO_H * 0.8 * sizeMul * 0.5,
+      dmg: dmg, life: 1.6, gravity: 900, pierce: 4,
+      status: '', hits: {}, facing: hero.facing, born: 0, boomR: 120 * sizeMul
+    });
+    hero.catapultT = 0;
+    hero.catapultHold = 0;
+    hero.s2Cd = 14;
+    addParticles(hero.x + hero.facing * 50, hero.y - 20, '#c8a06a', 24, 380);
+    shake = Math.max(shake, 0.22);
+    tone(260, 0.22, 'square', 0.08, 520);
+  }
+
+  // ===== D7 奶杖技能 =====
+  // 一技能 · 奶吸：奶光分裂 3 根，5 秒
+  function skillMilkSuck() {
+    hero.milkSuckT = 5;
+    addFloater(hero.x, hero.y - 100, '奶吸！3 根奶光', '#ffd6ea', true);
+    addParticles(hero.x, hero.y, '#ffd6ea', 20, 280);
+    tone(880, 0.16, 'sine', 0.06, 1200);
+  }
+  // 二技能 · 奶奶滴凶：全屏牛奶，4.5 秒完全锁定
+  function skillMilkFlood() {
+    hero.milkFloodT = 4.5;
+    hero.hp = Math.min(hero.maxHp, hero.hp + hero.maxHp * 0.5);   // 起手回 50%
+    hero.milkFloodHit = 0;
+    addFloater(hero.x, hero.y - 100, '奶奶滴凶！', '#fff0f6', true);
+    shake = Math.max(shake, 0.4);
+    flash = 0.2;
+    tone(300, 0.4, 'sine', 0.08, 700);
+  }
+  // 奶光按帧结算：自动锁定最近敌人，持续伤害 + 回血，每 3 秒脉冲
+  function updateMilkBeam(dt) {
+    if (weaponDef().key !== 'staff') return;
+    if (hero.milkFloodT > 0) return;             // 大招期间奶光消失
+    var range = 470 * (hero.milkSuckT > 0 ? 1.5 : 1);
+    var dmgMul = hero.milkSuckT > 0 ? 1.5 : 1;
+    var healMul = hero.milkSuckT > 0 ? 1.5 : 1;
+    var maxLinks = hero.milkSuckT > 0 ? 3 : 1;
+    // 找最近的 N 个敌人
+    var cands = [];
+    for (var i = 0; i < enemies.length; i++) {
+      var e = enemies[i];
+      if (e.dead) continue;
+      var dx = (e.x - hero.x) * (hero.facing || 1);
+      if (dx < -40 || dx > range) continue;
+      if (Math.abs(e.y - hero.y) > 150) continue;
+      cands.push({ e: e, d: Math.abs(e.x - hero.x) });
+    }
+    cands.sort(function (a, b) { return a.d - b.d; });
+    hero.beamTargets = cands.slice(0, maxLinks).map(function (c) { return c.e; });
+    if (!hero.beamTargets.length) return;
+    // 按 0.25 秒一跳结算：既保住 DPS，又不会把连击刷成 60 连/秒
+    hero.beamTickT = (hero.beamTickT || 0) + dt;
+    if (hero.beamTickT < 0.25) return;
+    var tickDt = hero.beamTickT;
+    hero.beamTickT = 0;
+    hero.beamPulseT = (hero.beamPulseT || 0) + tickDt;
+    var pulse = 0;
+    if (hero.beamPulseT >= 3) { hero.beamPulseT -= 3; pulse = 1; }
+    var baseDps = R.attackDamage * 1.2;
+    var dmg = baseDps * dmgMul * tickDt * (pulse ? 1.5 : 1) * (hero.beamTargets.length > 1 ? 0.5 : 1);
+    for (var j = 0; j < hero.beamTargets.length; j++) {
+      var te = hero.beamTargets[j];
+      if (te.dead) continue;
+      var d2 = dmg;
+      // 单目标叠多根：乘性递减
+      if (hero.beamTargets.length === 1 && maxLinks > 1) d2 *= (1 + 0.5 + 0.25);
+      damageEnemy(te, Math.max(1, Math.round(d2)), 0, false, '');
+    }
+    // 回血
+    hero.hp = Math.min(hero.maxHp, hero.hp + 2 * healMul * tickDt * (pulse ? 1.5 : 1));
+    if (pulse) {
+      addFloater(hero.x, hero.y - 90, '奶光脉冲', '#ffd6ea');
+      tone(760, 0.1, 'sine', 0.04, 1000);
+    }
   }
 
   // 剑 L：2 秒免伤保护罩 + 弹开贴身敌人
@@ -4200,8 +5024,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     bubbleWaitT = 15;     // 不再设 cinematicT，人物移动/攻击/闪避全部照常
     // 抬高并左右拉开：不然正好被奶蛙身体挡住，玩家看不到选择
     var bubbleY = Math.min(y - 90, GROUND_Y - 150);
-    pickups.push({ kind: 'weaponPick', weapon: a, x: clamp(x - 115, cam.x + 80, cam.x + VIEW_W - 80), y: bubbleY, t: 0, bubble: true, life: 15 });
-    pickups.push({ kind: 'weaponPick', weapon: b, x: clamp(x + 115, cam.x + 80, cam.x + VIEW_W - 80), y: bubbleY, t: 0, bubble: true, life: 15 });
+    pickups.push({ kind: 'weaponPick', weapon: a, x: x - 115, y: bubbleY, t: 0, bubble: true, life: 15 });
+    pickups.push({ kind: 'weaponPick', weapon: b, x: x + 115, y: bubbleY, t: 0, bubble: true, life: 15 });
+    say('宝箱：' + (WEAPONS[a] ? WEAPONS[a].name : '武器') + ' / ' + (WEAPONS[b] ? WEAPONS[b].name : '武器') + '　按 J 选', '#ffe98a', 2.4);
     addParticles(x, y, '#cfe8ff', 22, 300);
     tone(820, 0.24, 'sine', 0.06, 1300);
   }
@@ -4256,9 +5081,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 闪避：期间完全无法命中，动作后还有 0.12 秒无敌尾巴；与护罩互斥
+  // 奶妈大招期间完全锁定：不能移动、跳、闪、攻击
+  function heroLocked() { return (hero.milkFloodT || 0) > 0; }
+
   function tryDodge() {
     if (phase !== 'playing' || paused || cinematicT > 0) return;
     if (statusLocked(hero)) return;
+    if (heroLocked()) return;
     if (hero.dodgeCd > 0) return;
     if (hero.immuneLock > 0) return;   // 护罩刚结束，1.2 秒内不能再闪
     hero.immuneLock = 1.2;
@@ -4560,22 +5389,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     } else {
       // 整张地图的武器只有两把：一把打怪掉、一把开宝箱
     run.killCount = (run.killCount || 0) + 1;
-    // 前 90 秒：第 3 只怪必掉一把武器，保证开局就能体验到"换武器"
-    if (run.killCount === 3 && !run.stageWeaponDrops) {
-      var w3 = rollWeaponKey(enemyAtkCat(e)) || 'sword';
+    // D4：第 1 关第 3 只怪 → 二选一（魔法棒 / 泡泡枪）直接进 B 槽
+    if (run.stage === 1 && run.killCount === 3 && !run.stageWeaponDrops && !run.thirdKillDone) {
       run.stageWeaponDrops = 1;
-      pickups.push({ x: e.x, y: e.y - 12, kind: 'weapon', weapon: w3, t: 0, drop: true, vy: -380, vx: 0 });
-      say('第 3 只怪必掉武器：' + (WEAPONS[w3] ? WEAPONS[w3].name : '一把武器'), '#ffe066', 2);
-      addParticles(e.x, e.y, '#ffe066', 22, 320);
+      run.thirdKillDone = 1;
+      firstKillChoice();
     }
-    // 每 10 连击必掉一件稀有：给"连续输出"一个可见的回报
-    if (combo > 0 && combo % 10 === 0) {
-      var rk2 = pick(['milk', 'lid', 'redTea', 'blueCup']);
-      pickups.push({ x: e.x, y: e.y - 12, kind: rk2, t: 0, drop: true, vy: -360, vx: rand(-90, 90) });
-      addFloater(e.x, e.y - 84, combo + ' 连击奖励！', '#ffd166', true);
-      addParticles(e.x, e.y, '#ffd166', 24, 340);
-      say(combo + ' 连击 · 掉了一件稀有', '#ffd166', 1.6);
-    }
+    // 连击奖励已取消：每 10 连击不再额外掉稀有，只保留连击数字与分数倍率
     // 一局三次武器机会之一：第 3 只怪必出一把
       // 精英怪只走上面那张自己的掉落表，这里整段跳过（否则会多掉一件）
       if (!e.isElite) dropFromTable('normal', e, e.x, e.y - 10);
@@ -4629,6 +5449,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       return;
     }
     if (hero.invuln > 0 || hero.dodgeT > 0 || hero.dodgeTail > 0) return;   // 闪避期间完全无法命中
+    // D6：体型小 = 判定小。全项目有 50 处「|hero.x - e.x| < 固定值」的命中判定，
+    // 逐处乘 sizeMul 改动面太大；这里按体型折算一次「打空」概率，等效于判定框缩小。
+    var szm = hero.sizeMul || 1;
+    if (szm < 1 && Math.random() < (1 - szm) * 0.6) {
+      addFloater(hero.x, hero.y - 60, '闪开！', '#9dffb0');
+      return;
+    }
     // 奶果护盾：先吃伤害
     if (hero.guardHp > 0) {
       var gAbs = Math.min(hero.guardHp, dmg);
@@ -4828,6 +5655,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 旧的出怪入口（大地图模式已不用）
 
   function update(dt) {
+    uiT += dt;                     // 界面动画计时（菜单/建角/设置）
     if (restartGuard > 0) restartGuard -= dt;
     if (bannerT > 0) bannerT -= dt;
     if (flash > 0) flash -= dt;
@@ -4842,10 +5670,21 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       return;
     }
 
+    // 标题屏 3 秒后自动进主菜单（也可以按任意键直接进）
+    if (phase === 'title' && uiT > 3) { enterMenu(); return; }
+
+    // 调试/自动试玩：skipUi 直接跳过开局界面进游戏
+    if (R.skipUi > 0.5 && (phase === 'title' || phase === 'menu' || phase === 'create')) {
+      if (!hasSave()) { confirmCreate(); return; }
+      continueSave(); return;
+    }
+
     updateParticles(dt);
     updateFloaters(dt);
     for (var p = 0; p < pickups.length; p++) pickups[p].t += dt;
 
+    // 据点（D3）：有自己的走位与交互
+    if (phase === 'hub') { updateHub(dt); return; }
     if (phase !== 'playing') return;
 
     // 三选一面板打开时冻结世界，只走面板计时
@@ -4853,7 +5692,14 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     elapsed += dt;
 
+    // 调试：autoDieAfter 秒后强制倒下（验证结算页用）
+    // 注意：规则数值会被 clamp 到最小 0.01，所以 0 会变成 0.01，阈值要 >1
+    if (R.autoDieAfter > 1 && elapsed >= R.autoDieAfter && !dying) {
+      hero.hp = 0; heroDown();
+    }
+
     updateHero(dt);
+    updateMilkBeam(dt);          // D7：奶杖的自动奶光
     updateEnemies(dt);
     updateProjectiles(dt);
     updateCompanions(dt);
@@ -5117,6 +5963,39 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       }
     }
     if (h.invuln > 0) h.invuln -= dt;
+    // ===== D6/D7 角色技能计时 =====
+    if (h.fastManT > 0) h.fastManT -= dt;
+    if (h.milkSuckT > 0) h.milkSuckT -= dt;
+    if (h.milkFloodT > 0) {
+      h.milkFloodT -= dt;
+      h.milkFloodHit = (h.milkFloodHit || 0) + dt;
+      // 全屏持续伤害：每 0.25 秒一跳
+      if (h.milkFloodHit >= 0.25) {
+        h.milkFloodHit -= 0.25;
+        for (var mf = 0; mf < enemies.length; mf++) {
+          var mfe = enemies[mf];
+          if (mfe.dead) continue;
+          damageEnemy(mfe, mfe.isBoss || mfe.isStageBoss ? 6 : 12, 0, false, '');
+        }
+      }
+      if (h.milkFloodT <= 0) {
+        h.milkFloodT = 0;
+        h.invuln = Math.max(h.invuln, 1.2);      // 演出结束 1.2s 无敌余韵
+        for (var kb = 0; kb < enemies.length; kb++) {
+          var kbe = enemies[kb];
+          if (!kbe.dead && Math.abs(kbe.x - h.x) < 260) {
+            kbe.vx += Math.sign(kbe.x - h.x) * 420;
+            kbe.stun = Math.max(kbe.stun || 0, 0.6);
+          }
+        }
+        addParticles(h.x, h.y, '#fff0f6', 30, 420);
+      }
+    }
+    if (h.catapultT > 0) {
+      h.catapultT += dt;
+      h.catapultHold = Math.min(2, (h.catapultHold || 0) + dt);
+      if (h.catapultT > 4) releaseCatapult();        // 兜底：卡在蓄力不出手
+    }
     if (h.hurtT > 0) h.hurtT -= dt;
     if (h.attackT > 0) h.attackT -= dt;
     if (h.attackLock > 0) h.attackLock -= dt;
@@ -5205,7 +6084,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     } else if (h.dashT > 0) {
       h.vx = h.dashDir * R.dashSpeed * (0.6 + 0.4 * (h.dashT / R.dashTime));
     } else {
-      if (h.hurtT > 0) {
+      if (h.milkFloodT > 0) {
+        h.vx = 0;                      // 奶妈大招：完全不能动
+      } else if (h.catapultT > 0) {
+        h.vx = move * R.runSpeed * 0.5 * (h.spdMul || 1);   // 蓄力时移速减半
+      } else if (h.hurtT > 0) {
         h.vx *= 0.90;
       } else if (h.attackT > 0) {
         h.vx *= 0.80;
@@ -5216,7 +6099,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         } else {
           h.runT = 0; h.running = false;
         }
-        h.vx = move * R.runSpeed * (h.running ? R.runMul : 1) * statusSpeedMul(h) * heroSpdBuff();
+        h.vx = move * R.runSpeed * (h.running ? R.runMul : 1) * statusSpeedMul(h) * heroSpdBuff() * (h.spdMul || 1);
         if (h.running && Math.random() < dt * 12) {
           addParticles(h.x - h.facing * 16, h.y + HERO_H / 2 - 4, '#cfe8ff', 2, 140);
         }
@@ -7371,6 +8254,19 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
               flash = Math.max(flash, 0.14);
               tone(110, 0.35, 'sawtooth', 0.09, 60);
             }
+            // D6：投石机大石头落地炸开
+            if (p.kind === 'slingBig' && p.boomR) {
+              var sbr = p.boomR;
+              effects.push({ kind: 'bigBlast', x: p.x, y: p.y, r: sbr, life: 0.5, t: 0 });
+              for (var sbe = 0; sbe < enemies.length; sbe++) {
+                var sbee = enemies[sbe];
+                if (sbee.dead) continue;
+                if (dist(sbee.x, sbee.y, p.x, p.y) > sbr + sbee.w * 0.4) continue;
+                damageEnemy(sbee, Math.round(p.dmg * 0.5), (sbee.x >= p.x ? 1 : -1) * 320, true, '');
+              }
+              addParticles(p.x, p.y, '#c8a06a', 26, 400);
+              shake = Math.max(shake, 0.34);
+            }
             addParticles(p.x, p.y, p.kind === 'phoenix' ? '#ff9a3a' : (p.kind === 'arrow' || p.kind === 'bigarrow' ? '#d9ffb8' : '#bff0ff'), 10, 240);
             if (p.pierce > 0) p.pierce--;
             else p.life = 0;
@@ -7479,7 +8375,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   var PLAYER_BULLETS = {
     ball: 1, bolt: 1, arrow: 1, bigarrow: 1, cream: 1,
     cheese: 1, cheeseSmall: 1, dragon: 1, phoenix: 1,
-    meteor: 1, arrowfall: 1, snakeShadow: 1, snakeFan: 1, gunBullet: 1, bigShell: 1, rainLaser: 1, fistPunch: 1, bubble: 1, poisonRain: 1
+    meteor: 1, arrowfall: 1, snakeShadow: 1, snakeFan: 1, gunBullet: 1, bigShell: 1, rainLaser: 1, fistPunch: 1, bubble: 1, poisonRain: 1,
+    slingStone: 1, slingBig: 1
   };
   // 弹幕相消：玩家弹体撞上敌方弹体一起消失
   function resolveBulletClash() {
@@ -7676,6 +8573,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       // 武器气泡：前 2 秒锁定，之后 15 秒内玩家自己按攻击键（手机点攻击键）确认选择；
       // 超时没选就一起消失换一瓶奶。不再「走近自动选」，否则玩家根本看不到选择界面。
       if (p.kind === 'weaponPick' || p.kind === 'lootPick') {
+        // 固定在开箱处（世界坐标）：不跟随主角，也不吸附到镜头边缘
         if (p.life !== undefined && p.life !== null) {
           p.life -= dt;
           if (p.life <= 0) { expireBubbles(); return; }
@@ -7891,25 +8789,27 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 大 BOSS：小 Boss 的 3 倍强度 + 随机 2~3 个攻击技能
   // 先起 15 秒倒计时，真正的大 Boss 等倒计时结束才刷新出来
   function spawnBigBoss(x) {
-    // 大 Boss：肥嘟嘟·肌肉形态 或 魅魔（魅魔只当大 Boss，不当小 Boss）
-    // 魅魔第二关才解锁：第一关只出肥嘟嘟·肌肉形态
-    // 大 Boss 池：第 1 关固定肌肉肥嘟嘟；第 2–3 关肥嘟嘟/魅魔；第 4 关起加入牛来妈妈·三倍体
-    // 大 Boss 池：第 1 关固定肌肉肥嘟嘟；第 2–3 关肥嘟嘟/魅魔；第 4 关起再加入牛来妈妈三倍体与鸳鸯
+    // D4：大 BOSS 池查存档，不再按关卡硬编码
     var st = run.stage || 1;
     var btype;
-    if (st === 1) btype = 'duduboss';
-    else if (st < 3) btype = (Math.random() < 0.5 ? 'duduboss' : 'meimo');
-    else if (st < 4) btype = (Math.random() < 0.5 ? 'duduboss' : 'meimo');
+    if (st === 1) btype = 'duduboss';          // 第 1 关固定肌肉肥嘟嘟
     else {
-      var bpool2 = ['duduboss', 'meimo', 'boss', 'mandarin', 'moth', 'heishan'];
-      btype = bpool2[Math.floor(Math.random() * bpool2.length)];
-    }
-    // 第 3 关：鸳鸯 / 大飞蛾 / 黑山老妖首次登场（此后它们已在常驻池里，不再额外覆盖）
-    if (st === 3) {
-      var extraB = Math.random();
-      if (extraB < 0.18) btype = 'mandarin';
-      else if (extraB < 0.36) btype = 'moth';
-      else if (extraB < 0.52) btype = 'heishan';
+      var ownedB = (SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : [];
+      // 正式大 BOSS 池：优先用已解锁的「大 BOSS 档」
+      var cand = [];
+      for (var bi = 0; bi < ENEMY_BIGBOSS_POOL.length; bi++) {
+        if (ownedB.indexOf(ENEMY_BIGBOSS_POOL[bi]) >= 0) cand.push(ENEMY_BIGBOSS_POOL[bi]);
+      }
+      // 兜底：已解锁的精英可当大 BOSS（策划 §5.2.1 的兜底规则）
+      if (cand.length < 3) {
+        for (var ei = 0; ei < ELITE_ORDER.length; ei++) {
+          if (ownedB.indexOf(ELITE_ORDER[ei]) >= 0 && cand.indexOf(ELITE_ORDER[ei]) < 0) cand.push(ELITE_ORDER[ei]);
+        }
+      }
+      if (ownedB.indexOf('duduboss') >= 0) cand.push('duduboss');
+      if (ownedB.indexOf('boss') >= 0) cand.push('boss');
+      if (!cand.length) cand = ['duduboss', 'meimo'];
+      btype = cand[Math.floor(Math.random() * cand.length)];
     }
     run.pendingBoss = { x: x, type: btype };
     run.bossIntroT = 10;
@@ -7990,15 +8890,35 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     run.stageNew = [];
     if ((run.stage || 1) < 2) return;
     if (!run.unlocked) run.unlocked = ['grunt', 'wizard'];
-    var basics = UNLOCK_BASE.filter(function (t) { return run.unlocked.indexOf(t) < 0; });
-    var advs = UNLOCK_ADV.filter(function (t) { return run.unlocked.indexOf(t) < 0; });
-    var got = [];
-    if (basics.length) got.push(basics[Math.floor(rnd() * basics.length)]);
-    if (advs.length) got.push(advs[Math.floor(rnd() * advs.length)]);
-    for (var i = 0; i < got.length; i++) {
-      if (run.unlocked.indexOf(got[i]) < 0) run.unlocked.push(got[i]);
-      run.stageNew.push(got[i]);
+    // D4：解锁表存在存档，本关只是把已解锁的全部装进 run.unlocked
+    if (SAVE && SAVE.unlocked.enemies) {
+      for (var si = 0; si < SAVE.unlocked.enemies.length; si++) {
+        var ek = SAVE.unlocked.enemies[si];
+        if (run.unlocked.indexOf(ek) < 0) run.unlocked.push(ek);
+      }
     }
+  }
+
+  // 通关后解锁敌人：1 普通 + 1 精英 + 1 大 BOSS（第 2/5/8… 关）
+  function grantEnemyUnlocks(stage) {
+    if (!SAVE) return [];
+    if (!SAVE.unlocked.enemies) SAVE.unlocked.enemies = ['grunt', 'wizard', 'druid', 'boss', 'duduboss'];
+    var got = [];
+    // 第 1 关通关：普通肥嘟嘟（打赢肌肉形态才放小只的进池）
+    if (stage === 1) { if (saveUnlock('enemies', 'feidudu')) got.push('肥嘟嘟'); return got; }
+    if (!enemyUnlockGate(stage)) return got;
+    var owned = SAVE.unlocked.enemies;
+    var n = drawFromPool(ENEMY_NORMAL_POOL, owned, 1);
+    var el = drawFromPool(ENEMY_ELITE_POOL, owned, 1);
+    var bb = drawFromPool(ENEMY_BIGBOSS_POOL, owned, 1);
+    var all = n.concat(el, bb);
+    for (var i = 0; i < all.length; i++) {
+      if (saveUnlock('enemies', all[i])) {
+        var et5 = ENEMY_TYPES[all[i]];
+        got.push(et5 ? et5.label : all[i]);
+      }
+    }
+    return got;
   }
 
   // 抽样：本关新解锁 40% / 老怪 60%；oldOnly = 只出老类型（野外散兵用）
@@ -8038,18 +8958,20 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     tone(240, 0.3, 'sawtooth', 0.06, 320);
   }
 
-  // 精英：每关解锁 1 只；第 1 关固定斧头酱板鸭（唯一 52HP，负责教学位）
+  // 精英：第 1 关固定德鲁伊牛来（策划 §5.2.1 的精英位）
   function pickStageElite() {
     if (!run.usedElites) run.usedElites = [];
     var st = run.stage || 1;
-    if (st === 1) {
-      if (run.usedElites.indexOf('axeDuck') < 0) run.usedElites.push('axeDuck');
-      return 'axeDuck';
-    }
-    var left = ELITE_ORDER.filter(function (t) { return run.usedElites.indexOf(t) < 0; });
-    if (!left.length) left = ELITE_ORDER.slice();   // 第 4 关起全开，随机
-    var one = left[Math.floor(rnd() * left.length)];
-    if (run.usedElites.indexOf(one) < 0) run.usedElites.push(one);
+    if (st === 1) return 'druid';
+    // D4：已解锁的精英里随机
+    var owned = (SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : ELITE_ORDER;
+    var cand = ELITE_ORDER.filter(function (t) {
+      return owned.indexOf(t) >= 0 && run.usedElites.indexOf(t) < 0;
+    });
+    if (!cand.length) cand = ELITE_ORDER.filter(function (t) { return owned.indexOf(t) >= 0; });
+    if (!cand.length) cand = ELITE_ORDER.slice();
+    var one = cand[Math.floor(rnd() * cand.length)];
+    run.usedElites.push(one);
     return one;
   }
 
@@ -8123,14 +9045,24 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
   // 能当 Boss 的种类（除普通牛来）
   function pickBossType() {
-    // 安全阀：普通牛来（grunt）永远不能当 Boss
-    function safeBoss(t) { return (!t || t === 'grunt' || !ENEMY_TYPES[t]) ? 'boss' : t; }
+    // 安全阀：普通牛来（grunt）不当小 Boss（兜底规则里它仍可作「·狂暴」变体）
+    function safeBoss(t) { return (!t || !ENEMY_TYPES[t]) ? 'boss' : t; }
     if (R.bossType && R.bossType !== 'grunt' && (R.bossType === 'boss' || ENEMY_TYPES[R.bossType])) return R.bossType;
-    // 第 1 关第 1 只小 Boss 固定牛来妈妈；第 2 关起全部随机（排除普通牛来）
+    // 第 1 关第 1 只小 Boss 固定牛来妈妈
     if ((run.stage || 1) === 1 && (run.miniKilled || 0) === 0) return 'boss';
-    var cand = bossPool().filter(function (k) { return k !== 'grunt'; });
-    if (!cand.length) cand = ['boss'];
-    return safeBoss(cand[Math.floor(Math.random() * cand.length)]);
+    // D4：已解锁的普通怪可以当小 BOSS（策划兜底规则）
+    var owned = (SAVE && SAVE.unlocked.enemies) ? SAVE.unlocked.enemies : [];
+    var formal = owned.filter(function (k) {
+      return (k === 'boss' || k === 'duduboss' || k === 'mini' || k === 'meimo') && ENEMY_TYPES[k];
+    });
+    var normalAsMini = owned.filter(function (k) {
+      return ENEMY_TYPES[k] && !ENEMY_TYPES[k].boss && k !== 'grunt' && k !== 'duduboss' && k !== 'mini';
+    });
+    // 正式 BOSS 满 3 个就不再借普通怪
+    var pool = formal.length >= 3 ? formal : formal.concat(normalAsMini);
+    if (!pool.length) pool = ['boss'];
+    var one = pool[Math.floor(Math.random() * pool.length)];
+    return safeBoss(one);
   }
   // Boss 显示名
   function bossLabel(e) {
@@ -9395,6 +10327,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     drawSky();
     drawFar();
+    if (phase === 'menu' || phase === 'create' || phase === 'title' || phase === 'hub') {
+      // 开局界面：只画一层静态背景，不碰关卡世界（还没建关）
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawOverlay();
+      return;
+    }
     ctx.save(); ctx.translate(-cam.x, -cam.y);
     drawMidGround();
     drawGround();
@@ -9426,6 +10364,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawTouchUI();
+    drawMilkFlood();          // D7：全屏牛奶要盖在世界之上
     drawPauseBtn();
     drawBossArrow();
     drawHUD();
@@ -9465,6 +10404,90 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       accent: mixColor(A.accent, B.accent, f)
     };
     return palCacheV;
+  }
+
+  // 上升气流配色：跟着当前地图调色带走，但强制拉成高饱和鲜艳色，
+  // 并按背景明暗换亮度 / 必要时转色相，保证亮地图（樱花、雪地）和暗地图（夜空、溶洞）上都看得清。
+  var udPalCacheKey = '', udPalCache = null;
+  function hslToRgbArr(h, s, l) {
+    h = (((h % 360) + 360) % 360) / 360;
+    var q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    function f1(t) {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    }
+    return [Math.round(f1(h + 1 / 3) * 255), Math.round(f1(h) * 255), Math.round(f1(h - 1 / 3) * 255)];
+  }
+  function rgbToHsl(c) {
+    var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    var h = 0, s = 0, l = (mx + mn) / 2;
+    if (mx !== mn) {
+      var d = mx - mn;
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (mx === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  function lumOf(c) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
+  function hslCss(h, s, l, a) {
+    h = ((h % 360) + 360) % 360;
+    return 'hsla(' + Math.round(h) + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%,' + a + ')';
+  }
+  function updraftPalette() {
+    var z = zoneMix();
+    var tc = clamp(z.i + z.f, 0, 2);
+    var i = Math.min(PAL.length - 1, Math.floor(tc)), f = clamp(tc - i, 0, 1);
+    var key = i + ':' + f.toFixed(2);
+    if (udPalCacheKey === key && udPalCache) return udPalCache;
+    var A = PAL[i], B = PAL[i + 1] || PAL[i];
+    function mixCh(k) {
+      return [lerp(A[k][0], B[k][0], f), lerp(A[k][1], B[k][1], f), lerp(A[k][2], B[k][2], f)];
+    }
+    var acc = mixCh('accent'), top = mixCh('skyTop'), bot = mixCh('skyBot');
+    var bgLum = (lumOf(top) + lumOf(bot)) * 0.5;
+    var dark = bgLum < 0.46;
+    var hsl = rgbToHsl(acc);
+    var s = Math.max(0.9, Math.min(1, hsl[1] + 0.15));   // 高饱和：荧光感
+    // 网格搜一遍：色相离背景要够远、亮度差要够大，取综合分最高的那组（结果缓存，不影响帧率）
+    var bgHueA = rgbToHsl(top)[0], bgHueB = rgbToHsl(bot)[0];
+    function hueGap(a, b) {
+      var d = Math.abs(((a - b) % 360 + 360) % 360);
+      return d > 180 ? 360 - d : d;
+    }
+    var hueList = [0, 55, -55, 120, -120, 180];
+    var lightList = [0.42, 0.34, 0.5, 0.62, 0.26, 0.7];
+    var bestScore = -1, h = hsl[0], l = 0.42;
+    for (var hi = 0; hi < hueList.length; hi++) {
+      var ch = hsl[0] + hueList[hi];
+      var hGap = Math.min(hueGap(ch, bgHueA), hueGap(ch, bgHueB));
+      for (var li = 0; li < lightList.length; li++) {
+        var cl = lightList[li];
+        var cLum = lumOf(hslToRgbArr(ch, s, cl));
+        var lGap = Math.abs(cLum - bgLum);
+        // 亮度差为主，色相差为辅；两者都达标才优先
+        var score = Math.min(lGap, 0.3) * 6 + Math.min(hGap, 80) / 80 * 1.6;
+        if (lGap >= 0.22 && hGap >= 50) score += 3;
+        if (score > bestScore) { bestScore = score; h = ch; l = cl; }
+      }
+    }
+    var coreL = Math.min(0.96, l + (dark ? 0.2 : 0.16));
+    var coreS = Math.min(1, s + 0.06);
+    udPalCache = {
+      dark: dark,
+      css: function (a) { return hslCss(h, s, l, a); },
+      cssCore: function (a) { return hslCss(h, coreS, coreL, a); },
+      trim: dark ? 'rgba(255,255,255,0.9)' : 'rgba(15,10,30,0.6)'
+    };
+    udPalCacheKey = key;
+    return udPalCache;
   }
 
   // 当前段位的天空顶部颜色，返回原始 [r,g,b] 数组：给需要做数值计算（亮度等）的地方用，
@@ -10310,6 +11333,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (!h.grounded) squash = 0.94; else if (h.attackT > 0) squash = 1.06;
     var base = HERO_DRAW;
     var morphed = statusOf(h) === 'morph';
+    // 判定框随体型缩放（奶皮 0.8）
+    var szMul = h.sizeMul || 1;
     ctx.save();
     ctx.globalAlpha = blink ? 0.42 : 1;
     ctx.fillStyle = 'rgba(20,40,20,0.28)';
@@ -10326,11 +11351,25 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     ctx.scale(h.facing, 1);
     if (h.laughT > 0) ctx.scale(1 + Math.sin(elapsed * 40) * 0.04, 1 - Math.sin(elapsed * 40) * 0.03);
     ctx.scale(1 / squash, squash);
+    // D6：体型（奶皮 0.8）
+    if (szMul !== 1) ctx.scale(szMul, szMul);
     if (morphed) drawDoll(ctx, base);
     else if (h.megaT > 0) drawMegaCheese(ctx, base);
     else drawCharacter(ctx, 'hero', base);
+    // D8：穿搭换色（画完再叠 source-atop 染色，只染已有像素）
+    var of3 = curOutfit();
+    var ofInfo = OUTFIT_INFO[of3];
+    if (ofInfo && of3 !== 'default') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = ofInfo.body;
+      ctx.fillRect(-base / 2, -base / 2, base, base);
+      ctx.restore();
+    }
     ctx.restore();
     if (!morphed) drawHeroWeapon(h);
+    drawMilkBeam();          // D7：奶光画在角色之上
     drawStatusFx(h, base);
     drawHeroBuffs(h);
     if (h.shieldT > 0) {
@@ -10392,6 +11431,42 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 武器图标：剑 / 魔法棒 / 弓箭 / 奶酪 / 蛇矛
   function drawWeaponIcon(g, key, size) {
     var u = size / 100;
+    // ===== D6/D7 角色专属武器图标 =====
+    if (key === 'sling') {
+      g.save(); g.scale(u, u);
+      g.strokeStyle = '#8a6a3a'; g.lineWidth = 5; g.lineCap = 'round';
+      // Y 形弹弓
+      g.beginPath(); g.moveTo(0, 34); g.lineTo(0, 0); g.stroke();
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(-16, -26); g.stroke();
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(16, -26); g.stroke();
+      // 皮筋
+      g.strokeStyle = '#e05a4a'; g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(-16, -26); g.lineTo(0, -8); g.lineTo(16, -26); g.stroke();
+      // 石头
+      g.fillStyle = '#c8a06a';
+      g.beginPath(); g.arc(0, -10, 7, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(70,45,20,0.8)'; g.lineWidth = 1.6; g.stroke();
+      g.restore();
+      return;
+    }
+    if (key === 'staff') {
+      g.save(); g.scale(u, u);
+      // 杖身
+      g.strokeStyle = '#e8c8a0'; g.lineWidth = 7; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(0, 40); g.lineTo(0, -14); g.stroke();
+      // 奶瓶头
+      g.fillStyle = '#fff6e0';
+      g.beginPath(); g.ellipse(0, -28, 15, 18, 0, 0, TAU); g.fill();
+      g.strokeStyle = '#d8a878'; g.lineWidth = 3; g.stroke();
+      g.fillStyle = '#ffd6ea';
+      g.beginPath(); g.ellipse(0, -26, 9, 11, 0, 0, TAU); g.fill();
+      // 光晕
+      g.globalAlpha = 0.55;
+      g.fillStyle = '#ffeaf4';
+      g.beginPath(); g.arc(0, -28, 24, 0, TAU); g.fill();
+      g.restore();
+      return;
+    }
     g.save();
     g.scale(u, u);
     if (key === 'sword') {
@@ -10662,8 +11737,69 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     g.fillRect(-W * 0.18, yGripEnd + 3, W * 0.36, 3 * u);
   }
 
-  function drawHeroWeapon(h) {
-    var w = weaponDef();
+  // D7：奶光渲染 —— 从奶妈身上拉出一条粗光柱连到目标
+  function drawMilkBeam() {
+    if (weaponDef().key !== 'staff') return;
+    if ((hero.milkFloodT || 0) > 0) return;
+    var ts = hero.beamTargets || [];
+    var isSuck = (hero.milkSuckT || 0) > 0;
+    var cols = ['#ffd6ea', '#ffb3d9', '#ffe6f2'];
+    for (var i = 0; i < ts.length; i++) {
+      var e = ts[i];
+      if (!e || e.dead) continue;
+      var x0 = hero.x + hero.facing * 22, y0 = hero.y - 10;
+      var x1 = e.x, y1 = e.y - 6;
+      var pulseW = 9 + Math.sin(elapsed * 9 + i) * 2.5;
+      var g = ctx.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, 'rgba(255,236,246,0.95)');
+      g.addColorStop(0.6, isSuck ? 'rgba(255,190,225,0.8)' : 'rgba(255,214,234,0.7)');
+      g.addColorStop(1, 'rgba(255,255,255,0.35)');
+      ctx.save();
+      ctx.strokeStyle = g;
+      ctx.lineWidth = pulseW;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      // 内芯
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = pulseW * 0.4;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      // 目标处的小光点
+      ctx.fillStyle = cols[i % cols.length];
+      ctx.beginPath(); ctx.arc(x1, y1, 10 + Math.sin(elapsed * 12) * 2, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // D7：全屏牛奶演出
+  function drawMilkFlood() {
+    if ((hero.milkFloodT || 0) <= 0) return;
+    var total = 4.5, left = hero.milkFloodT, passed = total - left;
+    var h01;
+    if (passed < 1.5) h01 = (1 / 3) * (passed / 1.5);        // 起：1/3 → 满
+    else if (passed < 3.5) h01 = 1;                           // 淹没 2 秒
+    else h01 = Math.max(0, 1 - (passed - 3.5));               // 退去 1 秒
+    var fh = cssH * h01;
+    ctx.save();
+    var g = ctx.createLinearGradient(0, cssH - fh, 0, cssH);
+    g.addColorStop(0, 'rgba(255,252,246,0.86)');
+    g.addColorStop(1, 'rgba(255,240,220,0.96)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, cssH - fh, cssW, fh);
+    // 浪头
+    if (h01 > 0.02) {
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.beginPath();
+      ctx.moveTo(0, cssH - fh);
+      for (var wx = 0; wx <= cssW; wx += 24) {
+        ctx.lineTo(wx, cssH - fh + Math.sin(wx * 0.02 + elapsed * 6) * 9);
+      }
+      ctx.lineTo(cssW, cssH); ctx.lineTo(0, cssH);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawHeroWeapon(h) {    var w = weaponDef();
     if (w.key === 'tongue') {
       // 舌鞭：舌尖从嘴里弹出去，出手快
       var tsw = h.attackT > 0 ? Math.sin(clamp(h.attackT / 0.2, 0, 1) * Math.PI) : 0;
@@ -11505,6 +12641,23 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         ctx.fillStyle = '#ffd88a';
         ctx.fillRect(-30, -3, 18, 6);
         ctx.restore();
+      } else if (p.kind === 'slingStone' || p.kind === 'slingBig') {
+        // 弹弓石头：灰褐色不规则圆，大石头有描边与拖尾
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.born * 8);
+        ctx.fillStyle = p.kind === 'slingBig' ? '#b08a5a' : '#c8a06a';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.92, 0, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(70,45,20,0.8)';
+        ctx.lineWidth = p.kind === 'slingBig' ? 3 : 1.5;
+        ctx.stroke();
+        if (p.kind === 'slingBig') {
+          ctx.fillStyle = 'rgba(255,240,210,0.5)';
+          ctx.beginPath(); ctx.ellipse(-p.r * 0.3, -p.r * 0.3, p.r * 0.28, p.r * 0.22, 0, 0, TAU); ctx.fill();
+        }
+        ctx.restore();
       } else if (p.kind === 'gunBullet') {
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -11775,7 +12928,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     for (var i = 0; i < pickups.length; i++) {
       var p = pickups[i];
       if (p.kind !== 'weaponPick' && p.kind !== 'lootPick') continue;
-      if (p.x < cam.x - 120 || p.x > cam.x + VIEW_W + 120) continue;
+      if (p.x < cam.x - 40 || p.x > cam.x + VIEW_W + 40) continue;
+      if (p.y < cam.y - 40 || p.y > cam.y + VIEW_H + 40) continue;
       var bob = Math.sin(elapsed * 2.4 + p.x * 0.01) * 6;
       ctx.save();
       ctx.translate(p.x, p.y + bob);
@@ -11833,27 +12987,79 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   function drawPickups() {
-    // 上升气流（半透明气柱 + 上浮箭头）
+    // 上升气流（高饱和鲜艳气柱 + 上浮箭头；颜色跟随当前地图配色自动换）
     if (run.updrafts) {
       for (var ui2 = 0; ui2 < run.updrafts.length; ui2++) {
         var ud2 = run.updrafts[ui2];
         if (ud2.x < cam.x - 220 || ud2.x > cam.x + VIEW_W + 220) continue;
+        var upc = updraftPalette();
+        var pulse = 0.5 + Math.sin(elapsed * 3.2) * 0.5;
+        var hu = ud2.r * 0.5, tu = ud2.r * 0.3;
         ctx.save();
-        ctx.globalAlpha = 0.16 + Math.sin(elapsed * 3) * 0.05;
+        // 外层柔光气柱
         var ug2 = ctx.createLinearGradient(0, ud2.y1, 0, ud2.y0);
-        ug2.addColorStop(0, 'rgba(207,232,255,0.03)');
-        ug2.addColorStop(1, 'rgba(207,232,255,0.55)');
+        ug2.addColorStop(0, upc.css(0.16));
+        ug2.addColorStop(0.55, upc.css(0.36 + pulse * 0.1));
+        ug2.addColorStop(1, upc.css(0.62 + pulse * 0.14));
         ctx.fillStyle = ug2;
         ctx.beginPath();
-        ctx.moveTo(ud2.x - ud2.r * 0.5, ud2.y0); ctx.lineTo(ud2.x + ud2.r * 0.5, ud2.y0);
-        ctx.lineTo(ud2.x + ud2.r * 0.28, ud2.y1); ctx.lineTo(ud2.x - ud2.r * 0.28, ud2.y1);
+        ctx.moveTo(ud2.x - hu, ud2.y0); ctx.lineTo(ud2.x + hu, ud2.y0);
+        ctx.lineTo(ud2.x + tu, ud2.y1); ctx.lineTo(ud2.x - tu, ud2.y1);
         ctx.closePath(); ctx.fill();
-        for (var ua2 = 0; ua2 < 3; ua2++) {
-          var ph2 = ((elapsed * 0.55 + ua2 * 0.33) % 1);
-          ctx.globalAlpha = (1 - ph2) * 0.65;
+        // 内芯亮柱
+        var ug3 = ctx.createLinearGradient(0, ud2.y1, 0, ud2.y0);
+        ug3.addColorStop(0, upc.cssCore(0.14));
+        ug3.addColorStop(0.5, upc.cssCore(0.32 + pulse * 0.12));
+        ug3.addColorStop(1, upc.cssCore(0.66 + pulse * 0.16));
+        ctx.fillStyle = ug3;
+        ctx.beginPath();
+        ctx.moveTo(ud2.x - hu * 0.34, ud2.y0); ctx.lineTo(ud2.x + hu * 0.34, ud2.y0);
+        ctx.lineTo(ud2.x + tu * 0.34, ud2.y1); ctx.lineTo(ud2.x - tu * 0.34, ud2.y1);
+        ctx.closePath(); ctx.fill();
+        // 两侧描边：亮地图用深色边、暗地图用亮边，边界一眼就看得到
+        ctx.strokeStyle = upc.trim;
+        ctx.globalAlpha = 0.62 + pulse * 0.3;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(ud2.x - hu, ud2.y0); ctx.lineTo(ud2.x - tu, ud2.y1);
+        ctx.moveTo(ud2.x + hu, ud2.y0); ctx.lineTo(ud2.x + tu, ud2.y1);
+        ctx.stroke();
+        // 底部起始环：站在地上就能看出这里有气流
+        ctx.globalAlpha = 0.55 + pulse * 0.4;
+        ctx.strokeStyle = upc.css(0.95);
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(ud2.x, ud2.y0 - 2, hu * 0.92, 13, 0, 0, TAU);
+        ctx.stroke();
+        ctx.fillStyle = upc.css(0.28 + pulse * 0.16);
+        ctx.beginPath();
+        ctx.ellipse(ud2.x, ud2.y0 - 2, hu * 0.92, 13, 0, 0, TAU);
+        ctx.fill();
+        // 柱内上飘光点：让气流看起来"在动"
+        for (var sp = 0; sp < 7; sp++) {
+          var spPh = ((elapsed * 0.42 + sp * 0.143) % 1);
+          var spY = ud2.y0 + (ud2.y1 - ud2.y0) * spPh;
+          var spX = ud2.x + Math.sin(elapsed * 1.4 + sp * 2.3) * hu * 0.3;
+          var spR = 3.2 + Math.sin(elapsed * 4 + sp) * 1.2;
+          ctx.globalAlpha = (1 - spPh) * 0.85;
+          ctx.fillStyle = upc.cssCore(1);
+          ctx.beginPath(); ctx.arc(spX, spY, spR, 0, TAU); ctx.fill();
+        }
+        // 上浮箭头：4 个、更大、带描边
+        for (var ua2 = 0; ua2 < 4; ua2++) {
+          var ph2 = ((elapsed * 0.5 + ua2 * 0.25) % 1);
           var ay2 = ud2.y0 + (ud2.y1 - ud2.y0) * ph2;
-          ctx.strokeStyle = '#cfe8ff'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(ud2.x, ay2); ctx.lineTo(ud2.x, ay2 - 16); ctx.stroke();
+          var ax2 = ud2.x + Math.sin(elapsed * 2 + ua2 * 1.7) * hu * 0.24;
+          ctx.globalAlpha = (1 - ph2) * 0.95;
+          ctx.strokeStyle = upc.trim;
+          ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(ax2, ay2); ctx.lineTo(ax2, ay2 - 22); ctx.stroke();
+          ctx.lineWidth = 4.5;
+          ctx.strokeStyle = upc.css(1);
+          ctx.beginPath();
+          ctx.moveTo(ax2, ay2 - 22); ctx.lineTo(ax2 - 7, ay2 - 13);
+          ctx.moveTo(ax2, ay2 - 22); ctx.lineTo(ax2 + 7, ay2 - 13);
+          ctx.stroke();
         }
         ctx.restore();
       }
@@ -12522,7 +13728,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   function drawHUD() {
-    if (phase === 'title') return;
+    if (phase !== 'playing' && phase !== 'lost') return;
     var pad = 22 + SAFE_HUD_Y;
     bar(24, pad, 260, 22, hero.hp / Math.max(1, hero.maxHp), '#ff7a5c', '#ff3b2f', 'HP');
     bar(24, pad + 28, 220, 14, hero.ki / hero.maxKi, '#7fe4ff', '#3f9cff');
@@ -12566,30 +13772,45 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (biome.weather && biome.weather !== '无') meta.push(biome.weather);
     ctx.fillText(meta.join(' · ') + (biome.country ? '　' + biome.country : ''), cssW / 2, pad + 54);
     // 武器选择提示条（气泡存在时显示：锁定期 / 倒计时）
-    var bubbleCnt = 0;
-    for (var bc2 = 0; bc2 < pickups.length; bc2++) if (pickups[bc2].kind === 'weaponPick') bubbleCnt++;
-    if (bubbleCnt > 0) {
+    var bubbleCnt = 0, bubbleNames = [];
+    for (var bc2 = 0; bc2 < pickups.length; bc2++) {
+      var bp2 = pickups[bc2];
+      if (bp2.kind === 'weaponPick') {
+        bubbleCnt++;
+        bubbleNames.push(WEAPONS[bp2.weapon] ? WEAPONS[bp2.weapon].name : '武器');
+      } else if (bp2.kind === 'lootPick') {
+        bubbleCnt++;
+        var itn = bp2.item || {};
+        if (itn.name) bubbleNames.push(itn.name);
+        else if (itn.kind === 'revive') bubbleNames.push('复活币');
+        else if (itn.kind === 'supply') bubbleNames.push('补给包');
+        else if (itn.kind === 'weapon') bubbleNames.push(WEAPONS[itn.weapon] ? WEAPONS[itn.weapon].name : '武器');
+        else bubbleNames.push('战利品');
+      }
+    }
+    if (bubbleCnt > 0 && !choice.open) {
       ctx.save();
       ctx.textAlign = 'center';
       var bcy = cssH - 132;
+      var nameLine = '可选：' + bubbleNames.join('  /  ');
+      ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+      var nw2 = ctx.measureText(nameLine).width + 56;
+      var bw2 = Math.max(380, Math.min(nw2, cssW - 80));
       ctx.globalAlpha = 0.72;
       ctx.fillStyle = 'rgba(10,16,24,0.8)';
-      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(cssW / 2 - 170, bcy - 26, 340, 52, 12); ctx.fill(); }
-      else ctx.fillRect(cssW / 2 - 170, bcy - 26, 340, 52);
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(cssW / 2 - bw2 / 2, bcy - 26, bw2, 52, 12); ctx.fill(); }
+      else ctx.fillRect(cssW / 2 - bw2 / 2, bcy - 26, bw2, 52);
       ctx.globalAlpha = 1;
-      ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+      ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = bubbleLockT > 0 ? '#8fd8ff' : '#ffe98a';
+      ctx.fillText(nameLine, cssW / 2, bcy - 4);
+      ctx.font = '11px "Microsoft YaHei", sans-serif';
       if (bubbleLockT > 0) {
-        ctx.fillStyle = '#8fd8ff';
-        ctx.fillText('武器选择：' + bubbleLockT.toFixed(1) + ' 秒后可选', cssW / 2, bcy - 4);
-        ctx.font = '11px "Microsoft YaHei", sans-serif';
         ctx.fillStyle = 'rgba(200,230,255,0.75)';
-        ctx.fillText('先看清两边，结束后按 J / 攻击键选择', cssW / 2, bcy + 15);
+        ctx.fillText(bubbleLockT.toFixed(1) + ' 秒后可选 · 结束后按 J / 攻击键', cssW / 2, bcy + 15);
       } else {
-        ctx.fillStyle = '#ffe98a';
-        ctx.fillText('按 J / 攻击键选择一个武器', cssW / 2, bcy - 4);
-        ctx.font = '11px "Microsoft YaHei", sans-serif';
         ctx.fillStyle = 'rgba(255,240,180,0.8)';
-        ctx.fillText('剩余 ' + bubbleWaitT.toFixed(1) + ' 秒，超时改为奶瓶', cssW / 2, bcy + 15);
+        ctx.fillText('按 J / 攻击键选择 · 剩余 ' + bubbleWaitT.toFixed(1) + ' 秒，超时改奶瓶', cssW / 2, bcy + 15);
       }
       ctx.restore();
       ctx.textAlign = 'left';
@@ -12629,29 +13850,66 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     var wpn = weaponDef();
     var wx = 26, wy = pad + 112;
-    ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,0.32)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(wx, wy, 132, 30, 8); ctx.fill(); }
-    else ctx.fillRect(wx, wy, 132, 30);
-    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1.5;
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(wx, wy, 132, 30, 8); ctx.stroke(); }
-    ctx.save();
-    ctx.translate(wx + 18, wy + 15);
-    drawWeaponIcon(ctx, wpn.key, 30);
-    ctx.restore();
-    ctx.fillStyle = '#fff';
-    var nameSize = wpn.name.length > 3 ? 12 : 15;
-    ctx.font = 'bold ' + nameSize + 'px "Microsoft YaHei", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(wpn.name, wx + 36, wy + 20);
+    slotRects = [];
+    // ===== 双武器槽 HUD（D2）：左 A 右 B，当前激活的高亮 =====
+    (function drawSlots() {
+      var bw2 = 124, bh2 = 30, gpx = 6;
+      for (var si2 = 0; si2 < 2; si2++) {
+        var slot = si2 === 0 ? 'A' : 'B';
+        var skey = slotWeaponKey(slot);
+        var has = !!(skey && WEAPONS[skey]);
+        var act = (hero.weaponSlot === slot) && has;
+        var bx2 = wx + si2 * (bw2 + gpx);
+        slotRects.push({ slot: slot, x: bx2, y: wy, w: bw2, h: bh2 });
+        ctx.save();
+        ctx.globalAlpha = has ? 1 : 0.42;
+        ctx.fillStyle = act ? 'rgba(255,224,102,0.16)' : 'rgba(0,0,0,0.32)';
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx2, wy, bw2, bh2, 8); ctx.fill(); }
+        else ctx.fillRect(bx2, wy, bw2, bh2);
+        ctx.strokeStyle = act ? '#ffe066' : 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = act ? 2 : 1.3;
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx2, wy, bw2, bh2, 8); ctx.stroke(); }
+        else ctx.strokeRect(bx2, wy, bw2, bh2);
+        // 槽位字母
+        ctx.fillStyle = act ? '#ffe066' : 'rgba(255,255,255,0.5)';
+        ctx.font = 'bold 10px "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(slot, bx2 + 5, wy + 11);
+        if (has) {
+          ctx.save();
+          ctx.translate(bx2 + 18, wy + bh2 / 2);
+          drawWeaponIcon(ctx, skey, 26);
+          ctx.restore();
+          ctx.fillStyle = act ? '#fff' : 'rgba(255,255,255,0.75)';
+          var nsz = (WEAPONS[skey].name.length > 3) ? 11 : 14;
+          ctx.font = 'bold ' + nsz + 'px "Microsoft YaHei", sans-serif';
+          ctx.fillText(WEAPONS[skey].name, bx2 + 34, wy + 20);
+          // A 槽强化层数
+          if (slot === 'A') {
+            var lv2 = (SAVE && SAVE.heroes && SAVE.heroes[curHero.id] && SAVE.heroes[curHero.id].weaponLv) || 0;
+            if (lv2 > 0) {
+              ctx.fillStyle = lv2 >= 5 ? '#ffd166' : '#9dffb0';
+              ctx.font = 'bold 10px "Microsoft YaHei", sans-serif';
+              ctx.fillText('+' + lv2, bx2 + bw2 - 20, wy + 11);
+            }
+          }
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.font = '11px "Microsoft YaHei", sans-serif';
+          ctx.fillText('空', bx2 + 34, wy + 20);
+        }
+        ctx.restore();
+      }
+      // 切换提示
+      if (hero.weaponB) {
+        ctx.fillStyle = 'rgba(255,255,255,0.42)';
+        ctx.font = '10px "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Tab 切换', wx + 254 + 8, wy + 19);
+      }
+    })();
     // 固定状态栏：护盾 / 牛奶 / 奶盖 / 负面状态，带剩余时间
     drawStatusList(wx, wy + 40);
-    var nameW = ctx.measureText(wpn.name).width;
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.font = '11px "Microsoft YaHei", sans-serif';
-    var catName = (WEAPON_CATS[wpn.category] || WEAPON_CATS.melee).name;
-    ctx.fillText(catName === wpn.range ? catName : (catName + ' · ' + (wpn.range || '')), wx + Math.max(76, 40 + nameW + 6), wy + 20);
-    ctx.restore();
 
     if (combo > 1) {
       ctx.textAlign = 'right';
@@ -12889,7 +14147,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           startGame();          // 重开一局
         } else {
           paused = false;
-          phase = 'title';      // 回首页
+          enterMenu();          // 回主菜单
           banner = ''; bannerT = 0;
         }
         if (canvas.focus) canvas.focus();
@@ -13074,7 +14332,454 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 标题页 / 结算页
+  // ===== D3 据点绘制 =====
+  function hubCamX() {
+    var half = VIEW_W / 2;
+    return clamp(hub.x - half, 0, Math.max(0, HUB_W - VIEW_W));
+  }
+  function drawHub() {
+    var cx = hubCamX();
+    ctx.setTransform(dpr * fitScale, 0, 0, dpr * fitScale, dpr * ox, dpr * oy);
+    // 夜空
+    var g = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+    g.addColorStop(0, '#0d1b2a');
+    g.addColorStop(0.55, '#16324a');
+    g.addColorStop(1, '#1d4a56');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    // 星星
+    for (var si = 0; si < 60; si++) {
+      var sx3 = (si * 137.5) % VIEW_W, sy3 = (si * 71.3) % (VIEW_H * 0.55);
+      ctx.globalAlpha = 0.25 + 0.45 * Math.abs(Math.sin(uiT * 0.7 + si));
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(sx3, sy3, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+    // 月亮
+    ctx.fillStyle = 'rgba(255,246,200,0.9)';
+    ctx.beginPath(); ctx.arc(VIEW_W * 0.8, 110, 54, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(13,27,42,0.95)';
+    ctx.beginPath(); ctx.arc(VIEW_W * 0.8 + 22, 96, 48, 0, TAU); ctx.fill();
+
+    ctx.save();
+    ctx.translate(-cx, 0);
+    // 远处剪影
+    ctx.fillStyle = 'rgba(10,30,36,0.85)';
+    for (var hi = 0; hi < 12; hi++) {
+      var hx2 = hi * 190 + 40, hh2 = 120 + ((hi * 53) % 100);
+      ctx.fillRect(hx2, HUB_GROUND - hh2 - 40, 130, hh2 + 40);
+    }
+    // 地面
+    ctx.fillStyle = '#2a5a4a';
+    ctx.fillRect(0, HUB_GROUND, HUB_W, VIEW_H - HUB_GROUND + 60);
+    ctx.fillStyle = 'rgba(60,120,100,0.7)';
+    ctx.fillRect(0, HUB_GROUND, HUB_W, 10);
+    // 交互点
+    var pts = hubPoints();
+    for (var i = 0; i < pts.length; i++) {
+      var pt = pts[i];
+      var near = hub.near && hub.near.id === pt.id;
+      ctx.globalAlpha = pt.open ? 1 : 0.32;
+      // 底座
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.beginPath(); ctx.ellipse(pt.x, HUB_GROUND + 4, 52, 12, 0, 0, TAU); ctx.fill();
+      // 主体：一个带颜色的柜子
+      var bw3 = 76, bh3 = pt.id === 'gate' ? 122 : 88;
+      var by3 = HUB_GROUND - bh3;
+      ctx.fillStyle = 'rgba(18,36,32,0.92)';
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(pt.x - bw3 / 2, by3, bw3, bh3, 10); ctx.fill(); }
+      else ctx.fillRect(pt.x - bw3 / 2, by3, bw3, bh3);
+      ctx.strokeStyle = near ? '#ffe066' : pt.color;
+      ctx.lineWidth = near ? 3.5 : 2;
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(pt.x - bw3 / 2, by3, bw3, bh3, 10); ctx.stroke(); }
+      else ctx.strokeRect(pt.x - bw3 / 2, by3, bw3, bh3);
+      // 名字
+      ctx.fillStyle = pt.open ? pt.color : 'rgba(255,255,255,0.4)';
+      ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(pt.name, pt.x, by3 + bh3 / 2 + 6);
+      if (near && pt.open) {
+        ctx.fillStyle = '#ffe066';
+        ctx.font = 'bold 13px "Microsoft YaHei", sans-serif';
+        ctx.fillText('按 J', pt.x, by3 - 14);
+        ctx.globalAlpha = 0.5 + Math.sin(uiT * 6) * 0.3;
+        ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(pt.x, by3 - 4, 22, 0, TAU); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      if (!pt.open) {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.font = '10px "Microsoft YaHei", sans-serif';
+        ctx.fillText(pt.hint, pt.x, by3 + bh3 + 14);
+      }
+      ctx.globalAlpha = 1;
+    }
+    // 玩家
+    ctx.save();
+    ctx.translate(hub.x, hub.y);
+    ctx.scale(hub.facing, 1);
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath(); ctx.ellipse(0, 40, 26, 7, 0, 0, TAU); ctx.fill();
+    drawCharacter(ctx, 'hero', 96);
+    ctx.restore();
+    // 篝火
+    var fx = HUB_W * 0.035, fy = HUB_GROUND - 6;
+    ctx.fillStyle = 'rgba(255,150,60,' + (0.5 + Math.sin(uiT * 9) * 0.2) + ')';
+    ctx.beginPath(); ctx.ellipse(fx, fy - 12, 22, 30, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,230,120,0.85)';
+    ctx.beginPath(); ctx.ellipse(fx, fy - 8, 11, 18, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+
+    // 顶部 HUD
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(20, 16, 300, 42, 10); ctx.fill(); }
+    else ctx.fillRect(20, 16, 300, 42);
+    ctx.fillStyle = '#b6ff9d';
+    ctx.font = 'bold 17px "Microsoft YaHei", sans-serif';
+    var hd = heroDef(curHero.id);
+    ctx.fillText(hd.name + ' · ' + (SAVE ? (SAVE.currency.milkCoin | 0) : 0) + ' 奶币', 34, 43);
+    ctx.font = '12px "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.fillText('第 ' + (SAVE ? (SAVE.progress.stage | 0) : 1) + ' 关 · 已通 ' + (SAVE ? (SAVE.progress.clearedStages || []).length : 0) + ' 关', 34, 66);
+
+    // 首次进入引导
+    if (hub.hintT > 0) {
+      ctx.textAlign = 'center';
+      ctx.globalAlpha = Math.min(1, hub.hintT * 1.5);
+      ctx.fillStyle = 'rgba(0,0,0,0.62)';
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(cssW / 2 - 250, cssH * 0.14, 500, 44, 10); ctx.fill(); }
+      else ctx.fillRect(cssW / 2 - 250, cssH * 0.14, 500, 44);
+      ctx.fillStyle = '#ffe066';
+      ctx.font = 'bold 17px "Microsoft YaHei", sans-serif';
+      ctx.fillText('用 A / D 走动，靠近东西按 J；右边那扇门出去闯关', cssW / 2, cssH * 0.14 + 29);
+      ctx.globalAlpha = 1;
+    }
+    // 面板
+    if (hub.panel) drawHubPanel();
+    ctx.textAlign = 'left';
+  }
+
+  function drawHubPanel() {
+    ctx.fillStyle = 'rgba(4,10,8,0.86)';
+    ctx.fillRect(0, 0, cssW, cssH);
+    ctx.textAlign = 'center';
+    var title = { gate: '出征门 · 选一关', wardrobe: '衣柜 · 换角色 / 穿搭', jar: '奶罐 · 奶币与穿搭',
+      codex: '图鉴台', board: '公告板', memorial: '纪念牌', mail: '邮筒' }[hub.panel] || '';
+    ctx.font = 'bold ' + Math.min(30, cssW * 0.036) + 'px "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = '#ffe066';
+    ctx.fillText(title, cssW / 2, cssH * 0.14);
+
+    if (hub.panel === 'gate') {
+      var list = hubStageList();
+      var perCol = 6, cols = Math.ceil(list.length / perCol);
+      var bw4 = Math.min(150, (cssW - 160) / Math.max(1, cols) - 14);
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        var col = Math.floor(i / perCol), row = i % perCol;
+        var bx4 = cssW / 2 - (cols * (bw4 + 14)) / 2 + col * (bw4 + 14);
+        var by4 = cssH * 0.22 + row * 62;
+        var hot = (hub.sel === i);
+        ctx.fillStyle = hot ? 'rgba(255,224,102,0.18)' : 'rgba(255,255,255,0.07)';
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx4, by4, bw4, 52, 10); ctx.fill(); }
+        else ctx.fillRect(bx4, by4, bw4, 52);
+        ctx.strokeStyle = hot ? '#ffe066' : (it.main ? '#9dffb0' : 'rgba(255,255,255,0.22)');
+        ctx.lineWidth = hot ? 2.5 : 1.4;
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx4, by4, bw4, 52, 10); ctx.stroke(); }
+        else ctx.strokeRect(bx4, by4, bw4, 52);
+        ctx.fillStyle = it.main ? '#9dffb0' : '#fff';
+        ctx.font = 'bold 17px "Microsoft YaHei", sans-serif';
+        ctx.fillText('第 ' + it.stage + ' 关', bx4 + bw4 / 2, by4 + 23);
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = '11px "Microsoft YaHei", sans-serif';
+        ctx.fillText(it.main ? '主线' : (it.cleared ? '已通 · 可重打' : '未通'), bx4 + bw4 / 2, by4 + 41);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('左右选关 · 按 J 出发 · Esc 返回', cssW / 2, cssH * 0.9);
+    } else if (hub.panel === 'wardrobe') {
+      var hs = hubHeroList();
+      var cw5 = Math.min(210, (cssW - 200) / 3 - 18);
+      for (var j = 0; j < hs.length; j++) {
+        var hh = hs[j];
+        var hx3 = cssW / 2 - (hs.length * (cw5 + 18) - 18) / 2 + j * (cw5 + 18);
+        var hy3 = cssH * 0.26;
+        var hot2 = (hub.sel === j);
+        ctx.globalAlpha = hh.unlocked ? 1 : 0.42;
+        ctx.fillStyle = hh.cur ? 'rgba(182,255,157,0.14)' : (hot2 ? 'rgba(255,224,102,0.16)' : 'rgba(255,255,255,0.06)');
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(hx3, hy3, cw5, cw5 * 1.25, 14); ctx.fill(); }
+        else ctx.fillRect(hx3, hy3, cw5, cw5 * 1.25);
+        ctx.strokeStyle = hh.cur ? '#9dffb0' : (hot2 ? '#ffe066' : 'rgba(255,255,255,0.22)');
+        ctx.lineWidth = hh.cur ? 3 : (hot2 ? 2.5 : 1.4);
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(hx3, hy3, cw5, cw5 * 1.25, 14); ctx.stroke(); }
+        else ctx.strokeRect(hx3, hy3, cw5, cw5 * 1.25);
+        // 立绘
+        ctx.save();
+        ctx.translate(hx3 + cw5 / 2, hy3 + cw5 * 0.46);
+        ctx.scale(heroDef(hh.id).sizeMul, heroDef(hh.id).sizeMul);
+        if (hh.unlocked) drawCharacter(ctx, 'hero', cw5 * 0.62);
+        else {
+          ctx.fillStyle = 'rgba(255,255,255,0.16)';
+          ctx.beginPath(); ctx.ellipse(0, 0, cw5 * 0.2, cw5 * 0.24, 0, 0, TAU); ctx.fill();
+        }
+        ctx.restore();
+        ctx.fillStyle = hh.unlocked ? '#fff' : 'rgba(255,255,255,0.5)';
+        ctx.font = 'bold 18px "Microsoft YaHei", sans-serif';
+        ctx.fillText(hh.name, hx3 + cw5 / 2, hy3 + cw5 * 0.86);
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = '12px "Microsoft YaHei", sans-serif';
+        ctx.fillText(hh.unlocked ? hh.tag : ('通关第 ' + hh.need + ' 关解锁'), hx3 + cw5 / 2, hy3 + cw5 * 0.98);
+        if (hh.cur) {
+          ctx.fillStyle = '#9dffb0';
+          ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+          ctx.fillText('正在使用', hx3 + cw5 / 2, hy3 + cw5 * 1.14);
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('左右选角色 · 按 J 换上 · 穿搭在奶罐买（进度 / 奶币 / 解锁全共用）', cssW / 2, cssH * 0.9);
+    } else if (hub.panel === 'jar') {
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 26px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = '#ffe066';
+      ctx.fillText('奶币 ' + (SAVE ? (SAVE.currency.milkCoin | 0) : 0), cssW / 2, cssH * 0.16);
+
+      // 穿搭网格
+      var ol = outfitList();
+      var perRow = 6;
+      var cw6 = Math.min(120, (cssW - 160) / perRow - 12);
+      var ch6 = cw6 * 1.12;
+      for (var oi = 0; oi < ol.length; oi++) {
+        var ok = ol[oi], oinfo = OUTFIT_INFO[ok] || { name: ok, rare: '普通', body: '#f7f3e6' };
+        var col2 = oi % perRow, row2 = Math.floor(oi / perRow);
+        var ox2 = cssW / 2 - (Math.min(ol.length, perRow) * (cw6 + 12) - 12) / 2 + col2 * (cw6 + 12);
+        var oy2 = cssH * 0.24 + row2 * (ch6 + 12);
+        var owned = outfitOwned(ok);
+        var wearing = (curOutfit() === ok);
+        var hotO = (hub.outfitSel === oi);
+        ctx.fillStyle = wearing ? 'rgba(182,255,157,0.16)' : (hotO ? 'rgba(255,224,102,0.16)' : 'rgba(255,255,255,0.06)');
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(ox2, oy2, cw6, ch6, 10); ctx.fill(); }
+        else ctx.fillRect(ox2, oy2, cw6, ch6);
+        ctx.strokeStyle = wearing ? '#9dffb0' : (hotO ? '#ffe066' : 'rgba(255,255,255,0.22)');
+        ctx.lineWidth = wearing ? 2.6 : (hotO ? 2.2 : 1.3);
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(ox2, oy2, cw6, ch6, 10); ctx.stroke(); }
+        else ctx.strokeRect(ox2, oy2, cw6, ch6);
+        // 色块预览
+        ctx.globalAlpha = owned ? 1 : 0.38;
+        ctx.fillStyle = oinfo.body;
+        ctx.beginPath(); ctx.ellipse(ox2 + cw6 / 2, oy2 + ch6 * 0.34, cw6 * 0.26, cw6 * 0.28, 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = 'rgba(30,40,30,0.7)';
+        ctx.beginPath(); ctx.arc(ox2 + cw6 * 0.42, oy2 + ch6 * 0.3, cw6 * 0.035, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.arc(ox2 + cw6 * 0.58, oy2 + ch6 * 0.3, cw6 * 0.035, 0, TAU); ctx.fill();
+        ctx.fillStyle = owned ? '#fff' : 'rgba(255,255,255,0.6)';
+        ctx.font = 'bold ' + Math.round(cw6 * 0.13) + 'px "Microsoft YaHei", sans-serif';
+        ctx.fillText(oinfo.name, ox2 + cw6 / 2, oy2 + ch6 * 0.68);
+        ctx.font = Math.round(cw6 * 0.11) + 'px "Microsoft YaHei", sans-serif';
+        if (wearing) { ctx.fillStyle = '#9dffb0'; ctx.fillText('穿着中', ox2 + cw6 / 2, oy2 + ch6 * 0.86); }
+        else if (owned) { ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillText('按 J 换上', ox2 + cw6 / 2, oy2 + ch6 * 0.86); }
+        else {
+          ctx.fillStyle = '#ffd166';
+          ctx.fillText((OUTFIT_PRICE[ok] || 0) + ' 币', ox2 + cw6 / 2, oy2 + ch6 * 0.86);
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.fillText('左右选 · 按 J 买 / 穿 · Esc 返回（死亡累计可解锁雨衣 / 幼儿园 / 护士装）', cssW / 2, cssH * 0.94);
+    } else if (hub.panel === 'codex') {
+      var bt = SAVE ? (SAVE.unlocked.bestiary || []) : [];
+      ctx.font = 'bold 17px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = '#8fd8ff';
+      ctx.fillText('怪物图鉴 ' + bt.length + ' 种', cssW / 2, cssH * 0.3);
+      var allT = Object.keys(ENEMY_TYPES);
+      ctx.font = '13px "Microsoft YaHei", sans-serif';
+      var lineY = cssH * 0.36;
+      for (var k = 0; k < allT.length && k < 40; k++) {
+        var tkey = allT[k], et4 = ENEMY_TYPES[tkey];
+        var have = bt.indexOf(tkey) >= 0;
+        ctx.fillStyle = have ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.22)';
+        var colX = cssW / 2 - 300 + (k % 5) * 120;
+        var rowY = lineY + Math.floor(k / 5) * 34;
+        ctx.fillText(have ? et4.label : '？？？', colX, rowY);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('Esc 返回', cssW / 2, cssH * 0.9);
+    } else if (hub.panel === 'board') {
+      var lines = [
+        '已解锁角色：' + (SAVE ? SAVE.unlocked.heroes.length : 0) + ' / 3',
+        '最高关：第 ' + (SAVE ? (SAVE.progress.bestStage | 0) : 0) + ' 关',
+        '总死亡：' + (SAVE ? (SAVE.stats.deaths | 0) : 0) + ' 次',
+        '最高连击：' + (SAVE ? (SAVE.stats.maxCombo | 0) : 0),
+        '图鉴：' + (SAVE ? (SAVE.unlocked.bestiary || []).length : 0) + ' 种',
+        '奶皮：' + (heroUnlocked('naipi') ? '已解锁' : '通关第 4 关'),
+        '奶妈：' + (heroUnlocked('naima') ? '已解锁' : '通关第 7 关')
+      ];
+      ctx.font = '17px "Microsoft YaHei", sans-serif';
+      for (var li2 = 0; li2 < lines.length; li2++) {
+        ctx.fillStyle = li2 >= 5 ? '#9dffb0' : 'rgba(255,255,255,0.85)';
+        ctx.fillText(lines[li2], cssW / 2, cssH * 0.28 + li2 * 38);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('Esc 返回', cssW / 2, cssH * 0.9);
+    } else if (hub.panel === 'memorial') {
+      ctx.font = 'bold 20px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = '#ff9d8a';
+      ctx.fillText('上次倒在第 ' + (SAVE ? (SAVE.progress.stage | 0) : 1) + ' 关', cssW / 2, cssH * 0.34);
+      ctx.font = '15px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.fillText('死亡 ' + (SAVE ? (SAVE.stats.deaths | 0) : 0) + ' 次 · 最高 ' + (SAVE ? (SAVE.progress.bestScore | 0) : 0) + ' 分', cssW / 2, cssH * 0.42);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('Esc 返回', cssW / 2, cssH * 0.9);
+    } else if (hub.panel === 'mail') {
+      ctx.font = '15px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.fillText('每日签到（D8 开放）', cssW / 2, cssH * 0.38);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('Esc 返回', cssW / 2, cssH * 0.9);
+    }
+    ctx.textAlign = 'left';
+  }
+
   function drawOverlay() {
+    // ===== 据点（D3）=====
+    if (phase === 'hub') { drawHub(); return; }
+    // ===== 主菜单 / 建角 / 设置（D1 新增）=====
+    if (phase === 'menu' || phase === 'create' || settingsOpen) {
+      ctx.textAlign = 'center';
+      if (phase === 'menu' && !settingsOpen) {
+        var g0 = ctx.createLinearGradient(0, 0, 0, cssH);
+        g0.addColorStop(0, 'rgba(8,22,17,0.72)');
+        g0.addColorStop(1, 'rgba(6,14,11,0.92)');
+        ctx.fillStyle = g0; ctx.fillRect(0, 0, cssW, cssH);
+
+        var ts = fitFont(TITLE, Math.min(54, cssW * 0.07), cssW - 90, 'bold');
+        ctx.font = 'bold ' + ts + 'px "Microsoft YaHei", sans-serif';
+        ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(20,30,10,0.5)';
+        ctx.strokeText(TITLE, cssW / 2, cssH * 0.28);
+        ctx.fillStyle = '#ffe066';
+        ctx.fillText(TITLE, cssW / 2, cssH * 0.28);
+
+        ctx.font = 'bold ' + Math.min(20, cssW * 0.024) + 'px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.fillText('两把武器随时切，越打解锁越多', cssW / 2, cssH * 0.28 + Math.min(40, cssW * 0.042));
+
+        // 存档摘要
+        if (hasSave()) {
+          var hd0 = heroDef(SAVE.hero.id);
+          ctx.font = Math.min(16, cssW * 0.018) + 'px "Microsoft YaHei", sans-serif';
+          ctx.fillStyle = 'rgba(182,255,157,0.92)';
+          ctx.fillText(hd0.name + ' · 第 ' + (SAVE.progress.stage | 0) + ' 关 · 奶币 ' + (SAVE.currency.milkCoin | 0)
+            + '　｜　已解锁角色 ' + SAVE.unlocked.heroes.length + ' / 3', cssW / 2, cssH * 0.28 + Math.min(70, cssW * 0.072));
+        } else {
+          ctx.font = Math.min(16, cssW * 0.018) + 'px "Microsoft YaHei", sans-serif';
+          ctx.fillStyle = 'rgba(255,224,102,0.85)';
+          ctx.fillText('还没有存档 —— 点「新游戏」孵出你的第一只奶蛙', cssW / 2, cssH * 0.28 + Math.min(70, cssW * 0.072));
+        }
+
+        var mb = menuBtnRects();
+        for (var i = 0; i < mb.length; i++) {
+          var b = mb[i];
+          ctx.globalAlpha = b.disabled ? 0.28 : 0.96;
+          ctx.fillStyle = 'rgba(14,26,21,0.9)';
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 14); ctx.fill(); }
+          else ctx.fillRect(b.x, b.y, b.w, b.h);
+          ctx.strokeStyle = b.color; ctx.lineWidth = 2.5;
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 14); ctx.stroke(); }
+          else ctx.strokeRect(b.x, b.y, b.w, b.h);
+          ctx.fillStyle = b.color;
+          ctx.font = 'bold 22px "Microsoft YaHei", sans-serif';
+          ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 8);
+          ctx.globalAlpha = 1;
+        }
+        ctx.font = Math.min(13, cssW * 0.014) + 'px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = 'rgba(220,240,230,0.5)';
+        ctx.fillText('一档制：一个角色一份存档，新角色在据点衣柜里切换', cssW / 2, cssH * 0.93);
+      }
+
+      if (phase === 'create') {
+        ctx.fillStyle = 'rgba(8,22,17,0.9)'; ctx.fillRect(0, 0, cssW, cssH);
+        ctx.font = 'bold ' + Math.min(34, cssW * 0.042) + 'px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = '#ffe066';
+        ctx.fillText('孵一只奶蛙', cssW / 2, cssH * 0.2);
+        ctx.font = Math.min(15, cssW * 0.017) + 'px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillText('挑一套喜欢的穿搭（解锁更多靠累计游玩）', cssW / 2, cssH * 0.2 + 30);
+
+        var cs = createBtnRects();
+        for (var ci = 0; ci < cs.length; ci++) {
+          var c = cs[ci];
+          if (c.id.indexOf('outfit') === 0) {
+            var okey = createRoll[c.idx];
+            var info = OUTFIT_INFO[okey] || { name: okey, rare: '普通', body: '#f7f3e6' };
+            var sel = (createOutfit === okey);
+            ctx.fillStyle = sel ? 'rgba(255,240,190,0.16)' : 'rgba(255,255,255,0.06)';
+            if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 16); ctx.fill(); }
+            else ctx.fillRect(c.x, c.y, c.w, c.h);
+            ctx.strokeStyle = sel ? '#ffe066' : 'rgba(255,255,255,0.25)';
+            ctx.lineWidth = sel ? 3 : 1.5;
+            if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 16); ctx.stroke(); }
+            else ctx.strokeRect(c.x, c.y, c.w, c.h);
+            // 简化预览：一块主色 + 奶蛙轮廓
+            ctx.save();
+            ctx.translate(c.x + c.w / 2, c.y + c.h * 0.44);
+            ctx.fillStyle = info.body;
+            ctx.beginPath(); ctx.ellipse(0, 0, c.w * 0.26, c.w * 0.24, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(30,40,30,0.75)';
+            ctx.beginPath(); ctx.arc(-c.w * 0.1, -c.w * 0.05, c.w * 0.035, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(c.w * 0.06, -c.w * 0.05, c.w * 0.035, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold ' + Math.round(c.w * 0.11) + 'px "Microsoft YaHei", sans-serif';
+            ctx.fillText(info.name, c.x + c.w / 2, c.y + c.h * 0.78);
+            ctx.fillStyle = info.rare === '传说' ? '#ffd166' : (info.rare === '稀有' ? '#8fd8ff' : 'rgba(255,255,255,0.6)');
+            ctx.font = Math.round(c.w * 0.085) + 'px "Microsoft YaHei", sans-serif';
+            ctx.fillText(info.rare, c.x + c.w / 2, c.y + c.h * 0.9);
+          } else {
+            ctx.fillStyle = 'rgba(14,26,21,0.92)';
+            if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 12); ctx.fill(); }
+            else ctx.fillRect(c.x, c.y, c.w, c.h);
+            ctx.strokeStyle = c.color; ctx.lineWidth = 2.5;
+            if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 12); ctx.stroke(); }
+            else ctx.strokeRect(c.x, c.y, c.w, c.h);
+            ctx.fillStyle = c.color;
+            ctx.font = 'bold 20px "Microsoft YaHei", sans-serif';
+            ctx.fillText(c.label, c.x + c.w / 2, c.y + c.h / 2 + 7);
+          }
+        }
+        ctx.font = Math.min(13, cssW * 0.014) + 'px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = 'rgba(220,240,230,0.55)';
+        ctx.fillText('奶蛙：均衡型 · 初始武器「拳头」 · 之后打通第 4 关解锁奶皮、第 7 关解锁奶妈',
+          cssW / 2, cssH * 0.92);
+      }
+
+      if (settingsOpen) {
+        ctx.fillStyle = 'rgba(4,10,8,0.82)'; ctx.fillRect(0, 0, cssW, cssH);
+        ctx.font = 'bold ' + Math.min(32, cssW * 0.038) + 'px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = '#ffe066';
+        ctx.fillText('设 置', cssW / 2, cssH * 0.18);
+        var sb = settingsBtnRects();
+        for (var si = 0; si < sb.length; si++) {
+          var sb1 = sb[si];
+          ctx.fillStyle = 'rgba(16,28,23,0.94)';
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(sb1.x, sb1.y, sb1.w, sb1.h, 12); ctx.fill(); }
+          else ctx.fillRect(sb1.x, sb1.y, sb1.w, sb1.h);
+          ctx.strokeStyle = sb1.color; ctx.lineWidth = 2.2;
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(sb1.x, sb1.y, sb1.w, sb1.h, 12); ctx.stroke(); }
+          else ctx.strokeRect(sb1.x, sb1.y, sb1.w, sb1.h);
+          ctx.fillStyle = sb1.color;
+          ctx.font = 'bold 19px "Microsoft YaHei", sans-serif';
+          ctx.fillText(sb1.label, sb1.x + sb1.w / 2, sb1.y + sb1.h / 2 + 7);
+        }
+      }
+      ctx.textAlign = 'left';
+      return;
+    }
+
     if (phase === 'playing') {
       if (paused) {
         ctx.fillStyle = 'rgba(6,12,10,0.62)';
@@ -13127,7 +14832,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
       ctx.font = 'bold ' + Math.min(26, cssW * 0.032) + 'px "Microsoft YaHei", sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillText('横屏动作闯关 · 无限流肉鸽：开局随机一把武器，越打越换新武器', cssW / 2, cssH * 0.3 + Math.min(48, cssW * 0.05));
+      ctx.fillText('横屏动作闯关 · 无限流肉鸽：两把武器随时切，越打解锁越多', cssW / 2, cssH * 0.3 + Math.min(48, cssW * 0.05));
 
       ctx.font = Math.min(16, cssW * 0.018) + 'px "Microsoft YaHei", sans-serif';
       ctx.fillStyle = 'rgba(255,246,200,0.85)';
@@ -13177,7 +14882,6 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       ctx.textAlign = 'left';
       return;
     }
-
     ctx.fillStyle = 'rgba(40,10,8,0.76)';
     ctx.fillRect(0, 0, cssW, cssH);
     ctx.textAlign = 'center';
@@ -13209,14 +14913,67 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     ctx.fillText((causeTxt ? causeTxt + '　·　' : '') + '复活用掉 ' + Math.max(0, (1 + ((run.mods && run.mods.revive) || 0)) - Math.max(0, hero.revives))
       + ' 次　·　图鉴 ' + ((record.unlocked || []).length) + ' 种', cssW / 2, scoreY + Math.min(62, cssH * 0.13));
 
+    // ===== D5：奶币结算 + 穿搭解锁进度 =====
+    (function drawCoinPanel() {
+      var pw = Math.min(520, cssW * 0.62), ph = 100;
+      var px2 = cssW / 2 - pw / 2, py2 = scoreY + Math.min(96, cssH * 0.18);
+      ctx.save();
+      ctx.fillStyle = 'rgba(12,26,20,0.82)';
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(px2, py2, pw, ph, 12); ctx.fill(); }
+      else ctx.fillRect(px2, py2, pw, ph);
+      ctx.strokeStyle = 'rgba(255,224,102,0.5)'; ctx.lineWidth = 2;
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(px2, py2, pw, ph, 12); ctx.stroke(); }
+      else ctx.strokeRect(px2, py2, pw, ph);
+      ctx.textAlign = 'left';
+      var gain = Math.floor(score / 100) + (run.stage | 0) * 5 + Math.floor((run.killCount | 0) / 2);
+      ctx.fillStyle = '#ffe066';
+      ctx.font = 'bold 19px "Microsoft YaHei", sans-serif';
+      ctx.fillText('获得奶币  +' + gain, px2 + 20, py2 + 28);
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.font = '12px "Microsoft YaHei", sans-serif';
+      ctx.fillText('总分/100 + 关卡×5 + 击杀/2　·　现有 ' + (SAVE ? (SAVE.currency.milkCoin | 0) : 0), px2 + 20, py2 + 46);
+      // 下一件穿搭进度
+      var nextOutfit = nextOutfitGoal();
+      if (nextOutfit) {
+        var frac = clamp(nextOutfit.have / Math.max(1, nextOutfit.need), 0, 1);
+        var barW = pw - 40, barY = py2 + 62;
+        ctx.fillStyle = 'rgba(255,255,255,0.14)';
+        ctx.fillRect(px2 + 20, barY, barW, 7);
+        ctx.fillStyle = '#9dffb0';
+        ctx.fillRect(px2 + 20, barY, barW * frac, 7);
+        ctx.fillStyle = 'rgba(255,255,255,0.78)';
+        ctx.font = '12px "Microsoft YaHei", sans-serif';
+        ctx.fillText('再 ' + (nextOutfit.need - nextOutfit.have) + ' ' + nextOutfit.unit + '解锁「' + nextOutfit.name + '」', px2 + 20, py2 + 86);
+      }
+      ctx.restore();
+      ctx.textAlign = 'center';
+    })();
+
     if (restartGuard <= 0) {
       ctx.globalAlpha = 0.65 + Math.sin(elapsed * 4) * 0.3;
-      ctx.font = 'bold ' + Math.min(24, cssW * 0.028, cssH * 0.06) + 'px "Microsoft YaHei", sans-serif';
+      ctx.font = 'bold ' + Math.min(22, cssW * 0.026, cssH * 0.055) + 'px "Microsoft YaHei", sans-serif';
       ctx.fillStyle = '#b6ff9d';
-      ctx.fillText('按 Enter / 点击屏幕 再来一局', cssW / 2, Math.min(cssH * 0.86, scoreY + Math.min(88, cssH * 0.2)));
+      ctx.fillText('按 Enter / 点击屏幕 回据点', cssW / 2, Math.min(cssH * 0.94, scoreY + Math.min(200, cssH * 0.36)));
       ctx.globalAlpha = 1;
     }
     ctx.textAlign = 'left';
+  }
+
+  // 下一件待解锁的穿搭（结算页展示进度用）
+  function nextOutfitGoal() {
+    if (!SAVE) return null;
+    var deaths = SAVE.stats.deaths | 0;
+    var goals = [
+      { key: 'raincoat', name: '雨衣', need: 5, unit: '次死亡' },
+      { key: 'kinder', name: '幼儿园', need: 15, unit: '次死亡' },
+      { key: 'nurse', name: '护士装', need: 25, unit: '次死亡' }
+    ];
+    for (var i = 0; i < goals.length; i++) {
+      if ((SAVE.unlocked.outfits || []).indexOf(goals[i].key) < 0) {
+        return { key: goals[i].key, name: goals[i].name, need: goals[i].need, unit: goals[i].unit, have: deaths };
+      }
+    }
+    return null;
   }
 
   function emitPhase() {
@@ -13333,6 +15090,30 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   };
 
   window.__autoplay = function (state) {
+    // 开局界面：自动点进游戏（供自动试玩/测试用）
+    if (phase === 'menu' && !settingsOpen) {
+      if (hasSave()) continueSave(); else beginCreate();
+      return;
+    }
+    if (phase === 'create') { confirmCreate(); return; }
+    // 据点：自动走向出征门并进门（供自动试玩用）
+    if (phase === 'hub') {
+      if (hub.panel === 'gate') {
+        var gl = hubStageList();
+        var git = gl[Math.min(hub.sel, gl.length - 1)];
+        hub.panel = '';
+        if (git) startGame(git.stage);
+        return;
+      }
+      if (hub.panel) { hub.panel = ''; return; }
+      var gate = null, gp = hubPoints();
+      for (var gi = 0; gi < gp.length; gi++) if (gp[gi].id === 'gate') gate = gp[gi];
+      if (!gate) { enterHub(); return; }
+      if (Math.abs(gate.x - hub.x) > 60) hub.x += Math.sign(gate.x - hub.x) * 9;
+      else hubInteract();
+      return;
+    }
+    if (phase === 'lost') { if (restartGuard <= 0) { if (hasSave()) enterHub(); else enterMenu(); } return; }
     if (!state || phase !== 'playing' || paused) return;
     if (exitDoor && exitDoor.open) {
       var gdx = exitDoor.x - hero.x;
@@ -13412,6 +15193,29 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (lower === 'arrowup' || lower === 'arrowdown' || lower === 'arrowleft' || lower === 'arrowright' ||
       lower === ' ' || lower === 'spacebar' || lower === 'tab') e.preventDefault();
     if (lower === 'm') { muted = !muted; return; }
+    // Tab：双武器槽切换（D2）
+    if (lower === 'tab') {
+      e.preventDefault();
+      if (phase === 'playing' && !paused && !choice.open) toggleWeaponSlot();
+      return;
+    }
+    // 主菜单 / 设置 / 建角：键盘也走一遍（Enter 确认、Esc 返回）
+    if (phase === 'menu' && !settingsOpen || settingsOpen || phase === 'create') {
+      if (lower === 'escape') {
+        if (settingsOpen) settingsOpen = false;
+        else if (phase === 'create') enterMenu();
+        return;
+      }
+      if (lower === 'enter' || lower === ' ' || lower === 'j') {
+        e.preventDefault();
+        if (settingsOpen) { settingsOpen = false; return; }
+        if (phase === 'create') { confirmCreate(); return; }
+        // 菜单：new 需要没档，cont 需要有档
+        if (hasSave()) continueSave(); else beginCreate();
+        return;
+      }
+      return;
+    }
     // 三选一面板：数字键直选 / 方向键移动 / J·空格确认
     if (choice.open) {
       if (lower === '1' || lower === '2' || lower === '3') { chooseCard(Number(lower) - 1); e.preventDefault(); return; }
@@ -13422,11 +15226,35 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
     if (lower === 'p' || lower === 'escape') {
       if (phase === 'playing') paused = !paused;
+      else if (phase === 'hub') {
+        if (hub.panel) hub.panel = '';
+        else enterMenu();
+      } else if (settingsOpen) settingsOpen = false;
       return;
     }
-    if (phase === 'title') { startGame(); return; }
+    // 据点（D3）：走位 + 交互 + 面板操作
+    if (phase === 'hub') {
+      if (hub.panel) {
+        if (lower === 'escape') hub.panel = '';
+        else if (lower === 'arrowleft' || lower === 'a') {
+          if (hub.panel === 'jar') hub.outfitSel = Math.max(0, hub.outfitSel - 1);
+          else hub.sel = Math.max(0, hub.sel - 1);
+        } else if (lower === 'arrowright' || lower === 'd') {
+          if (hub.panel === 'jar') hub.outfitSel = Math.min(outfitList().length - 1, hub.outfitSel + 1);
+          else hub.sel = Math.min(8, hub.sel + 1);
+        } else if (lower === 'j' || lower === 'enter' || lower === ' ') { e.preventDefault(); hubPanelPick(); }
+        return;
+      }
+      if (lower === 'a' || lower === 'arrowleft') { keys['a'] = true; return; }
+      if (lower === 'd' || lower === 'arrowright') { keys['d'] = true; return; }
+      if (lower === 'w' || lower === 'arrowup' || lower === ' ' || lower === 'spacebar') { e.preventDefault(); hubJump(); return; }
+      if (lower === 'j' || lower === 'z') { e.preventDefault(); hubInteract(); return; }
+      return;
+    }
+    if (phase === 'title') { uiT = 0; enterMenu(); return; }
+    if (phase === 'menu' || phase === 'create' || settingsOpen) return;   // 界面点按走 pointerdown
     if (phase === 'lost') {
-      if (restartGuard <= 0) startGame();
+      if (restartGuard <= 0) { if (hasSave()) enterHub(); else enterMenu(); }
       return;
     }
     if (phase !== 'playing') return;
@@ -13447,6 +15275,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   document.addEventListener('keyup', function (e) {
     var lower = (e.key || '').toLowerCase();
     if (lower === 'j' || lower === 'z') attackHeld = false;
+    // D6：投石机松手释放
+    if ((lower === 'u' || lower === 'v') && hero.catapultT > 0) releaseCatapult();
     if (MOVE_KEYS.indexOf(lower) >= 0) keys[lower] = false;
   });
 
@@ -13456,11 +15286,84 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     playerAction(b.act);
   }
 
+  // 开局界面的点按处理（菜单 / 设置 / 建角），返回是否吃掉这次点击
+  function hitUiScreen(x, y) {
+    if (phase === 'menu' && !settingsOpen) {
+      var mb = menuBtnRects();
+      for (var i = 0; i < mb.length; i++) {
+        if (!hitRect(x, y, mb[i])) continue;
+        if (mb[i].id === 'new') {
+          if (hasSave()) toast('已有存档 —— 新角色在据点衣柜里切换', '#ffd166', 2.2);
+          else beginCreate();
+        } else if (mb[i].id === 'cont') {
+          if (hasSave()) continueSave(); else toast('还没有存档，先点「新游戏」', '#ffd166', 2);
+        } else if (mb[i].id === 'set') {
+          settingsOpen = true;
+        }
+        return true;
+      }
+      return true;
+    }
+    if (settingsOpen) {
+      var sb = settingsBtnRects();
+      for (var j = 0; j < sb.length; j++) {
+        if (!hitRect(x, y, sb[j])) continue;
+        var id = sb[j].id;
+        if (id === 'music') { musicOn = !musicOn; if (SAVE) { SAVE.settings.music = musicOn ? 1 : 0; writeSave(); } }
+        else if (id === 'sfx') { sfxOn = !sfxOn; if (SAVE) { SAVE.settings.sfx = sfxOn ? 1 : 0; writeSave(); } }
+        else if (id === 'shake') { if (SAVE) { SAVE.settings.shake = SAVE.settings.shake ? 0 : 1; writeSave(); } }
+        else if (id === 'part') { if (SAVE) { SAVE.settings.particles = ((SAVE.settings.particles | 0) + 1) % 3; writeSave(); applySettings(); } }
+        else if (id === 'clear') {
+          if (confirm('清空存档？所有进度、奶币、解锁都会消失。')) clearSave();
+        } else settingsOpen = false;
+        return true;
+      }
+      return true;
+    }
+    if (phase === 'create') {
+      var cs = createBtnRects();
+      for (var k = 0; k < cs.length; k++) {
+        if (!hitRect(x, y, cs[k])) continue;
+        var c = cs[k];
+        if (c.id.indexOf('outfit') === 0) createOutfit = createRoll[c.idx];
+        else if (c.id === 'reroll') { createRoll = rollOutfitShowcase(3); createOutfit = createRoll[0] || 'default'; }
+        else if (c.id === 'createGo') confirmCreate();
+        return true;
+      }
+      return true;
+    }
+    return false;
+  }
+
   canvas.addEventListener('pointerdown', function (e) {
     ensureAudio();
     if (canvas.focus) canvas.focus();
-    if (phase === 'title') { startGame(); return; }
-    if (phase === 'lost') { if (restartGuard <= 0) startGame(); return; }
+    if (phase === 'title') { uiT = 0; enterMenu(); return; }
+    if (phase === 'menu' || phase === 'create' || settingsOpen) {
+      var gu = toGameXY(e.clientX, e.clientY);
+      hitUiScreen(gu.x, gu.y);
+      e.preventDefault();
+      return;
+    }
+    if (phase === 'lost') { if (restartGuard <= 0) { if (hasSave()) enterHub(); else enterMenu(); } return; }
+    // 据点触屏（D3）：面板里点底部退出，否则点一下 = 交互 / 走近
+    if (phase === 'hub') {
+      var gh2 = toGameXY(e.clientX, e.clientY);
+      if (hub.panel) {
+        if (gh2.y > cssH * 0.86) hub.panel = '';
+        else hubPanelPick();
+        e.preventDefault();
+        return;
+      }
+      if (hub.near) hubInteract();
+      else {
+        // 朝点击的屏幕坐标挪一段，靠到最近的交互点
+        var targetX = gh2.x / fitScale + hubCamX();
+        hub.x = clamp(hub.x + Math.sign(targetX - hub.x) * 120, 80, HUB_W - 80);
+      }
+      e.preventDefault();
+      return;
+    }
     if (phase !== 'playing') return;
 
     // 三选一面板：点卡片（触屏 / 鼠标）
@@ -13494,6 +15397,18 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       e.preventDefault();
       return;
     }
+    // 点 HUD 上的武器格直接切槽（手机端没有 Tab 键）
+    for (var sr = 0; sr < slotRects.length; sr++) {
+      var rr = slotRects[sr];
+      if (gg.x >= rr.x && gg.x <= rr.x + rr.w && gg.y >= rr.y && gg.y <= rr.y + rr.h) {
+        if (rr.slot === hero.weaponSlot) break;
+        if (rr.slot === 'B' && !hero.weaponB) { say('还没有第二把武器', '#ffd166', 1.4); break; }
+        activateSlot(rr.slot);
+        tone(700, 0.08, 'triangle', 0.05, 900);
+        e.preventDefault();
+        return;
+      }
+    }
     if (gg.x < cssW * 0.58 && !joy) {
       joy = { id: e.pointerId, ox: gg.x, oy: gg.y, dx: 0, dy: 0 };
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {  }
@@ -13512,6 +15427,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     for (var id in pressBtns) {
       if (pressBtns[id] === e.pointerId) {
         if (id === 'attack') attackHeld = false;
+        // D6：触屏松手释放投石机
+        if (id === 'skill2' && hero.catapultT > 0) releaseCatapult();
         delete pressBtns[id];
       }
     }
