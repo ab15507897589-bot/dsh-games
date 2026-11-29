@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
 <title>奶蛙闯野记：牛来大作战</title>
 <style>html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}</style></head><body><canvas id="game" tabindex="0"></canvas>
-<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"奶蛙闯野记：牛来大作战","rules":{"hp":100,"kiMax":100,"runSpeed":380,"jumpPower":900,"gravity":2100,"startWeapon":"","startSuper":"","startStatus":"","summonType":"","bossType":"","superCd":22,"superCost":60,"miniHpBase":560,"bigHpBase":1700,"runMul":1.42,"ramCd":3,"fatReflect":0.3,"diveRadius":120,"comboHits":4,"comboWindow":0.46,"attackDamage":10,"skill1Cost":40,"skill1Cd":6,"skill1Damage":22,"skill1Radius":150,"skill1Dur":1.2,"skill2Cost":45,"skill2Cd":6,"skill2Damage":34,"skill2Speed":760,"dodgeCd":1.1,"dodgeTime":0.2,"dodgeSpeed":620,"kiGainHit":4,"kiGainKill":10,"kiRegen":1.1,"enemyDamage":12,"chargerSpeed":520,"bossHp":320,"bossDamage":18,"healAmount":20,"kiAmount":30,"levelLength":30000,"levelStep":2000,"levelLengthCap":40000,"campCount":12,"miniCount":2,"eliteIdleSpawn":25,"eliteStatusChance":0.3,"bossSummonDmg":12,"reviveHp":0.4,"debugTool":0,"debugPortrait":0,"debugLandscape":0,"maxParticles":220,"stages":3,"dashCd":0.6,"dashTime":0.2,"dashSpeed":980,"dashAtkMul":2.2,"diveMul":1.8,"diveSpeed":1150,"miniBossHp":220,"healChance":0.45,"healSelf":14},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"pickup":{"tile":false,"custom":false},"boss":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","pickup":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHbG93aW5nIHBhcGVyIGxhbnRlcm4uIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIFNvZnQgZ2xvdyAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNDIiIHI9Ijg0IiBmaWxsPSIjZmZkNjZiIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQyIiByPSI2MCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBIYW5naW5nIHN0cmluZyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iMTYiIHgyPSIxMjgiIHkyPSI0NiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9wIGNhcCAtLT4KICA8cmVjdCB4PSI5MiIgeT0iNDQiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBSaWJzIC0tPgogIDxwYXRoIGQ9Ik0xMTIgNjBjMCA0MiAxNiA2OCAxNiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNMTQ0IDYwYzAgNDItMTYgNjgtMTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGEyYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTEyOCA2MHY5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIExhbnRlcm4gYm9keSAtLT4KICA8cGF0aCBkPSJNODggNjJjMCA1NCAxOCA4NCA0MCA4NHM0MC0zMCA0MC04NGMwLTYtOC0xMi0yMC0xMmgtNDBjLTEyIDAtMjAgNi0yMCAxMnoiIGZpbGw9IiNmZmM5NGQiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTTg4IDY2aDgwIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkyIDE0NmMwIDggOCAxMiAxNCAxMmg0NGM2IDAgMTQtNCAxNC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQm90dG9tIGNhcCAtLT4KICA8cmVjdCB4PSI5NCIgeT0iMTUwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gVGFzc2VsIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxNjYiIHgyPSIxMjgiIHkyPSIxOTIiIHN0cm9rZT0iI2U4NWQzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE5MmM0IDEyIDEyIDEyIDE2IDB6IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gSW5uZXIgZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTE2IiByeD0iMjIiIHJ5PSIzMCIgZmlsbD0iI2ZmZjNjNCIgb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=","boss":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIueJm+adpeWkp+eOiyI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIxMDgiIGZpbGw9ImhzbCgzMzMgNjAlIDYyJSkiIHN0cm9rZT0iaHNsKDMzMyA0NSUgMjglKSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI5MiIgZmlsbD0iaHNsKDMzMyA0NSUgMjIlKSI+54mbPC90ZXh0Pjwvc3ZnPgo="}};</script>
+<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"奶蛙闯野记：牛来大作战","rules":{"hp":100,"kiMax":100,"runSpeed":380,"jumpPower":900,"gravity":2100,"startWeapon":"","startSuper":"","startStatus":"","summonType":"","bossType":"","superCd":22,"superCost":60,"miniHpBase":560,"bigHpBase":1700,"runMul":1.42,"ramCd":3,"fatReflect":0.3,"diveRadius":120,"comboHits":4,"comboWindow":0.46,"attackDamage":10,"skill1Cost":40,"skill1Cd":6,"skill1Damage":34,"skill1Radius":150,"skill1Dur":1.2,"skill2Cost":45,"skill2Cd":6,"skill2Damage":52,"skill2Speed":760,"dodgeCd":1.1,"dodgeTime":0.2,"dodgeSpeed":620,"kiGainHit":4,"kiGainKill":10,"kiRegen":1.1,"enemyDamage":12,"chargerSpeed":520,"bossHp":320,"bossDamage":18,"healAmount":20,"kiAmount":30,"levelLength":30000,"levelStep":2000,"levelLengthCap":40000,"campCount":12,"miniCount":2,"eliteIdleSpawn":25,"eliteStatusChance":0.3,"bossSummonDmg":12,"reviveHp":0.4,"debugTool":0,"debugPortrait":0,"debugLandscape":0,"maxParticles":220,"stages":3,"dashCd":0.6,"dashTime":0.2,"dashSpeed":980,"dashAtkMul":2.2,"diveMul":1.8,"diveSpeed":1150,"miniBossHp":220,"healChance":0.45,"healSelf":14},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"pickup":{"tile":false,"custom":false},"boss":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","pickup":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHbG93aW5nIHBhcGVyIGxhbnRlcm4uIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIFNvZnQgZ2xvdyAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNDIiIHI9Ijg0IiBmaWxsPSIjZmZkNjZiIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQyIiByPSI2MCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBIYW5naW5nIHN0cmluZyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iMTYiIHgyPSIxMjgiIHkyPSI0NiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9wIGNhcCAtLT4KICA8cmVjdCB4PSI5MiIgeT0iNDQiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBSaWJzIC0tPgogIDxwYXRoIGQ9Ik0xMTIgNjBjMCA0MiAxNiA2OCAxNiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNMTQ0IDYwYzAgNDItMTYgNjgtMTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGEyYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTEyOCA2MHY5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIExhbnRlcm4gYm9keSAtLT4KICA8cGF0aCBkPSJNODggNjJjMCA1NCAxOCA4NCA0MCA4NHM0MC0zMCA0MC04NGMwLTYtOC0xMi0yMC0xMmgtNDBjLTEyIDAtMjAgNi0yMCAxMnoiIGZpbGw9IiNmZmM5NGQiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTTg4IDY2aDgwIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkyIDE0NmMwIDggOCAxMiAxNCAxMmg0NGM2IDAgMTQtNCAxNC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQm90dG9tIGNhcCAtLT4KICA8cmVjdCB4PSI5NCIgeT0iMTUwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gVGFzc2VsIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxNjYiIHgyPSIxMjgiIHkyPSIxOTIiIHN0cm9rZT0iI2U4NWQzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE5MmM0IDEyIDEyIDEyIDE2IDB6IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gSW5uZXIgZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTE2IiByeD0iMjIiIHJ5PSIzMCIgZmlsbD0iI2ZmZjNjNCIgb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=","boss":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIueJm+adpeWkp+eOiyI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIxMDgiIGZpbGw9ImhzbCgzMzMgNjAlIDYyJSkiIHN0cm9rZT0iaHNsKDMzMyA0NSUgMjglKSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI5MiIgZmlsbD0iaHNsKDMzMyA0NSUgMjIlKSI+54mbPC90ZXh0Pjwvc3ZnPgo="}};</script>
 <script>
 (function () {
   'use strict';
@@ -16,8 +16,8 @@
     runSpeed: 380, jumpPower: 900, gravity: 2100,
     startWeapon: '', startSuper: '', startStatus: '', summonType: '', bossType: '', superCd: 22, superCost: 60, miniHpBase: 560, bigHpBase: 1700,
     runMul: 1.42, ramCd: 3, fatReflect: 0.3, redTeaGain: 10, blueCupGain: 10, diveRadius: 120, comboHits: 4, comboWindow: 0.46, attackDamage: 10,
-    skill1Cost: 40, skill1Cd: 6, skill1Damage: 22, skill1Radius: 150, skill1Dur: 1.2,
-    skill2Cost: 45, skill2Cd: 6, skill2Damage: 34, skill2Speed: 760,
+    skill1Cost: 40, skill1Cd: 6, skill1Damage: 34, skill1Radius: 150, skill1Dur: 1.2,
+    skill2Cost: 45, skill2Cd: 6, skill2Damage: 52, skill2Speed: 760,
     dodgeCd: 1.1, dodgeTime: 0.2, dodgeSpeed: 620,
     kiGainHit: 4, kiGainKill: 10, kiRegen: 1.1,
     enemyDamage: 12,
@@ -31,7 +31,7 @@
     maxParticles: 220,
     stages: 3, dashCd: 0.6, dashTime: 0.2, dashSpeed: 980,
     dashAtkMul: 2.2, diveMul: 1.8, diveSpeed: 1150, miniBossHp: 220,
-    healChance: 0.45, healSelf: 14
+    healChance: 0.45, healSelf: 14, bossSkill: ''
   };
   var R = {};
   (function () {
@@ -609,19 +609,93 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         pickups.push({ x: (ra + rb) / 2 + 50, y: GROUND_Y - 46, kind: 'ki', t: 0 });
       }
     }
-    // 跳跃段（营地 7→8）：补 4 块高低错落平台，纯操作不出怪
-    if (run.camps[8]) {
-      var ja = run.camps[7].x + 400, jb = run.camps[8].x - 400;
-      if (jb - ja > 600) {
-        for (var jp = 0; jp < 4; jp++) {
-          platforms.push({
-            x: ja + (jb - ja) * ((jp + 0.5) / 4),
-            y: GROUND_Y - 150 - (jp % 2) * 120,
-            w: 150 + rnd() * 60
-          });
+    // ===== 高空内容：4 个高空宝箱 + 2 个狙击位 + 上升气流 + 弹跳蘑菇 + 垂直段 + 空中精英 =====
+    run.updrafts = []; run.mushrooms = [];
+    (function buildHighContent() {
+      var i, pfx;
+      // 找一块 3~5 层（离地 420~760）的平台，找不到就在该高度临时搭一块
+      function needPlat(xWant, minH, maxH) {
+        var best = null, bd = 1e9;
+        for (var pi = 0; pi < platforms.length; pi++) {
+          var pf = platforms[pi];
+          var hgt = GROUND_Y - pf.y;
+          if (hgt < minH || hgt > maxH) continue;
+          var d = Math.abs((pf.x + pf.w * 0.5) - xWant);
+          if (d < bd) { bd = d; best = pf; }
+        }
+        if (best && bd < 700) return best;
+        var np = { x: clamp(xWant, 300, L - 700), y: GROUND_Y - (minH + maxH) * 0.5, w: 220 + rnd() * 80 };
+        platforms.push(np);
+        return np;
+      }
+      // 1) 高空宝箱 ×4：铺在整关的前中后段
+      var spots = [0.14, 0.38, 0.62, 0.86];
+      for (i = 0; i < spots.length; i++) {
+        pfx = needPlat(L * spots[i] + rand(-200, 200), 420, 760);
+        pickups.push({ x: pfx.x + pfx.w * 0.5, y: pfx.y - 26, kind: 'chestHigh', t: rnd() * 3, opened: false });
+        // 前两个宝箱下方配一部上升气流，给手残玩家一条电梯
+        if (i < 2) run.updrafts.push({ x: pfx.x + pfx.w * 0.5, y0: GROUND_Y, y1: pfx.y - 40, r: 110 });
+      }
+      // 2) 高空狙击位 ×2：站在 2~3 层，射程覆盖主路，站着不动
+      var snipers = [0.26, 0.74];
+      for (i = 0; i < snipers.length; i++) {
+        pfx = needPlat(L * snipers[i], 300, 460);
+        var stype = (run.unlocked && run.unlocked.indexOf('thrower') >= 0) ? 'thrower' : 'wizard';
+        var sn = spawnEnemy(stype, clamp(pfx.x + pfx.w * 0.5, 120, L - 120));
+        sn.y = pfx.y - sn.h / 2;
+        sn.grounded = true;
+        sn.spec = Object.assign({}, sn.spec, { speed: 0 });   // 站桩狙击，不下地
+        sn.sniper = true;
+      }
+      // 3) 弹跳蘑菇 ×4：踩上去直接弹到 3 层
+      for (i = 0; i < 4; i++) {
+        run.mushrooms.push({
+          x: clamp(L * (0.18 + i * 0.21) + rand(-160, 160), 200, L - 200),
+          y: GROUND_Y - 16, cool: 0, squash: 0
+        });
+      }
+      // 4) 垂直段（营地 7→8）：3 层 → 7 层之字形，每层 1 只怪，顶部随机奖励
+      if (run.camps[8]) {
+        var va = run.camps[7].x + 380, vb = run.camps[8].x - 380;
+        if (vb - va > 700) {
+          var layersY = [190, 340, 490, 640, 790];
+          var vstep = Math.min(300, (vb - va) * 0.19);   // 平台横向间距不超过一次跳跃距离（约 300）
+          for (i = 0; i < layersY.length; i++) {
+            var vx2 = va + vstep * i;
+            platforms.push({ x: vx2, y: GROUND_Y - layersY[i], w: 190 + rnd() * 70 });
+            if (i > 0) {
+              var vt = pickWildTypeAt(vx2, true);
+              var vg2 = spawnEnemy(vt, clamp(vx2 + 60, 120, L - 120));
+              vg2.y = GROUND_Y - layersY[i] - vg2.h / 2;
+              vg2.grounded = true;
+              vg2.spec = Object.assign({}, vg2.spec, { speed: Math.round(vg2.spec.speed * 0.6) });
+            }
+          }
+          // 顶部奖励：一半概率是武器二选一，一半是稀有补给
+          var topPlat = { x: va + vstep * layersY.length + 40, y: GROUND_Y - 790, w: 230 };
+          platforms.push(topPlat);
+          if (rnd() < 0.5) {
+            pickups.push({ x: topPlat.x + topPlat.w * 0.5, y: topPlat.y - 30, kind: 'highReward', t: 0 });
+          } else {
+            pickups.push({ x: topPlat.x + topPlat.w * 0.5, y: topPlat.y - 30, kind: 'chestHigh', t: 0, opened: false });
+          }
+          run.verticalSection = { x: va, top: GROUND_Y - 790, seen: false };
+          // 垂直段底部再给一部上升气流：爬累了可以直接坐电梯上去
+          run.updrafts.push({ x: va + 40, y0: GROUND_Y, y1: GROUND_Y - 420, r: 100 });
         }
       }
-    }
+      // 5) 空中精英 ×1：6 层平台，血少掉得狠
+      pfx = needPlat(L * 0.5 + 300, 700, 900);
+      var ae = spawnEnemy(run.eliteThisStage || 'axeDuck', clamp(pfx.x + pfx.w * 0.5, 120, L - 120));
+      if (ae) {
+        ae.y = pfx.y - ae.h / 2;
+        ae.grounded = true;
+        ae.isElite = true;
+        ae.airElite = true;
+        ae.maxHp = Math.round(ae.maxHp * 1.2);
+        ae.hp = ae.maxHp;
+      }
+    })();
     // 野外散兵：只出旧类型，绝不刷本关新解锁的怪（营地 = 事件，野外 = 过路）
     for (var sj = 0; sj < run.camps.length - 1; sj++) {
       if (sj === 4 || sj === 7) continue;   // 休息段 / 跳跃段不出散兵
@@ -803,12 +877,14 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return out;
   }
 
-  function openChoice(cards, title, sub, onPick, auto) {
+  function openChoice(cards, title, sub, onPick, auto, lock) {
     if (!cards || !cards.length) return;
     choice.open = true;
     choice.cards = cards;
     choice.sel = 0;
     choice.t = 0;
+    choice.lt = 0;
+    choice.lock = lock || 0;      // 前 N 秒不能确认，但可以左右切卡
     choice.auto = auto || 0;
     choice.title = title || '';
     choice.sub = sub || '';
@@ -828,11 +904,17 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   function tickChoice(dt) {
     if (!choice.open) return;   // 面板没开就别走计时（否则会把上一面板的倒计时带进下一面板）
     choice.t += dt;
-    if (choice.auto > 0 && choice.t >= choice.auto) chooseCard(0);
+    choice.lt = (choice.lt || 0) + dt;
+    if (choice.auto > 0 && choice.t >= choice.auto) chooseCard(0, true);
   }
 
-  function chooseCard(i) {
+  function chooseCard(i, force) {
     if (!choice.open) return;
+    // 前 N 秒不能确认（左右切换不受影响）；超时自动选不受这个限制
+    if (!force && choice.lt < (choice.lock || 0)) {
+      tone(240, 0.08, 'square', 0.04, 300);
+      return;
+    }
     var card = choice.cards[i];
     if (!card) return;
     var cb = choice.onPick;
@@ -867,7 +949,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       { key: 'revive', name: '复活币', desc: '本关可复活次数 +1', color: '#c9a6ff' },
       { key: 'supply', name: '补给包', desc: '回 40 血 + 40 气', color: '#7fe4ff' }
     ];
-    openChoice(cards, '精英战利品 · 选一个', '按 1 / 2 / 3，或点卡片', function (card) {
+    // 卡片三选一；前 1.5 秒只能左右切卡、不能确认（防止连击时误点）
+    openChoice(cards, '精英战利品 · 选一个', '左右切换 · 按 J 确认', function (card) {
       if (card.key === 'weapon') {
         equipWeapon(alt);
         say('换上了 ' + (WEAPONS[alt] ? WEAPONS[alt].name : '武器'), '#ffe98a', 1.8);
@@ -881,7 +964,27 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       }
       addParticles(hero.x, hero.y, '#ffe98a', 22, 300);
       tone(940, 0.18, 'triangle', 0.06, 1300);
-    }, 15);
+    }, 15, 1.5);
+  }
+
+  // 通用战利品气泡：items = [{kind:'weapon'|'revive'|'supply', weapon?, name, color}]
+  function spawnLootBubbles(x, y, items) {
+    for (var lc = pickups.length - 1; lc >= 0; lc--) {
+      if (pickups[lc].kind === 'weaponPick' || pickups[lc].kind === 'lootPick') pickups.splice(lc, 1);
+    }
+    bubbleLockT = 2;      // 只锁「选择」，不锁人物操作
+    bubbleWaitT = 15;
+    var by = Math.min(y - 90, GROUND_Y - 150);
+    var n = items.length;
+    for (var i = 0; i < n; i++) {
+      pickups.push({
+        kind: 'lootPick', item: items[i],
+        x: clamp(x + (i - (n - 1) / 2) * 165, cam.x + 80, cam.x + VIEW_W - 80),
+        y: by, t: 0, bubble: true, life: 15
+      });
+    }
+    addParticles(x, by, '#ffe98a', 22, 300);
+    tone(880, 0.22, 'triangle', 0.06, 1300);
   }
 
   function drawChoice() {
@@ -896,6 +999,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
     ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
     ctx.fillText(choice.sub, w / 2, h * 0.2 + 30);
+    // 确认锁定期：提示还差多久
+    if (choice.lt < (choice.lock || 0)) {
+      var leftT = Math.max(0, (choice.lock || 0) - choice.lt);
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+      ctx.fillText('可以左右切卡 · ' + leftT.toFixed(1) + ' 秒后可确认', w / 2, h * 0.2 + 58);
+    }
     var rects = choiceRects();
     for (var i = 0; i < rects.length; i++) {
       var c = choice.cards[i], r = rects[i];
@@ -1162,7 +1272,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 牛奶：每层伤害 +10%；奶盖：每层移速 +30%
-  function heroAtkBuff() { return 1 + 0.1 * ((hero.milk && hero.milk.length) || 0); }
+  function heroAtkBuff() {
+    // 牛奶 + 空中优势（滞空超过 0.8 秒，下落期伤害 +25%）
+    var air = (hero.airT > 0.8) ? 0.25 : 0;
+    return 1 + 0.1 * ((hero.milk && hero.milk.length) || 0) + air;
+  }
   function heroSpdBuff() { return 1 + 0.3 * ((hero.lid && hero.lid.length) || 0); }
 
   // 迟缓对移速的影响
@@ -1188,7 +1302,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       s1: 'shield', s2: 'ghost'
     },
     sword: {
-      key: 'sword', name: '剑', kind: 'melee', reach: 130, dmgMul: 1.35, lock: 0.19,
+      key: 'sword', name: '剑', kind: 'melee', reach: 130, dmgMul: 1.08, lock: 0.19,
       color: '#dfe7f2', glow: '#fff2b0', status: '', range: '中距', category: 'melee',
       s1: 'swordRing', s2: 'giantSword'
     },
@@ -1198,27 +1312,27 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       s1: 'dragon', s2: 'meteor'
     },
     bow: {
-      key: 'bow', name: '弓箭', kind: 'arrow', speed: 760, flight: 1.5, dmgMul: 0.9, lock: 0.34, drop: 95,
+      key: 'bow', name: '弓箭', kind: 'arrow', speed: 760, flight: 1.5, dmgMul: 1.62, lock: 0.34, drop: 95,
       color: '#a9e07a', glow: '#e2ffc4', status: '', range: '超远', category: 'ranged',
       s1: 'arrowRain', s2: 'arrowVolley'
     },
     snake: {
-      key: 'snake', name: '丈八蛇矛', kind: 'melee', reach: 192, dmgMul: 1.25, lock: 0.28,
+      key: 'snake', name: '丈八蛇矛', kind: 'melee', reach: 192, dmgMul: 0.94, lock: 0.28,
       color: '#8fd48f', glow: '#c8ffc8', status: '', range: '中长', category: 'melee',
       s1: 'snakeFan', s2: 'orochi'
     },
     cheese: {
-      key: 'cheese', name: '奶酪', kind: 'throw', speed: 560, flight: 0.9, dmgMul: 1.15, lock: 0.3,
+      key: 'cheese', name: '奶酪', kind: 'throw', speed: 560, flight: 0.9, dmgMul: 0.86, lock: 0.3,
       color: '#ffd95e', glow: '#fff2b0', status: '', range: '抛物线', category: 'summon',
       s1: 'mouse', s2: 'megaCheese'
     },
     tongue: {
-      key: 'tongue', name: '奶蛙舌鞭', kind: 'melee', reach: 150, dmgMul: 0.85, lock: 0.12,
+      key: 'tongue', name: '奶蛙舌鞭', kind: 'melee', reach: 150, dmgMul: 1.10, lock: 0.12,
       color: '#ff9ad5', glow: '#ffd6ea', status: '', range: '短鞭', category: 'melee',
       s1: 'tongueKiss', s2: 'tongueSpit'
     },
     gun: {
-      key: 'gun', name: '枪炮', kind: 'bullet', speed: 720, flight: 0.55, dmgMul: 1.2, lock: 0.32,
+      key: 'gun', name: '枪炮', kind: 'bullet', speed: 720, flight: 0.55, dmgMul: 0.90, lock: 0.32,
       color: '#8fd8ff', glow: '#d8f4ff', status: '', range: '中距', category: 'ranged',
       s1: 'laser', s2: 'blackHole'
     },
@@ -1228,12 +1342,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       s1: 'fenPet', s2: 'mirrorFall'
     },
     pesticide: {
-      key: 'pesticide', name: '农药', kind: 'spray', speed: 0, flight: 0.55, dmgMul: 1.0, lock: 0.34,
+      key: 'pesticide', name: '农药', kind: 'spray', speed: 0, flight: 0.55, dmgMul: 1.65, lock: 0.34,
       color: '#7fd45a', glow: '#d8ffc0', status: 'poison', range: '喷霭', category: 'magic',
       s1: 'poisonCloud', s2: 'poisonShield'
     },
     bubblegun: {
-      key: 'bubblegun', name: '泡泡枪', kind: 'bubble', speed: 210, flight: 2.2, dmgMul: 0.7, lock: 0.26,
+      key: 'bubblegun', name: '泡泡枪', kind: 'bubble', speed: 300, flight: 2.2, dmgMul: 1.90, lock: 0.26,
       color: '#ff9ecb', glow: '#ffe0f0', status: 'slow', range: '飘浮', category: 'ranged',
       s1: 'bubbleWall', s2: 'moonBubble'
     }
@@ -1394,12 +1508,17 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 武器「特殊攻击」：连击第 4 段 与 冲刺中攻击 共用这一套
   // 立镜：全场永远只有一面；生命很短，停止普攻就立刻消失
   function placeMirror(dps) {
+    var carryAcc = 0, carryT = 0;
     for (var mr = effects.length - 1; mr >= 0; mr--) {
-      if (effects[mr].kind === 'mirrorStand') effects.splice(mr, 1);
+      if (effects[mr].kind === 'mirrorStand') {
+        carryAcc = effects[mr].acc || 0;   // 继承已累积的伤害进度，连打时不会清零
+        carryT = effects[mr].t || 0;
+        effects.splice(mr, 1);
+      }
     }
     effects.push({
       kind: 'mirrorStand', x: hero.x + hero.facing * 62, y: hero.y,
-      h: HERO_H * 1.5, dir: hero.facing, life: 0.5, t: 0, acc: 0,
+      h: HERO_H * 1.5, dir: hero.facing, life: 0.5, t: carryT, acc: carryAcc,
       dps: dps, reflect: true
     });
   }
@@ -1431,7 +1550,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     // 魔镜：无特殊攻击（保持与普攻一致的镜光）
     if (w.key === 'mirror') {
-      placeMirror(Math.max(4, Math.round(R.attackDamage * w.dmgMul * 0.9)));
+      placeMirror(Math.max(20, Math.round(R.attackDamage * 16)));   // 每秒伤害（单目标），多目标可叠加
       hero.attackT = 0.3;
       addParticles(hero.x + hero.facing * 62, hero.y - 20, '#bfe0ff', 14, 220);
       return;
@@ -1692,7 +1811,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     // —— 魔镜：在身前立一面镜子，镜面朝前放光柱，持续照敌人（伤害低），期间把弹体反弹回去
     if (w.key === 'mirror') {
-      placeMirror(Math.max(4, Math.round(baseDmg * 0.9)), true);
+      placeMirror(Math.max(20, Math.round(R.attackDamage * 16)));
       hero.attackT = 0.3;
       return;
     }
@@ -2164,7 +2283,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
 
       if (f.kind === 'dragonPhoenix') {
-        // 一龙一凤绕身旋转撞击
+        // 一龙一凤绕身旋转撞击：圆心每帧跟着 BOSS 走（BOSS 跑/跳也跟着）
+        if (f.owner && !f.owner.dead) { f.x = f.owner.x; f.y = f.owner.y - 10; }
         f.angle += dt * 2.2;
         f.tick = (f.tick || 0) + dt;
         for (var dp2 = 0; dp2 < 2; dp2++) {
@@ -2172,11 +2292,10 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           var dxp = f.x + Math.cos(da) * 120;
           var dyp = f.y + Math.sin(da) * 70;
           if (f.tick >= 0.3) {
-            if (Math.abs(dxp - hero.x) < 62 && Math.abs(dyp - hero.y) < 78) {
+            if (Math.abs(dxp - hero.x) < 68 && Math.abs(dyp - hero.y) < 84) {
               hurtHero(bossSkillDmg(R.bossDamage * 0.5), dxp, 'dragonPhoenix');
               if (dp2 === 0) {
                 if (applyStatus(hero, 'freeze')) addFloater(hero.x, hero.y - 70, '冰冻！', '#bfeaff', true);
-                else hero.status = { type: 'freeze', t: 2, max: 2 };
               } else {
                 applyStatus(hero, 'burn');
               }
@@ -2620,8 +2739,141 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
   }
 
+
+  // ===== 龙（蓝）：蛇形身躯 + 角 + 须 + 爪，朝 +x 方向 =====
+  function drawInkDragon(g, t, sc) {
+    var w = Math.sin(t * 3.2);
+    g.save();
+    g.scale(sc, sc);
+    // 身躯：从尾巴一路扭到脖子
+    var bodyG = g.createLinearGradient(-70, 0, 46, 0);
+    bodyG.addColorStop(0, '#1d4fa8');
+    bodyG.addColorStop(0.45, '#3f8ff0');
+    bodyG.addColorStop(1, '#9ddcff');
+    g.strokeStyle = bodyG;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.lineWidth = 13;
+    g.beginPath();
+    g.moveTo(-70, w * 8);
+    g.bezierCurveTo(-52, -26 + w * 7, -34, 24 - w * 6, -14, 4);
+    g.bezierCurveTo(-2, -10, 12, -16, 26, -8);
+    g.stroke();
+    // 背鳍
+    g.fillStyle = 'rgba(190,235,255,0.85)';
+    for (var dsp = 0; dsp < 4; dsp++) {
+      var bx = -46 + dsp * 18, by = (dsp % 2 ? 7 : -8) + w * 3;
+      g.beginPath();
+      g.moveTo(bx, by);
+      g.lineTo(bx + 6, by - 13);
+      g.lineTo(bx + 11, by - 1);
+      g.closePath(); g.fill();
+    }
+    // 尾尖
+    g.fillStyle = '#7fd0ff';
+    g.beginPath();
+    g.moveTo(-70, w * 8);
+    g.quadraticCurveTo(-88, -6 + w * 10, -74, -18 + w * 6);
+    g.quadraticCurveTo(-74, -2 + w * 8, -70, w * 8);
+    g.closePath(); g.fill();
+    // 头
+    g.fillStyle = '#8fd4ff';
+    if (g.roundRect) { g.beginPath(); g.roundRect(22, -18, 30, 21, 9); g.fill(); }
+    else g.fillRect(22, -18, 30, 21);
+    // 吻
+    g.beginPath();
+    g.moveTo(50, -14); g.lineTo(66, -8); g.lineTo(50, -2);
+    g.closePath(); g.fill();
+    // 角
+    g.strokeStyle = '#d8f2ff'; g.lineWidth = 3.4;
+    g.beginPath(); g.moveTo(30, -18); g.lineTo(22, -34); g.stroke();
+    g.beginPath(); g.moveTo(40, -19); g.lineTo(37, -36); g.stroke();
+    // 眼
+    g.fillStyle = '#06203c';
+    g.beginPath(); g.arc(40, -9, 3, 0, TAU); g.fill();
+    g.fillStyle = '#ffffff';
+    g.beginPath(); g.arc(41, -10, 1.1, 0, TAU); g.fill();
+    // 龙须
+    g.strokeStyle = '#d8f2ff'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(60, -6); g.quadraticCurveTo(78, -2, 84, 8); g.stroke();
+    g.beginPath(); g.moveTo(60, -10); g.quadraticCurveTo(80, -14, 88, -4); g.stroke();
+    // 爪
+    g.strokeStyle = '#5fb3f5'; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(-18, 10); g.quadraticCurveTo(-14, 22, -4, 24); g.stroke();
+    g.beginPath(); g.moveTo(10, 4); g.quadraticCurveTo(16, 16, 26, 16); g.stroke();
+    g.strokeStyle = '#bfe9ff'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(-4, 24); g.lineTo(2, 28); g.stroke();
+    g.beginPath(); g.moveTo(26, 16); g.lineTo(32, 19); g.stroke();
+    g.restore();
+  }
+
+  // ===== 凤（红）：展翅 + 长尾羽 + 冠，朝 +x 方向 =====
+  function drawInkPhoenix(g, t, sc) {
+    var flap = Math.sin(t * 5.0) * 0.28;
+    g.save();
+    g.scale(sc, sc);
+    // 尾羽：三条长弧
+    for (var tp = 0; tp < 3; tp++) {
+      var tg = g.createLinearGradient(-20, 0, -86, 20 + tp * 12);
+      tg.addColorStop(0, '#ff5a3c');
+      tg.addColorStop(1, 'rgba(200,30,25,0)');
+      g.strokeStyle = tg;
+      g.lineWidth = 7 - tp * 1.6;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(-16, 2);
+      g.quadraticCurveTo(-52, 6 + tp * 10, -86 + tp * 6, 26 + tp * 12 + Math.sin(t * 3 + tp) * 6);
+      g.stroke();
+    }
+    // 下翅
+    g.save();
+    g.rotate(flap);
+    var wg = g.createLinearGradient(0, -10, 20, -52);
+    wg.addColorStop(0, '#ffb43c');
+    wg.addColorStop(0.5, '#f0402a');
+    wg.addColorStop(1, '#c21f16');
+    g.fillStyle = wg;
+    g.beginPath();
+    g.moveTo(-6, -2);
+    g.quadraticCurveTo(6, -40, 40, -46);
+    g.quadraticCurveTo(22, -18, 8, -1);
+    g.closePath(); g.fill();
+    // 翅羽分层
+    g.strokeStyle = 'rgba(120,20,10,0.35)'; g.lineWidth = 1.6;
+    for (var wf = 0; wf < 3; wf++) {
+      g.beginPath();
+      g.moveTo(0, -6 - wf * 2);
+      g.quadraticCurveTo(16, -24 - wf * 4, 32 - wf * 6, -38 + wf * 6);
+      g.stroke();
+    }
+    g.restore();
+    // 身体
+    var bg2 = g.createLinearGradient(-14, -12, 16, 12);
+    bg2.addColorStop(0, '#ff6a48');
+    bg2.addColorStop(1, '#cf1f12');
+    g.fillStyle = bg2;
+    g.beginPath(); g.ellipse(0, 0, 20, 12, -0.1, 0, TAU); g.fill();
+    // 脖子 + 头
+    g.strokeStyle = '#e8301e'; g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(10, -6); g.quadraticCurveTo(18, -16, 24, -20); g.stroke();
+    g.fillStyle = '#ffd35c';
+    g.beginPath(); g.arc(26, -22, 8, 0, TAU); g.fill();
+    // 冠羽
+    g.strokeStyle = '#ffd35c'; g.lineWidth = 2.6;
+    g.beginPath(); g.moveTo(24, -29); g.quadraticCurveTo(20, -42, 28, -46); g.stroke();
+    g.beginPath(); g.moveTo(28, -28); g.quadraticCurveTo(30, -40, 38, -40); g.stroke();
+    // 喙
+    g.fillStyle = '#ffb03a';
+    g.beginPath(); g.moveTo(33, -22); g.lineTo(42, -19); g.lineTo(33, -16); g.closePath(); g.fill();
+    // 眼
+    g.fillStyle = '#3a0a06';
+    g.beginPath(); g.arc(28, -24, 2.4, 0, TAU); g.fill();
+    g.restore();
+  }
+
   function drawEffects() {
     for (var i = 0; i < effects.length; i++) {
+      if (effects[i].kind === 'blackHole') continue;   // 黑洞画在最底层，见 drawBlackHolesBack
       var f = effects[i];
       var a = clamp(f.life, 0, 1);
       ctx.save();
@@ -3199,19 +3451,30 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         drawGiantSword(ctx, f.sw || 1892);
         ctx.restore();
       } else if (f.kind === 'dragonPhoenix') {
-        // 一龙一凤绕身（简化为发光珠 + 拖尾）
+        // 一龙一凤比翼绕身：龙蓝、凤红
         for (var dp3 = 0; dp3 < 2; dp3++) {
           var da2 = f.angle + dp3 * Math.PI;
-          var dx3 = f.x + Math.cos(da2) * 120;
-          var dy3 = f.y + Math.sin(da2) * 70;
-          ctx.globalAlpha = 0.9;
-          var dg3 = ctx.createRadialGradient(dx3, dy3, 2, dx3, dy3, 34);
-          dg3.addColorStop(0, dp3 === 0 ? "#bfeaff" : "#ffb06a");
-          dg3.addColorStop(1, "rgba(0,0,0,0)");
+          var dx3 = f.x + Math.cos(da2) * 145;
+          var dy3 = f.y + Math.sin(da2) * 82;
+          // 保持身体直立，只按飞行方向左右翻转 + 轻微俯仰
+          var vX = -Math.sin(da2) * 145, vY = Math.cos(da2) * 82;
+          var face = vX >= 0 ? 1 : -1;
+          var tilt = Math.max(-0.5, Math.min(0.5, Math.atan2(vY, Math.abs(vX))));
+          ctx.save();
+          ctx.translate(dx3, dy3);
+          // 光晕
+          ctx.globalAlpha = 0.55;
+          var dg3 = ctx.createRadialGradient(0, 0, 4, 0, 0, 62);
+          dg3.addColorStop(0, dp3 === 0 ? 'rgba(150,220,255,0.85)' : 'rgba(255,150,110,0.85)');
+          dg3.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = dg3;
-          ctx.beginPath(); ctx.arc(dx3, dy3, 34, 0, TAU); ctx.fill();
-          ctx.fillStyle = dp3 === 0 ? "#e8f8ff" : "#fff0d0";
-          ctx.beginPath(); ctx.arc(dx3, dy3, 13, 0, TAU); ctx.fill();
+          ctx.beginPath(); ctx.arc(0, 0, 62, 0, TAU); ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.scale(face, 1);
+          ctx.rotate(tilt * face);
+          if (dp3 === 0) drawInkDragon(ctx, f.t || 0, 1.65);
+          else drawInkPhoenix(ctx, f.t || 0, 1.75);
+          ctx.restore();
         }
       } else if (f.kind === 'earthFire') {
         if (f.delay <= 0) {
@@ -3415,39 +3678,6 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           ctx.fillStyle = bg3;
           ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 1.7, 0, TAU); ctx.fill();
         }
-      } else if (f.kind === 'blackHole') {
-        // 黑洞：纯黑球 + 紫色吸积盘 + 旋转光环
-        var hr = f.r;
-        ctx.globalAlpha = 0.92;
-        var hg7 = ctx.createRadialGradient(f.x, f.y, hr * 0.2, f.x, f.y, hr * 1.7);
-        hg7.addColorStop(0, 'rgba(0,0,0,1)');
-        hg7.addColorStop(0.52, 'rgba(10,4,20,0.98)');
-        hg7.addColorStop(0.72, 'rgba(120,60,220,0.55)');
-        hg7.addColorStop(1, 'rgba(120,60,220,0)');
-        ctx.fillStyle = hg7;
-        ctx.beginPath(); ctx.arc(f.x, f.y, hr * 1.7, 0, TAU); ctx.fill();
-        // 吸积盘（旋转的椭圆环）
-        for (var aq = 0; aq < 3; aq++) {
-          ctx.save();
-          ctx.translate(f.x, f.y);
-          ctx.rotate(f.t * (1.6 + aq * 0.5) + aq);
-          ctx.globalAlpha = 0.55 - aq * 0.12;
-          ctx.strokeStyle = aq === 0 ? '#d9b3ff' : (aq === 1 ? '#8f6fff' : '#5f3fbf');
-          ctx.lineWidth = 5 - aq;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, hr * (1.15 + aq * 0.12), hr * (0.4 + aq * 0.06), 0, 0, TAU);
-          ctx.stroke();
-          ctx.restore();
-        }
-        // 中心黑核
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = '#000';
-        ctx.beginPath(); ctx.arc(f.x, f.y, hr * 0.62, 0, TAU); ctx.fill();
-        // 核心边缘光
-        ctx.globalAlpha = 0.7;
-        ctx.strokeStyle = 'rgba(200,160,255,0.9)';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(f.x, f.y, hr * 0.62, 0, TAU); ctx.stroke();
       } else if (f.kind === 'cage') {
         ctx.globalAlpha = 0.85 * a;
         ctx.strokeStyle = '#ffd166';
@@ -3832,13 +4062,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (!bPool.length) return;
     var b = weightedPick(bPool, freshWeaponWeight);
     // 出现后前 2 秒不能操作（锁住移动/攻击，先看清两个选项），整体给 15 秒选择时间
-    bubbleLockT = 2;
-    bubbleWaitT = 15;
-    cinematicT = Math.max(cinematicT, 2);   // 前 2 秒整体锁操作
+    bubbleLockT = 2;      // 只锁「选择武器」这一步
+    bubbleWaitT = 15;     // 不再设 cinematicT，人物移动/攻击/闪避全部照常
     // 抬高并左右拉开：不然正好被奶蛙身体挡住，玩家看不到选择
     var bubbleY = Math.min(y - 90, GROUND_Y - 150);
-    pickups.push({ kind: 'weaponPick', weapon: a, x: x - 115, y: bubbleY, t: 0, bubble: true, life: 15 });
-    pickups.push({ kind: 'weaponPick', weapon: b, x: x + 115, y: bubbleY, t: 0, bubble: true, life: 15 });
+    pickups.push({ kind: 'weaponPick', weapon: a, x: clamp(x - 115, cam.x + 80, cam.x + VIEW_W - 80), y: bubbleY, t: 0, bubble: true, life: 15 });
+    pickups.push({ kind: 'weaponPick', weapon: b, x: clamp(x + 115, cam.x + 80, cam.x + VIEW_W - 80), y: bubbleY, t: 0, bubble: true, life: 15 });
     addParticles(x, y, '#cfe8ff', 22, 300);
     tone(820, 0.24, 'sine', 0.06, 1300);
   }
@@ -3848,7 +4077,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     bubbleLockT = 0; bubbleWaitT = 0;
     var bx = null;
     for (var i = pickups.length - 1; i >= 0; i--) {
-      if (pickups[i].kind === 'weaponPick') { bx = pickups[i].x; pickups.splice(i, 1); }
+      if (pickups[i].kind === 'weaponPick' || pickups[i].kind === 'lootPick') { bx = pickups[i].x; pickups.splice(i, 1); }
     }
     if (bx !== null) pickups.push({ x: bx, y: GROUND_Y - 46, kind: 'heal', t: 0, float: true, floatT: 0, vy: -420, vx: 0 });
     say('武器气泡消失了，改给一瓶奶', '#ffe98a', 1.8);
@@ -3857,22 +4086,34 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   /* 站在气泡前按攻击键确认选择 */
   function pickWeaponBubble() {
     // 前 2 秒不能操作；命中提示改由 HUD 显示，这里只挡住
-    if (bubbleLockT > 0) {
-      var anyB = false;
-      for (var bq = 0; bq < pickups.length; bq++) if (pickups[bq].kind === 'weaponPick') { anyB = true; break; }
-      if (anyB) { addFloater(hero.x, hero.y - 96, '稍等，' + bubbleLockT.toFixed(1) + ' 秒后可选', '#cfe8ff'); return false; }
-      return false;
-    }
+    // 前 2 秒不能选，但攻击键照常出手（不弹提示、不打断）
+    if (bubbleLockT > 0) return false;
     for (var i = 0; i < pickups.length; i++) {
       var pp = pickups[i];
-      if (pp.kind !== 'weaponPick') continue;
-      if (Math.abs(pp.x - hero.x) > 90 || Math.abs(pp.y - hero.y) > 120) continue;
-      equipWeapon(pp.weapon);
+      if (pp.kind !== 'weaponPick' && pp.kind !== 'lootPick') continue;
+      if (Math.abs(pp.x - hero.x) > 135 || Math.abs(pp.y - hero.y) > 135) continue;
+      // 清掉同批的选择气泡
       for (var j = pickups.length - 1; j >= 0; j--) {
-        if (pickups[j].kind === 'weaponPick') pickups.splice(j, 1);
+        if (pickups[j].kind === 'weaponPick' || pickups[j].kind === 'lootPick') pickups.splice(j, 1);
       }
       bubbleLockT = 0; bubbleWaitT = 0;
-      say('选择了 ' + (WEAPONS[pp.weapon] ? WEAPONS[pp.weapon].name : '武器'), '#ffe98a', 1.6);
+      if (pp.kind === 'weaponPick') {
+        equipWeapon(pp.weapon);
+        say('选择了 ' + (WEAPONS[pp.weapon] ? WEAPONS[pp.weapon].name : '武器'), '#ffe98a', 1.6);
+      } else {
+        var it = pp.item || {};
+        if (it.kind === 'weapon') {
+          equipWeapon(it.weapon);
+          say('换上了 ' + (WEAPONS[it.weapon] ? WEAPONS[it.weapon].name : '武器'), '#ffe98a', 1.8);
+        } else if (it.kind === 'revive') {
+          hero.revives = Math.min(3, (hero.revives || 0) + 1);
+          say('复活币 +1（本关 ' + hero.revives + ' 枚）', '#c9a6ff', 2.2);
+        } else {
+          hero.hp = Math.min(hero.maxHp, hero.hp + 40);
+          hero.ki = Math.min(hero.maxKi, hero.ki + 40);
+          say('补给到手 +40 血 / +40 气', '#7fe4ff', 2);
+        }
+      }
       addParticles(hero.x, hero.y, '#ffe98a', 18, 260);
       tone(980, 0.18, 'triangle', 0.06, 1400);
       return true;
@@ -4130,6 +4371,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     var pts = Math.round(base * comboMult());
     score += pts;
     hero.ki = Math.min(hero.maxKi, hero.ki + R.kiGainKill);
+    if (!hero.grounded) hero.ki = Math.min(hero.maxKi, hero.ki + 6);   // 空中击杀返气，鼓励滞空连杀
     addParticles(e.x, e.y - 10, '#ffd85e', 18, 300);
     addFloater(e.x, e.y - 40, '+' + pts, '#ffe98a', true);
     if (comboMult() >= 2) addFloater(e.x, e.y - 70, 'x' + comboMult().toFixed(2).replace(/0+$/, '').replace(/\.$/, ''), '#ff9f4a');
@@ -4230,7 +4472,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   function enemyDmg(e) {
     if (!e) return 0;
     if (statusOf(e) === 'silence') return 0;
-    return Math.max(1, Math.round(e.spec.dmg * (statusOf(e) === 'poison' ? 0.8 : 1)));
+    // 敌人伤害随关卡缓慢成长（封顶 1.6 倍，低于血量 3.2 倍的成长幅度）
+    var stg2 = Math.min(1.6, 1 + ((run.stage || 1) - 1) * 0.15);
+    return Math.max(1, Math.round(e.spec.dmg * stg2 * (statusOf(e) === 'poison' ? 0.8 : 1)));
   }
 
   // 玩家受伤（保护罩 / 闪避期间完全免伤）
@@ -4536,7 +4780,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       if (bubbleWaitT <= 0) {
         bubbleLockT = 0;
         var anyBubble = false;
-        for (var bb2 = 0; bb2 < pickups.length; bb2++) if (pickups[bb2].kind === 'weaponPick') { anyBubble = true; break; }
+        for (var bb2 = 0; bb2 < pickups.length; bb2++) if (pickups[bb2].kind === 'weaponPick' || pickups[bb2].kind === 'lootPick') { anyBubble = true; break; }
         if (anyBubble) expireBubbles();
       }
     }
@@ -4626,6 +4870,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       if (c.x > hero.x + 900) break;
       if (c.tutorial && !run.tut && !record.tutorialDone && hero.x > c.x - 700) {
         run.tut = { i: 0, t: 0, done: false };
+      }
+      // 第一次靠近垂直段：给一句提示，告诉玩家上面有东西
+      if (run.verticalSection && !run.verticalSection.seen && hero.x > run.verticalSection.x - 480) {
+        run.verticalSection.seen = true;
+        say('这里能往上爬，顶上放着东西', '#cfe8ff', 2.4);
       }
       if (c.kind === 'elite' && !c.seen && hero.x > c.x - 520) {
         c.seen = true;
@@ -4772,7 +5021,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
     if (h.dashT > 0) h.dashT -= dt;
     if (h.dashCd > 0) h.dashCd -= dt;
-    if (h.diveT > 0) h.diveT -= dt;
+    if (h.diveT > 0) { h.diveT -= dt; h.diveVy = h.vy; }   // 记住下砸速度，落地按它放大范围
     if (h.finHit > 0) h.finHit -= dt;
     if (h.ramCd > 0) h.ramCd -= dt;
     h.ki = Math.min(hero.maxKi, h.ki + R.kiRegen * (1 + 0.4 * ((run.mods && run.mods.ki) || 0)) * dt);
@@ -4861,10 +5110,41 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       if (h.y + HERO_H / 2 < GROUND_Y - 1) h.grounded = false;
     }
 
+    // 空中计时（空中优势用）
+    if (h.grounded) h.airT = 0; else h.airT = (h.airT || 0) + dt;
+
+    // 上升气流：走进去自动往上抬，不用按键（手机友好）
+    if (run.updrafts) {
+      for (var ui = 0; ui < run.updrafts.length; ui++) {
+        var ud = run.updrafts[ui];
+        if (Math.abs(h.x - ud.x) < ud.r && h.y > ud.y1 - 80 && h.y < ud.y0 + 30) {
+          h.vy = Math.max(-1250, h.vy - 3200 * dt);
+          h.grounded = false;
+          h.jumps = 0;
+          if (Math.random() < dt * 22) addParticles(h.x + rand(-28, 28), h.y + rand(0, 70), '#cfe8ff', 2, 140);
+        }
+      }
+    }
+    // 弹跳蘑菇：踩到顶面直接弹到 3 层
+    if (run.mushrooms) {
+      for (var mi = 0; mi < run.mushrooms.length; mi++) {
+        var mu = run.mushrooms[mi];
+        if (mu.cool > 0) mu.cool -= dt;
+        if (mu.squash > 0) mu.squash -= dt;
+        var mb = h.y + HERO_H / 2;
+        if (mu.cool <= 0 && Math.abs(h.x - mu.x) < 46 && h.vy >= 0 && mb > mu.y - 26 && mb < mu.y + 44) {
+          h.vy = -1180; h.grounded = false; mu.cool = 0.45; mu.squash = 0.22;
+          addParticles(mu.x, mu.y, '#b6ff9d', 14, 260);
+          tone(420, 0.12, 'triangle', 0.06, 900);
+        }
+      }
+    }
+
     if (h.diveT > 0 && h.grounded) {
       h.diveT = 0;
       bump('slamDown');
-      var slamR = R.diveRadius;
+      // 下砸范围随下落速度变大（从高处砸下来更痛）
+      var slamR = R.diveRadius * (1 + Math.min(0.8, Math.abs(h.diveVy || 0) / 1400));
       for (var si = 0; si < enemies.length; si++) {
         var se = enemies[si];
         if (se.dead) continue;
@@ -6412,6 +6692,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
   // 从技能表里挑一个还能放的
   function pickBossSkill(list) {
+    // 演示/调试用：rules.bossSkill 指定就固定放这一招（默认空，不影响正常玩法）
+    if (R.bossSkill && list.indexOf(R.bossSkill) >= 0) return R.bossSkill;
     var avail = [];
     for (var i = 0; i < list.length; i++) if (skillAllowed(list[i])) avail.push(list[i]);
     if (!avail.length) avail = list.slice();
@@ -6467,7 +6749,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       say('狂暴！', '#ff5a3a', 1.2);
     } else if (sk === 'dragonPhoenix') {
       // 比翼双飞：一龙一凤（牛来大小）绕身撞击，龙冰冻 2 秒 / 凤灼烧 3 秒
-      effects.push({ kind: 'dragonPhoenix', x: e.x, y: e.y, life: 4.0, t: 0, angle: 0, tick: 0 });
+      effects.push({ kind: 'dragonPhoenix', x: e.x, y: e.y, life: 4.0, t: 0, angle: 0, tick: 0, owner: e });
       say('比翼双飞！', '#ffb0e0', 1.6);
       shake = Math.max(shake, 0.35);
       tone(520, 0.5, 'triangle', 0.08, 1300);
@@ -6790,8 +7072,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           // 魅惑爱心：命中就让人物失去控制
           if (p.charm) {
             p.life = 0;
-            // 魅惑：直接盖成 2 秒，只由超大爱心触发
-            hero.status = { type: 'charm', t: 2, tick: 0 };
+            // 魅惑：走统一入口，同样受「5 秒内不重复同种负面」保护
+            applyStatus(hero, 'charm');
             bump('charmed');
             addFloater(hero.x, hero.y - 70, '被魅惑！', '#ff9ad5', true);
             tone(660, 0.3, 'sine', 0.07, 1200);
@@ -7024,14 +7306,29 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       if (p.kind === 'soap' && !hasStatus(hero)) canPick = false;   // 没负面状态就别浪费奶皂
       // 武器气泡：前 2 秒锁定，之后 15 秒内玩家自己按攻击键（手机点攻击键）确认选择；
       // 超时没选就一起消失换一瓶奶。不再「走近自动选」，否则玩家根本看不到选择界面。
-      if (p.kind === 'weaponPick') {
+      if (p.kind === 'weaponPick' || p.kind === 'lootPick') {
         if (p.life !== undefined && p.life !== null) {
           p.life -= dt;
           if (p.life <= 0) { expireBubbles(); return; }
         }
       }
       if (canPick && p.kind !== 'weaponPick' && dist(p.x, p.y, hero.x, hero.y) < (p.float ? 52 : 46)) {
-        if (p.kind === 'chest') {
+        if (p.kind === 'chestHigh') {
+          // 高空宝箱：必出一件稀有
+          p.opened = true;
+          var rareK = pick(['milk', 'lid', 'redTea', 'blueCup']);
+          pickups.push({ x: p.x, y: p.y - 10, kind: rareK, t: 0, drop: true, vy: -320, vx: rand(-60, 60) });
+          addParticles(p.x, p.y, '#ffe066', 26, 340);
+          addFloater(p.x, p.y - 60, '高空宝箱！', '#ffe066', true);
+          tone(880, 0.22, 'triangle', 0.07, 1300);
+          say('高空宝箱开出了一件稀有', '#ffe066', 1.6);
+        } else if (p.kind === 'highReward') {
+          // 垂直段顶部奖励：武器二选一
+          spawnWeaponBubbles(p.x, p.y + 26);
+          addParticles(p.x, p.y, '#cfe8ff', 24, 320);
+          say('垂直段奖励：武器二选一', '#ffe98a', 2);
+          tone(920, 0.2, 'triangle', 0.06, 1300);
+        } else if (p.kind === 'chest') {
           p.opened = true;
           bump('chest');
           run.chestCount = (run.chestCount || 0) + 1;
@@ -7191,14 +7488,14 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       else if (extraB < 0.52) btype = 'heishan';
     }
     run.pendingBoss = { x: x, type: btype };
-    run.bossIntroT = 15;
+    run.bossIntroT = 10;
     run.introHealT = 0;
     bossActive = true;        // 进入 Boss 战状态（暂停补小怪、精英、召唤者）
     bossRef = null;           // Boss 还没出来，顶部血条不显示
     cam.lockX = clamp(x - VIEW_W * 0.5, 0, Math.max(0, L - VIEW_W));
     clearFieldForBoss(null);  // 先清场，给玩家一块干净的准备场地
     var nm = (ENEMY_TYPES[btype] && ENEMY_TYPES[btype].label) || '大 BOSS';
-    say('⚠ 大 BOSS 即将降临：' + nm + '！准备 15 秒', '#ff6a4a', 3);
+    say('⚠ 大 BOSS 即将降临：' + nm + '！准备 10 秒', '#ff6a4a', 3);
     shake = 0.6;
     flash = 0.28;
     addParticles(x, GROUND_Y - 60, '#ffb36e', 36, 500);
@@ -7461,7 +7758,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     cam.x = lerp(cam.x, target, Math.min(1, dt * 7));
     if (Math.abs(target - cam.x) < 0.6) cam.x = target;
     cam.x = clamp(cam.x, 0, maxX);
-    var ty2 = clamp(hero.y - VIEW_H * 0.56, WORLD_TOP, 0);
+    var ty2 = clamp(hero.y - VIEW_H * 0.56 + (hero.y < GROUND_Y - 320 ? 40 : 0), WORLD_TOP, 0);
     cam.y = lerp(cam.y, ty2, Math.min(1, dt * 6));
     if (Math.abs(ty2 - cam.y) < 0.6) cam.y = ty2;
     cam.shakeX = shake > 0 ? rand(-1, 1) * shake * 14 : 0;
@@ -8684,6 +8981,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     drawPlatforms();
     drawWeatherBack();
     drawExitDoor();
+    drawBlackHolesBack();
     drawPickups();
     for (var i = 0; i < enemies.length; i++) {
       var de = enemies[i];
@@ -8695,6 +8993,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     drawCompanions();
     drawEffects();
     drawProjectiles();
+    // 被黑洞吸住的敌人补画一次在最上层，免得被黑洞的黑球盖住看不见
+    for (var bhi = 0; bhi < enemies.length; bhi++) {
+      var bhe = enemies[bhi];
+      if (bhe.dead || !enemyInBlackHole(bhe)) continue;
+      drawEnemy(bhe);
+    }
     drawParticles();
     drawFloaters();
     drawWeatherFront();
@@ -10406,6 +10710,18 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 弹体绘制（箭 / 魔法球 / 流星 / 凤凰 / 蛇 / 奶酪…）
+  // 是否被黑洞吸住（用于把敌人画到最上层）
+  function enemyInBlackHole(e) {
+    if (!e) return false;
+    for (var bh = 0; bh < effects.length; bh++) {
+      var f = effects[bh];
+      if (f.kind !== 'blackHole') continue;
+      var dx = e.x - f.x, dy = e.y - f.y;
+      if (dx * dx + dy * dy < (f.r * 1.35) * (f.r * 1.35)) return true;
+    }
+    return false;
+  }
+
   function drawProjectiles() {
     for (var i = 0; i < projectiles.length; i++) {
       var p = projectiles[i];
@@ -10969,10 +11285,50 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
   // 拾取物（奶瓶 / 奶糖 / 武器 / 宝箱 / 超级技能）
   // 武器气泡画在最上层（不被奶蛙 / 敌人挡住）
+  // 黑洞画在最底层：先于场景/敌人绘制，所以不会盖住任何东西
+  function drawBlackHolesBack() {
+    for (var i = 0; i < effects.length; i++) {
+      var f = effects[i];
+      if (f.kind !== 'blackHole') continue;
+        // 黑洞：纯黑球 + 紫色吸积盘 + 旋转光环
+        var hr = f.r;
+        ctx.globalAlpha = 0.92;
+        var hg7 = ctx.createRadialGradient(f.x, f.y, hr * 0.2, f.x, f.y, hr * 1.7);
+        hg7.addColorStop(0, 'rgba(0,0,0,1)');
+        hg7.addColorStop(0.52, 'rgba(10,4,20,0.98)');
+        hg7.addColorStop(0.72, 'rgba(120,60,220,0.55)');
+        hg7.addColorStop(1, 'rgba(120,60,220,0)');
+        ctx.fillStyle = hg7;
+        ctx.beginPath(); ctx.arc(f.x, f.y, hr * 1.7, 0, TAU); ctx.fill();
+        // 吸积盘（旋转的椭圆环）
+        for (var aq = 0; aq < 3; aq++) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.t * (1.6 + aq * 0.5) + aq);
+          ctx.globalAlpha = 0.55 - aq * 0.12;
+          ctx.strokeStyle = aq === 0 ? '#d9b3ff' : (aq === 1 ? '#8f6fff' : '#5f3fbf');
+          ctx.lineWidth = 5 - aq;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, hr * (1.15 + aq * 0.12), hr * (0.4 + aq * 0.06), 0, 0, TAU);
+          ctx.stroke();
+          ctx.restore();
+        }
+        // 中心黑核
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.arc(f.x, f.y, hr * 0.62, 0, TAU); ctx.fill();
+        // 核心边缘光
+        ctx.globalAlpha = 0.7;
+        ctx.strokeStyle = 'rgba(200,160,255,0.9)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(f.x, f.y, hr * 0.62, 0, TAU); ctx.stroke();
+    }
+  }
+
   function drawWeaponBubblesTop() {
     for (var i = 0; i < pickups.length; i++) {
       var p = pickups[i];
-      if (p.kind !== 'weaponPick') continue;
+      if (p.kind !== 'weaponPick' && p.kind !== 'lootPick') continue;
       if (p.x < cam.x - 120 || p.x > cam.x + VIEW_W + 120) continue;
       var bob = Math.sin(elapsed * 2.4 + p.x * 0.01) * 6;
       ctx.save();
@@ -10988,14 +11344,41 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(0, 0, 38, 0, TAU); ctx.stroke();
       ctx.globalAlpha = ready ? 1 : 0.55;
-      drawWeaponIcon(ctx, p.weapon, 46);
+      var wn = '';
+      if (p.kind === 'lootPick') {
+        var it2 = p.item || {};
+        if (it2.kind === 'weapon') { drawWeaponIcon(ctx, it2.weapon, 46); wn = it2.name || ''; }
+        else if (it2.kind === 'revive') {
+          // 复活币：紫色圆币 + 中间一个「复」字
+          ctx.fillStyle = '#c9a6ff';
+          ctx.beginPath(); ctx.arc(0, 0, 22, 0, TAU); ctx.fill();
+          ctx.strokeStyle = '#f0e2ff'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 0, 22, 0, TAU); ctx.stroke();
+          ctx.fillStyle = '#3a1a5a';
+          ctx.font = 'bold 20px "Microsoft YaHei", sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('复', 0, 1);
+          ctx.textBaseline = 'alphabetic';
+          wn = '复活币';
+        } else {
+          // 补给包：青色小箱子 + 白十字
+          ctx.fillStyle = '#7fe4ff';
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(-20, -18, 40, 36, 7); ctx.fill(); }
+          else ctx.fillRect(-20, -18, 40, 36);
+          ctx.fillStyle = '#0f3340';
+          ctx.fillRect(-4, -11, 8, 22); ctx.fillRect(-11, -4, 22, 8);
+          wn = '补给包';
+        }
+      } else {
+        drawWeaponIcon(ctx, p.weapon, 46);
+        wn = (WEAPONS[p.weapon] && WEAPONS[p.weapon].name) || '';
+      }
       ctx.globalAlpha = 1;
       ctx.textAlign = 'center';
       ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = 'rgba(10,16,24,0.85)';
       ctx.lineWidth = 3;
-      var wn = (WEAPONS[p.weapon] && WEAPONS[p.weapon].name) || '';
       ctx.strokeText(wn, 0, 58);
       ctx.fillText(wn, 0, 58);
       ctx.textAlign = 'left';
@@ -11004,6 +11387,51 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   function drawPickups() {
+    // 上升气流（半透明气柱 + 上浮箭头）
+    if (run.updrafts) {
+      for (var ui2 = 0; ui2 < run.updrafts.length; ui2++) {
+        var ud2 = run.updrafts[ui2];
+        if (ud2.x < cam.x - 220 || ud2.x > cam.x + VIEW_W + 220) continue;
+        ctx.save();
+        ctx.globalAlpha = 0.16 + Math.sin(elapsed * 3) * 0.05;
+        var ug2 = ctx.createLinearGradient(0, ud2.y1, 0, ud2.y0);
+        ug2.addColorStop(0, 'rgba(207,232,255,0.03)');
+        ug2.addColorStop(1, 'rgba(207,232,255,0.55)');
+        ctx.fillStyle = ug2;
+        ctx.beginPath();
+        ctx.moveTo(ud2.x - ud2.r * 0.5, ud2.y0); ctx.lineTo(ud2.x + ud2.r * 0.5, ud2.y0);
+        ctx.lineTo(ud2.x + ud2.r * 0.28, ud2.y1); ctx.lineTo(ud2.x - ud2.r * 0.28, ud2.y1);
+        ctx.closePath(); ctx.fill();
+        for (var ua2 = 0; ua2 < 3; ua2++) {
+          var ph2 = ((elapsed * 0.55 + ua2 * 0.33) % 1);
+          ctx.globalAlpha = (1 - ph2) * 0.65;
+          var ay2 = ud2.y0 + (ud2.y1 - ud2.y0) * ph2;
+          ctx.strokeStyle = '#cfe8ff'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(ud2.x, ay2); ctx.lineTo(ud2.x, ay2 - 16); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    // 弹跳蘑菇
+    if (run.mushrooms) {
+      for (var mi2 = 0; mi2 < run.mushrooms.length; mi2++) {
+        var mu2 = run.mushrooms[mi2];
+        if (mu2.x < cam.x - 100 || mu2.x > cam.x + VIEW_W + 100) continue;
+        var sq2 = mu2.squash > 0 ? 0.7 : 1;
+        ctx.save();
+        ctx.translate(mu2.x, mu2.y);
+        ctx.fillStyle = '#f6f2e8';
+        ctx.fillRect(-6, 0, 12, 18);
+        ctx.fillStyle = '#7fd45a';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 26 * (2 - sq2), 16 * sq2, 0, Math.PI, TAU);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.beginPath(); ctx.arc(-9, -6, 4, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.arc(8, -8, 3, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+    }
     for (var i = 0; i < pickups.length; i++) {
       var p = pickups[i];
       if (p.x < cam.x - 80 || p.x > cam.x + VIEW_W + 80) continue;
@@ -11146,6 +11574,50 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         cgl.addColorStop(1, 'rgba(255,224,122,0)');
         ctx.fillStyle = cgl;
         ctx.beginPath(); ctx.arc(0, 0, 34, 0, TAU); ctx.fill();
+        ctx.restore();
+      } else if (p.kind === 'chestHigh') {
+        // 高空宝箱：金色箱子 + 一道直冲天花板的光柱（在地面也看得见）
+        ctx.save();
+        ctx.globalAlpha = 0.18 + Math.sin(p.t * 3) * 0.06;
+        var beamG = ctx.createLinearGradient(0, -520, 0, 0);
+        beamG.addColorStop(0, 'rgba(255,224,102,0)');
+        beamG.addColorStop(0.55, 'rgba(255,224,102,0.5)');
+        beamG.addColorStop(1, 'rgba(255,246,200,0.85)');
+        ctx.fillStyle = beamG;
+        ctx.beginPath();
+        ctx.moveTo(-16, 0); ctx.lineTo(16, 0); ctx.lineTo(38, -520); ctx.lineTo(-38, -520);
+        ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
+        var hc = 26;
+        ctx.fillStyle = '#c8922e';
+        ctx.fillRect(-hc / 2, -hc / 2, hc, hc);
+        ctx.strokeStyle = '#ffe07a'; ctx.lineWidth = 2.6;
+        ctx.strokeRect(-hc / 2, -hc / 2, hc, hc);
+        ctx.fillStyle = '#fff2b0';
+        ctx.fillRect(-3, -hc / 2 + 4, 6, 7);
+        ctx.globalAlpha = 0.4 + Math.sin(p.t * 4) * 0.2;
+        var hgl = ctx.createRadialGradient(0, 0, 2, 0, 0, 40);
+        hgl.addColorStop(0, 'rgba(255,224,122,0.95)');
+        hgl.addColorStop(1, 'rgba(255,224,122,0)');
+        ctx.fillStyle = hgl;
+        ctx.beginPath(); ctx.arc(0, 0, 40, 0, TAU); ctx.fill();
+        ctx.restore();
+      } else if (p.kind === 'highReward') {
+        // 垂直段顶部奖励：武器光圈
+        ctx.save();
+        ctx.globalAlpha = 0.5 + Math.sin(p.t * 5) * 0.25;
+        var rgl = ctx.createRadialGradient(0, 0, 4, 0, 0, 46);
+        rgl.addColorStop(0, 'rgba(207,232,255,0.95)');
+        rgl.addColorStop(1, 'rgba(207,232,255,0)');
+        ctx.fillStyle = rgl;
+        ctx.beginPath(); ctx.arc(0, 0, 46, 0, TAU); ctx.fill();
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = '#cfe8ff'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, 20, 0, TAU); ctx.stroke();
+        ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+        ctx.fillText('奖励', 0, 5);
+        ctx.textAlign = 'left';
         ctx.restore();
       } else if (p.kind === 'super') {
         var sk = SUPER_SKILLS[p.skill] || SUPER_SKILLS.moonlight;
