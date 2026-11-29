@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
 <title>奶蛙闯野记：牛来大作战</title>
 <style>html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}</style></head><body><canvas id="game" tabindex="0"></canvas>
-<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"奶蛙闯野记：牛来大作战","rules":{"hp":100,"kiMax":100,"runSpeed":380,"jumpPower":900,"gravity":2100,"startWeapon":"","startSuper":"","startStatus":"","summonType":"","bossType":"","superCd":22,"superCost":60,"miniHpBase":560,"bigHpBase":1700,"runMul":1.42,"ramCd":3,"fatReflect":0.3,"diveRadius":120,"comboHits":4,"comboWindow":0.46,"attackDamage":10,"skill1Cost":40,"skill1Cd":6,"skill1Damage":34,"skill1Radius":150,"skill1Dur":1.2,"skill2Cost":45,"skill2Cd":6,"skill2Damage":52,"skill2Speed":760,"dodgeCd":1.1,"dodgeTime":0.2,"dodgeSpeed":620,"kiGainHit":4,"kiGainKill":10,"kiRegen":1.1,"enemyDamage":12,"chargerSpeed":520,"bossHp":320,"bossDamage":18,"healAmount":20,"kiAmount":30,"levelLength":30000,"levelStep":2000,"levelLengthCap":40000,"campCount":12,"miniCount":2,"eliteIdleSpawn":25,"eliteStatusChance":0.3,"bossSummonDmg":12,"reviveHp":0.4,"debugTool":0,"debugPortrait":0,"debugLandscape":0,"skipUi":0,"autoDieAfter":0,"forceHero":"","maxParticles":220,"stages":3,"dashCd":0.6,"dashTime":0.2,"dashSpeed":980,"dashAtkMul":2.2,"diveMul":1.8,"diveSpeed":1150,"miniBossHp":220,"healChance":0.45,"healSelf":14},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"pickup":{"tile":false,"custom":false},"boss":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","pickup":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHbG93aW5nIHBhcGVyIGxhbnRlcm4uIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIFNvZnQgZ2xvdyAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNDIiIHI9Ijg0IiBmaWxsPSIjZmZkNjZiIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQyIiByPSI2MCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBIYW5naW5nIHN0cmluZyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iMTYiIHgyPSIxMjgiIHkyPSI0NiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9wIGNhcCAtLT4KICA8cmVjdCB4PSI5MiIgeT0iNDQiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBSaWJzIC0tPgogIDxwYXRoIGQ9Ik0xMTIgNjBjMCA0MiAxNiA2OCAxNiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNMTQ0IDYwYzAgNDItMTYgNjgtMTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGEyYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTEyOCA2MHY5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIExhbnRlcm4gYm9keSAtLT4KICA8cGF0aCBkPSJNODggNjJjMCA1NCAxOCA4NCA0MCA4NHM0MC0zMCA0MC04NGMwLTYtOC0xMi0yMC0xMmgtNDBjLTEyIDAtMjAgNi0yMCAxMnoiIGZpbGw9IiNmZmM5NGQiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTTg4IDY2aDgwIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkyIDE0NmMwIDggOCAxMiAxNCAxMmg0NGM2IDAgMTQtNCAxNC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQm90dG9tIGNhcCAtLT4KICA8cmVjdCB4PSI5NCIgeT0iMTUwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gVGFzc2VsIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxNjYiIHgyPSIxMjgiIHkyPSIxOTIiIHN0cm9rZT0iI2U4NWQzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE5MmM0IDEyIDEyIDEyIDE2IDB6IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gSW5uZXIgZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTE2IiByeD0iMjIiIHJ5PSIzMCIgZmlsbD0iI2ZmZjNjNCIgb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=","boss":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIueJm+adpeWkp+eOiyI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIxMDgiIGZpbGw9ImhzbCgzMzMgNjAlIDYyJSkiIHN0cm9rZT0iaHNsKDMzMyA0NSUgMjglKSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI5MiIgZmlsbD0iaHNsKDMzMyA0NSUgMjIlKSI+54mbPC90ZXh0Pjwvc3ZnPgo="}};</script>
+<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"奶蛙闯野记：牛来大作战","rules":{"hp":100,"kiMax":100,"runSpeed":380,"jumpPower":900,"gravity":2100,"startWeapon":"","startSuper":"","startStatus":"","summonType":"","bossType":"","superCd":22,"superCost":60,"miniHpBase":560,"bigHpBase":1700,"runMul":1.42,"ramCd":3,"fatReflect":0.3,"diveRadius":120,"comboHits":4,"comboWindow":0.46,"attackDamage":10,"skill1Cost":40,"skill1Cd":6,"skill1Damage":34,"skill1Radius":150,"skill1Dur":1.2,"skill2Cost":45,"skill2Cd":6,"skill2Damage":52,"skill2Speed":760,"dodgeCd":1.1,"dodgeTime":0.2,"dodgeSpeed":620,"kiGainHit":4,"kiGainKill":10,"kiRegen":1.1,"enemyDamage":12,"chargerSpeed":520,"bossHp":320,"bossDamage":18,"healAmount":20,"kiAmount":30,"levelLength":30000,"levelStep":2000,"levelLengthCap":40000,"campCount":12,"miniCount":2,"eliteIdleSpawn":25,"eliteStatusChance":0.3,"bossSummonDmg":12,"reviveHp":0.4,"debugTool":0,"debugPortrait":0,"debugLandscape":0,"skipUi":0,"autoDieAfter":0,"forceHero":"","startStage":0,"selftest":0,"maxParticles":220,"stages":3,"dashCd":0.6,"dashTime":0.2,"dashSpeed":980,"dashAtkMul":2.2,"diveMul":1.8,"diveSpeed":1150,"miniBossHp":220,"healChance":0.45,"healSelf":14},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"pickup":{"tile":false,"custom":false},"boss":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","pickup":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHbG93aW5nIHBhcGVyIGxhbnRlcm4uIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIFNvZnQgZ2xvdyAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNDIiIHI9Ijg0IiBmaWxsPSIjZmZkNjZiIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQyIiByPSI2MCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBIYW5naW5nIHN0cmluZyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iMTYiIHgyPSIxMjgiIHkyPSI0NiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9wIGNhcCAtLT4KICA8cmVjdCB4PSI5MiIgeT0iNDQiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBSaWJzIC0tPgogIDxwYXRoIGQ9Ik0xMTIgNjBjMCA0MiAxNiA2OCAxNiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNMTQ0IDYwYzAgNDItMTYgNjgtMTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGEyYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTEyOCA2MHY5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIExhbnRlcm4gYm9keSAtLT4KICA8cGF0aCBkPSJNODggNjJjMCA1NCAxOCA4NCA0MCA4NHM0MC0zMCA0MC04NGMwLTYtOC0xMi0yMC0xMmgtNDBjLTEyIDAtMjAgNi0yMCAxMnoiIGZpbGw9IiNmZmM5NGQiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTTg4IDY2aDgwIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkyIDE0NmMwIDggOCAxMiAxNCAxMmg0NGM2IDAgMTQtNCAxNC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQm90dG9tIGNhcCAtLT4KICA8cmVjdCB4PSI5NCIgeT0iMTUwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gVGFzc2VsIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxNjYiIHgyPSIxMjgiIHkyPSIxOTIiIHN0cm9rZT0iI2U4NWQzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE5MmM0IDEyIDEyIDEyIDE2IDB6IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gSW5uZXIgZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTE2IiByeD0iMjIiIHJ5PSIzMCIgZmlsbD0iI2ZmZjNjNCIgb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=","boss":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIueJm+adpeWkp+eOiyI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIxMDgiIGZpbGw9ImhzbCgzMzMgNjAlIDYyJSkiIHN0cm9rZT0iaHNsKDMzMyA0NSUgMjglKSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI5MiIgZmlsbD0iaHNsKDMzMyA0NSUgMjIlKSI+54mbPC90ZXh0Pjwvc3ZnPgo="}};</script>
 <script>
 (function () {
   'use strict';
@@ -28,7 +28,7 @@
     levelLength: 30000, levelStep: 2000, levelLengthCap: 40000,
     campCount: 12, miniCount: 2, eliteIdleSpawn: 25, eliteStatusChance: 0.3,
     bossSummonDmg: 12, reviveHp: 0.4, debugTool: 0, debugPortrait: 0, debugLandscape: 0,
-    skipUi: 0, autoDieAfter: 0, forceHero: '',
+    skipUi: 0, autoDieAfter: 0, forceHero: '', startStage: 0, selftest: 0,
     maxParticles: 220,
     stages: 3, dashCd: 0.6, dashTime: 0.2, dashSpeed: 980,
     dashAtkMul: 2.2, diveMul: 1.8, diveSpeed: 1150, miniBossHp: 220,
@@ -394,8 +394,8 @@ var WORLD_TOP = -1100;
     // 调试/自动试玩：据点直接出门（不绕出征门 UI）
     if (R.skipUi > 0.5) {
       if (hub.panel) { hub.panel = ''; return; }
-      var autoStage = (SAVE && SAVE.progress && SAVE.progress.stage) ? Math.max(1, SAVE.progress.stage | 0) : 1;
-      startGame(autoStage);
+      // 不传 stage：让 startGame 自己按 startStage / 存档决定，别把规则覆盖掉
+      startGame();
       return;
     }
     if (hub.panel) return;                       // 面板打开时冻结走位
@@ -1176,6 +1176,99 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 开一局：重置英雄 / 掉落 / 统计，再生成地图
+  // ===== 自动回归自检（selftest）=====
+  // 把所有武器 × 普攻/技能、所有敌人、所有 Boss 技能各跑一遍，
+  // 任何一处抛异常都会被 window.onerror 捕获（自动试玩会报出来）
+  var selftest = { on: false, steps: [], i: 0, t: 0, fail: [], done: false };
+  function buildSelftestSteps() {
+    var s = [];
+    var wk = Object.keys(WEAPONS);
+    for (var i = 0; i < wk.length; i++) {
+      var k = wk[i];
+      s.push({ tag: '武器 ' + k + ' 普攻', fn: function (kk) {
+        return function () {
+          hero.weaponA = kk; hero.weaponB = ''; hero.weaponSlot = 'A'; hero.weapon = kk;
+          hero.attackLock = 0; hero.comboIdx = 0;
+          for (var n = 0; n < 4; n++) { hero.attackLock = 0; tryAttack(); hero.comboIdx = 3; }
+        };
+      }(k) });
+      s.push({ tag: '武器 ' + k + ' 技能1', fn: function (kk) {
+        return function () {
+          hero.weaponA = kk; hero.weapon = kk; hero.weaponSlot = 'A';
+          hero.s1Cd = 0; hero.ki = hero.maxKi; hero.immuneLock = 0;
+          castSkill1();
+        };
+      }(k) });
+      s.push({ tag: '武器 ' + k + ' 技能2', fn: function (kk) {
+        return function () {
+          hero.weaponA = kk; hero.weapon = kk; hero.weaponSlot = 'A';
+          hero.s2Cd = 0; hero.ki = hero.maxKi;
+          castSkill2();
+          if (hero.catapultT > 0) { hero.catapultHold = 2; releaseCatapult(); }
+        };
+      }(k) });
+      s.push({ tag: '武器 ' + k + ' 大招', fn: function (kk) {
+        return function () {
+          hero.weaponA = kk; hero.weapon = kk; hero.weaponSlot = 'A';
+          var pool = superKeys();
+          if (pool.length) { equipSuper(pool[0]); hero.superCd = 0; hero.ki = hero.maxKi; castSuper(); }
+        };
+      }(k) });
+    }
+    var ek = Object.keys(ENEMY_TYPES);
+    for (var e = 0; e < ek.length; e++) {
+      s.push({ tag: '敌人 ' + ek[e], fn: function (t) {
+        return function () { spawnEnemy(t, clamp(hero.x + 220, 80, L - 80)); };
+      }(ek[e]) });
+    }
+    var bk = (typeof BIG_SKILL_POOL !== 'undefined') ? BIG_SKILL_POOL.slice() : [];
+    for (var b = 0; b < bk.length; b++) {
+      s.push({ tag: 'Boss技能 ' + bk[b], fn: function (sk) {
+        return function () {
+          var bb = spawnBigBossNow(clamp(hero.x + 380, 200, L - 200), 'boss');
+          if (bb) { bb.skillCd = 0; castBigSkill(bb, sk); }
+        };
+      }(bk[b]) });
+    }
+    return s;
+  }
+  function startSelftest() {
+    selftest.on = true;
+    selftest.steps = buildSelftestSteps();
+    selftest.i = 0; selftest.t = 0; selftest.fail = []; selftest.done = false;
+    console.log('[selftest] 共 ' + selftest.steps.length + ' 步');
+  }
+  function tickSelftest(dt) {
+    if (!selftest.on || selftest.done) return;
+    selftest.t += dt;
+    if (selftest.t < 0.22) return;
+    selftest.t = 0;
+    if (selftest.i >= selftest.steps.length) {
+      selftest.done = true;
+      var msg = '自检完成 ' + selftest.steps.length + ' 步，失败 ' + selftest.fail.length + ' 个'
+        + (selftest.fail.length ? '：' + selftest.fail.join(' / ') : '');
+      console.log('[selftest] ' + msg);
+      say(msg, selftest.fail.length ? '#ff8f8f' : '#9dffb0', 8);
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ source: 'dsh-game-studio', type: 'selftest', ok: selftest.fail.length === 0, total: selftest.steps.length, fail: selftest.fail }, '*');
+        }
+      } catch (e) {  }
+      return;
+    }
+    var step = selftest.steps[selftest.i++];
+    try {
+      step.fn();
+    } catch (err) {
+      selftest.fail.push(step.tag + ': ' + (err && err.message ? err.message : err));
+      console.log('[selftest] ✗ ' + step.tag + ' -> ' + (err && err.message ? err.message : err));
+    }
+    // 清掉上一波怪物，别让场景塞爆
+    if (enemies.length > 30) enemies.length = 6;
+    if (projectiles.length > 120) projectiles.length = 20;
+    if (effects.length > 120) effects.length = 20;
+  }
+
   function startGame(stageOverride, mode) {
     ensureAudio();
     // 调试：强制使用某个角色 + 解锁（forceHero）
@@ -1205,7 +1298,10 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     bossActive = false; bossRef = null; bossSpawned = false;
     // 角色差异：体型 / 生命（移速在 updateHero 里乘）
     var hdef = heroDef(curHero.id);
-    hero.maxHp = hdef.hp; hero.maxKi = R.kiMax;
+    // 调试：规则里显式改了 hp（≠默认 100）就用规则的，方便测试大血量
+    var hpOverride = (R.hp !== DEFAULTS.hp) ? R.hp : 0;
+    hero.maxHp = hpOverride || hdef.hp;
+    hero.maxKi = R.kiMax;
     hero.hp = hero.maxHp; hero.ki = hero.maxKi * 0.5;
     hero.sizeMul = hdef.sizeMul; hero.spdMul = hdef.spdMul;
     hero.invuln = 0; hero.hurtT = 0; hero.attackT = 0; hero.attackId = 0;
@@ -1234,9 +1330,19 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     hero.weapon = hero.weaponA;
     enemies.length = 0; projectiles.length = 0; particles.length = 0; floaters.length = 0;
     // 必须在 buildLevel 之前定好关卡号：单关长度和怪物解锁都依赖 run.stage
-    run.stage = stageOverride
-      ? Math.max(1, stageOverride | 0)
-      : ((SAVE && SAVE.progress && SAVE.progress.stage) ? Math.max(1, SAVE.progress.stage | 0) : 1);
+    run.stage = (stageOverride ? Math.max(1, stageOverride | 0)
+      : (R.startStage > 1 ? Math.round(R.startStage)
+        : ((SAVE && SAVE.progress && SAVE.progress.stage) ? Math.max(1, SAVE.progress.stage | 0) : 1)));
+    // 调试/自动测试：直接开某关时，把该关之前的内容全解锁（否则高关也没怪可打）
+    if (R.startStage > 1 && SAVE) {
+      SAVE.progress.stage = Math.max(SAVE.progress.stage | 0, Math.round(R.startStage));
+      for (var ds = 1; ds < Math.round(R.startStage); ds++) {
+        if (SAVE.progress.clearedStages.indexOf(ds) < 0) SAVE.progress.clearedStages.push(ds);
+      }
+      if (R.startStage - 1 > (SAVE.progress.bestStage | 0)) SAVE.progress.bestStage = Math.round(R.startStage) - 1;
+      checkHeroUnlocks();
+      writeSave();
+    }
     run.mode = mode || '';                 // 'dummy' = 训练木桩，不计分不掉落
     run.unlocked = ['grunt', 'wizard'];
     // 调试台：所有敌人直接进池，不看关卡解锁
@@ -1274,6 +1380,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     cam.x = 0; cam.lockX = null;
     autoDir = 0;
     runBanner();
+    if (R.selftest > 0.5) startSelftest();
     emitPhase();
   }
   // 训练木桩：在玩家附近放 3 个不还手的假人
@@ -1502,7 +1609,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   function firstKillChoice() {
     var cards = [
       { key: 'wand', name: '魔法棒', desc: '中长魔法弹 · 技能：龙 / 陨石', color: '#c9a6ff' },
-      { key: 'bubblegun', name: '泡泡枪', desc: '泡泡飘浮减速 · 技能：泡泡墙', color: '#ff9ecb' }
+      { key: 'bubblegun', name: '泡泡枪', desc: '泡泡飘浮减速 · 技能：泡击', color: '#ff9ecb' }
     ];
     openChoice(cards, '捡到武器 · 二选一', '选中直接进第二武器槽，Tab 切换', function (card) {
       equipWeapon(card.key);
@@ -1933,12 +2040,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       s1: 'mouse', s2: 'megaCheese'
     },
     tongue: {
-      key: 'tongue', name: '奶蛙舌鞭', kind: 'melee', reach: 150, dmgMul: 1.10, lock: 0.12,
+      key: 'tongue', name: '奶蛙舌鞭', kind: 'melee', reach: 150, dmgMul: 0.85, lock: 0.12,
       color: '#ff9ad5', glow: '#ffd6ea', status: '', range: '短鞭', category: 'melee',
       s1: 'tongueKiss', s2: 'tongueSpit'
     },
     gun: {
-      key: 'gun', name: '枪炮', kind: 'bullet', speed: 720, flight: 0.55, dmgMul: 0.90, lock: 0.32,
+      key: 'gun', name: '枪炮', kind: 'bullet', speed: 720, flight: 0.55, dmgMul: 1.15, lock: 0.32,
       color: '#8fd8ff', glow: '#d8f4ff', status: '', range: '中距', category: 'ranged',
       s1: 'laser', s2: 'blackHole'
     },
@@ -2300,7 +2407,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     // 魔镜：无特殊攻击（保持与普攻一致的镜光）
     if (w.key === 'mirror') {
-      placeMirror(Math.max(20, Math.round(R.attackDamage * 12)));   // 每秒伤害（单目标），多目标可叠加
+      placeMirror(Math.max(20, Math.round(R.attackDamage * 5)));   // 每秒伤害（单目标），多目标可叠加
       hero.attackT = 0.3;
       addParticles(hero.x + hero.facing * 62, hero.y - 20, '#bfe0ff', 14, 220);
       return;
@@ -2337,32 +2444,15 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     // ===== D7 奶杖第四击：不适用（奶光没有连段）=====
     if (w.key === 'staff') return;
 
-    // 泡泡枪第四击：大泡泡把最前面的敌人整个包住 2 秒（纯控制，无伤害）
+    // 泡泡枪第四击：打出一颗大泡泡，命中直接结算「1.2 倍普攻」的伤害（纯伤害，不再罩人）
     if (w.key === 'bubblegun') {
-      var tgt = null, bestD = 1e9;
-      for (var ei2 = 0; ei2 < enemies.length; ei2++) {
-        var en2 = enemies[ei2];
-        if (en2.dead || en2.isStageBoss || en2.isBoss) continue;
-        var dx2 = (en2.x - hero.x) * hero.facing;
-        if (dx2 < 0 || dx2 > 700) continue;
-        if (dx2 < bestD) { bestD = dx2; tgt = en2; }
-      }
-      if (tgt) {
-        tgt.cageT = 2;
-        tgt.stun = Math.max(tgt.stun || 0, 2);
-        // 同一个目标只留一个泡泡罩
-        var cageOn = null;
-        for (var cgi = effects.length - 1; cgi >= 0; cgi--) {
-          if (effects[cgi].kind === 'bigBubbleCage' && effects[cgi].unit === tgt) { cageOn = effects[cgi]; break; }
-        }
-        if (cageOn) cageOn.life = 2;
-        else effects.push({ kind: 'bigBubbleCage', x: tgt.x, y: tgt.y, r: tgt.w * 0.95, life: 2, t: 0, unit: tgt });
-        addFloater(tgt.x, tgt.y - tgt.h * 0.9, '被泡泡包住！', '#ffd6ea', true);
-      }
+      // 这里没有普攻作用域里的 baseDmg，按武器基础伤害自己算
+      var bigDmg = Math.max(1, Math.round(R.attackDamage * (w.dmgMul || 1) * 1.2));
       projectiles.push({
         kind: 'bubble', x: hero.x + hero.facing * 40, y: hero.y - 14,
-        vx: hero.facing * 240, vy: -30, r: 34, dmg: 0, life: 1.2, gravity: 20,
-        pierce: 0, status: '', hits: {}, facing: hero.facing, born: 0
+        vx: hero.facing * 430, vy: 0, r: 38, dmg: bigDmg, life: 1.3, gravity: 0,
+        pierce: 0, status: 'slow', statusT: 3, big: true,
+        hits: {}, facing: hero.facing, born: 0
       });
       addParticles(hero.x + hero.facing * 44, hero.y - 14, '#ffe0f0', 18, 260);
       tone(900, 0.2, 'sine', 0.06, 1200);
@@ -2607,7 +2697,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     // —— 魔镜：在身前立一面镜子，镜面朝前放光柱，持续照敌人（伤害低），期间把弹体反弹回去
     if (w.key === 'mirror') {
-      placeMirror(Math.max(20, Math.round(R.attackDamage * 12)));
+      placeMirror(Math.max(20, Math.round(R.attackDamage * 5)));
       hero.attackT = 0.3;
       return;
     }
@@ -3880,6 +3970,28 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         ctx.strokeStyle = '#9dffb0'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU); ctx.stroke();
         ctx.globalAlpha = 1;
+      } else if (f.kind === 'bubbleBurst') {
+        var bbP = clamp(f.t / f.life, 0, 1);
+        var bbR = f.r * (0.35 + 0.65 * bbP);
+        ctx.globalAlpha = (1 - bbP) * 0.9;
+        var bbG = ctx.createRadialGradient(f.x, f.y, bbR * 0.2, f.x, f.y, bbR);
+        bbG.addColorStop(0, 'rgba(255,255,255,0.95)');
+        bbG.addColorStop(0.55, 'rgba(255,214,234,0.75)');
+        bbG.addColorStop(1, 'rgba(255,158,203,0)');
+        ctx.fillStyle = bbG;
+        ctx.beginPath(); ctx.arc(f.x, f.y, bbR, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 4 * (1 - bbP) + 1;
+        ctx.beginPath(); ctx.arc(f.x, f.y, bbR * 0.92, 0, TAU); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        for (var sb = 0; sb < 7; sb++) {
+          var sa = sb * TAU / 7 + f.t * 3;
+          var sd2 = bbR * (0.6 + 0.5 * bbP);
+          ctx.beginPath();
+          ctx.arc(f.x + Math.cos(sa) * sd2, f.y + Math.sin(sa) * sd2, 4 + (sb % 3) * 2, 0, TAU);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
       } else if (f.kind === 'bubbleWall') {
         var bwShow = (f.emitted === undefined) ? f.n : f.emitted;
         for (var bwv = 0; bwv < bwShow; bwv++) {
@@ -4856,13 +4968,14 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     for (var i = 0; i < enemies.length; i++) {
       var e = enemies[i];
       if (e.dead) continue;
-      var dx = (e.x - hero.x) * (hero.facing || 1);
-      if (dx < -30 || dx > rng) continue;
+      // 追踪最近的敌人：前后左右都算，不看朝向
+      var adx = Math.abs(e.x - hero.x);
+      if (adx > rng) continue;
       if (Math.abs(e.y - hero.y) > 130) continue;
       var linked = false;
       for (var k = 0; k < (hero.beamTargets || []).length; k++) if (hero.beamTargets[k] === e) { linked = true; break; }
       if (linked) continue;
-      cands.push({ e: e, d: Math.abs(dx) });
+      cands.push({ e: e, d: adx });
     }
     cands.sort(function (a, b) { return a.d - b.d; });
     return cands.slice(0, limit).map(function (c) { return c.e; });
@@ -4887,6 +5000,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
     hero.beamTargets = got;
     hero.beamTickT = 0;
+    // 自动转向最近的那个目标，光才不会从背后打出来
+    if (got[0]) hero.facing = got[0].x >= hero.x ? 1 : -1;
     addParticles(hero.x + hero.facing * 30, hero.y - 10, '#ffd6ea', 12, 220);
     tone(780, 0.1, 'sine', 0.05, 1150);
     return true;
@@ -4921,7 +5036,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     var tickDt = hero.beamTickT;
     hero.beamTickT = 0;
     var dmgMul = (hero.milkSuckT || 0) > 0 ? 1.5 : 1;
-    var per = Math.max(1, Math.round(R.attackDamage * 3 * dmgMul * tickDt));
+    var per = Math.max(1, Math.round(R.attackDamage * 1.6 * dmgMul * tickDt));
     for (var j = 0; j < ts.length; j++) {
       var te = ts[j];
       if (!te || te.dead) continue;
@@ -5181,18 +5296,38 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     say('毒罩！', '#7fd45a', 1.5);
   }
 
-  // ===== 泡泡枪 L：连发 6 个泡泡竖成一道墙，3 秒挡攻击 =====
+  // ===== 泡泡枪 L：泡击 —— 引爆场上所有泡泡，每个泡泡炸一圈伤害 =====
   function skillBubbleWall() {
-    var dir = hero.facing || 1;
-    var bx = hero.x + dir * 110;
-    effects.push({
-      kind: 'bubbleWall', x: bx, y: hero.y, dir: dir, life: 3, t: 0,
-      r: 26, n: 6, hit: {}, dmg: Math.round(R.skill1Damage * 0.35),
-      emitted: 0, emitAcc: 0, emitGap: 0.11, active: false   // 先慢慢喷，喷满才成墙
-    });
-    addParticles(bx, hero.y, '#ffe0f0', 24, 300);
-    tone(900, 0.24, 'sine', 0.06, 1300);
-    say('泡机！', '#ffd6ea', 1.4);
+    var n = 0;
+    for (var bi = projectiles.length - 1; bi >= 0; bi--) {
+      var bp = projectiles[bi];
+      if (bp.kind !== 'bubble') continue;
+      // 泡泡越大炸得越宽、伤害越高
+      var br = bp.big ? 150 : (72 + (bp.r || 20) * 1.6);
+      var bdmg = Math.max(2, Math.round((bp.dmg || 3) * 1.6 + R.skill1Damage * 0.28));
+      effects.push({ kind: 'bubbleBurst', x: bp.x, y: bp.y, r: br, life: 0.34, t: 0 });
+      for (var be = 0; be < enemies.length; be++) {
+        var ben = enemies[be];
+        if (ben.dead) continue;
+        if (dist(ben.x, ben.y, bp.x, bp.y) > br + ben.w * 0.4) continue;
+        damageEnemy(ben, bdmg, 0, false, bp.status || '');
+      }
+      addParticles(bp.x, bp.y, '#ffe0f0', 10, 240);
+      projectiles.splice(bi, 1);
+      n++;
+    }
+    if (!n) {
+      // 场上没有泡泡：这次不算，把气还回去
+      hero.ki = Math.min(hero.maxKi, hero.ki + R.skill1Cost);
+      hero.s1Cd = 0;
+      say('场上没有泡泡可引爆', '#ffd6ea', 1.4);
+      return;
+    }
+    shake = Math.max(shake, 0.32);
+    flash = Math.max(flash, 0.08);
+    addParticles(hero.x, hero.y, '#ffe0f0', 20, 320);
+    tone(520, 0.3, 'sine', 0.07, 900);
+    say('泡击！引爆 ' + n + ' 个泡泡', '#ffd6ea', 1.6);
   }
 
   // ===== 泡泡枪 U：月泡 —— 满屏敌人被大泡泡包住往天上飞，3 秒后摔下来 =====
@@ -5202,17 +5337,21 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     for (var i = 0; i < enemies.length; i++) {
       var en = enemies[i];
       if (en.dead || !onScreenX(en.x)) continue;
-      if (en.isStageBoss || en.isBoss) continue;   // Boss 吃不消这么一摔，跳过
       // 已经在泡里、或刚摔过一次（免疫 6 秒）：跳过，否则连按 U 会把敌人永久锁在天上
       if (en.moonBubble > 0 || (en.moonImmune || 0) > 0) continue;
-      en.moonBubble = 3;
+      // Boss 也能泡起来，但上升时间减半、坠落伤害减半
+      var bossy = !!(en.isStageBoss || en.isBoss);
+      var dur = bossy ? 1.5 : 3;
+      en.moonDur = dur;
+      en.moonBoss = bossy;
+      en.moonBubble = dur;
       en.moonImmune = 6;
-      en.stun = Math.max(en.stun || 0, 3);
-      en.silenceT = 3;
+      en.stun = Math.max(en.stun || 0, bossy ? 1.5 : 3);
+      en.silenceT = bossy ? 1.5 : 3;
       en.moonBaseY = en.y;          // 从被泡住时所在的这个高度起飞
       en.moonFall = 0;
       en.moonVy = 0;
-      effects.push({ kind: 'bigBubbleCage', x: en.x, y: en.y, r: en.w * 0.95, life: 3, t: 0, unit: en });
+      effects.push({ kind: 'bigBubbleCage', x: en.x, y: en.y, r: en.w * 0.95, life: dur, t: 0, unit: en });
     }
     addParticles(hero.x, hero.y - 200, '#dfe8ff', 30, 420);
     shake = Math.max(shake, 0.3);
@@ -5938,6 +6077,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
 
     updateHero(dt);
+    tickSelftest(dt);            // 自动回归自检（selftest=1 时生效）
     updateMilkBeam(dt);          // D7：奶杖的自动奶光
     updateEnemies(dt);
     updateProjectiles(dt);
@@ -6550,7 +6690,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         e.moonBubble -= dt;
         // 从「被泡住时所在的位置」起飞，而不是一律从地面起飞
         if (e.moonBaseY === undefined || e.moonBaseY === null) e.moonBaseY = e.y;
-        var mprog = 1 - Math.min(1, e.moonBubble / 3);
+        var mprog = 1 - Math.min(1, e.moonBubble / (e.moonDur || 3));
         var rise = 340 * Math.sqrt(mprog);
         e.y = e.moonBaseY - rise;
         e.vx = 0; e.grounded = false;
@@ -6573,7 +6713,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           e.moonFall = 0;
           e.moonVy = 0;
           e.moonBaseY = undefined;
-          damageEnemy(e, Math.max(6, Math.round(R.enemyDamage * 3.2)), 0, false, '');
+          var fallD = Math.max(6, Math.round(R.enemyDamage * 3.2));
+          if (e.moonBoss) fallD = Math.max(3, Math.round(fallD * 0.5));   // Boss 坠落伤害减半
+          damageEnemy(e, fallD, 0, false, '');
           addParticles(e.x, GROUND_Y - 10, '#dfe8ff', 18, 320);
           addFloater(e.x, e.y - e.h * 0.9, '摔下来了！', '#dfe8ff', true);
           shake = Math.max(shake, 0.18);
@@ -12227,34 +12369,49 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (weaponDef().key !== 'staff') return;
     if ((hero.milkFloodT || 0) > 0) return;
     var ts = hero.beamTargets || [];
+    if (!ts.length) return;
     var isSuck = (hero.milkSuckT || 0) > 0;
     var cols = ['#ffd6ea', '#ffb3d9', '#ffe6f2'];
     for (var i = 0; i < ts.length; i++) {
       var e = ts[i];
       if (!e || e.dead) continue;
-      var x0 = hero.x + hero.facing * 22, y0 = hero.y - 10;
+      var x0 = hero.x + hero.facing * 18, y0 = hero.y - 14;
       var x1 = e.x, y1 = e.y - 6;
-      var pulseW = 9 + Math.sin(elapsed * 9 + i) * 2.5;
-      var g = ctx.createLinearGradient(x0, y0, x1, y1);
-      g.addColorStop(0, 'rgba(255,236,246,0.95)');
-      g.addColorStop(0.6, isSuck ? 'rgba(255,190,225,0.8)' : 'rgba(255,214,234,0.7)');
-      g.addColorStop(1, 'rgba(255,255,255,0.35)');
-      ctx.save();
-      ctx.strokeStyle = g;
-      ctx.lineWidth = pulseW;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      // 内芯
-      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-      ctx.lineWidth = pulseW * 0.4;
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      // 目标处的小光点
-      ctx.fillStyle = cols[i % cols.length];
-      ctx.beginPath(); ctx.arc(x1, y1, 10 + Math.sin(elapsed * 12) * 2, 0, TAU); ctx.fill();
-      // 沿光束流动的奶滴（让"持续连接"看得出在输能量）
       var dx0 = x1 - x0, dy0 = y1 - y0;
       var segLen = Math.sqrt(dx0 * dx0 + dy0 * dy0) || 1;
-      var drops = Math.min(6, 2 + Math.floor(segLen / 120));
+      var nx = -dy0 / segLen, ny = dx0 / segLen;
+      var pulseW = 11 + Math.sin(elapsed * 9 + i) * 2.5;
+      ctx.save();
+      ctx.lineCap = 'round';
+      // 由外到内：深色描边 → 粉光 → 白热芯，白背景和暗背景都清楚
+      ctx.globalAlpha = 0.6;
+      ctx.strokeStyle = 'rgba(96,16,58,0.75)';
+      ctx.lineWidth = pulseW * 2.85;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.globalAlpha = 0.92;
+      ctx.strokeStyle = isSuck ? '#ff6fb5' : '#ff9ed2';
+      ctx.lineWidth = pulseW * 1.85;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#fff8fd';
+      ctx.lineWidth = pulseW * 0.62;
+      ctx.beginPath();
+      for (var q = 0; q <= 12; q++) {
+        var t = q / 12;
+        var wob = Math.sin(t * Math.PI * 3 + elapsed * 10 + i) * 4 * Math.sin(t * Math.PI);
+        var pxq = x0 + dx0 * t + nx * wob, pyq = y0 + dy0 * t + ny * wob;
+        if (q === 0) ctx.moveTo(pxq, pyq); else ctx.lineTo(pxq, pyq);
+      }
+      ctx.stroke();
+      // 目标处的小光点
+      ctx.globalAlpha = 0.85;
+      ctx.fillStyle = cols[i % cols.length];
+      ctx.beginPath(); ctx.arc(x1, y1, 12 + Math.sin(elapsed * 12) * 2.5, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x1, y1, 6 + Math.sin(elapsed * 12) * 1.5, 0, TAU); ctx.fill();
+      // 沿光束流动的奶滴（让"持续连接"看得出在输能量）
+      var drops = Math.min(7, 2 + Math.floor(segLen / 110));
       for (var d = 0; d < drops; d++) {
         var ph = ((elapsed * 1.6 + d / drops + i * 0.2) % 1);
         var px2 = x0 + dx0 * ph, py2 = y0 + dy0 * ph;
@@ -14691,7 +14848,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     mirrorFall: { short: '倒', full: '镜倒' },
     poisonCloud: { short: '毒', full: '你好毒' },
     poisonShield: { short: '罩', full: '毒罩' },
-    bubbleWall: { short: '泡', full: '泡机' },
+    bubbleWall: { short: '击', full: '泡击' },
     moonBubble: { short: '月', full: '月泡' },
     phoenix: { short: '凤', full: '凤凰' },
     mouse: { short: '鼠', full: '奶鼠' },
