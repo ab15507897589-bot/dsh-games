@@ -11390,7 +11390,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (szMul !== 1) ctx.scale(szMul, szMul);
     if (morphed) drawDoll(ctx, base);
     else if (h.megaT > 0) drawMegaCheese(ctx, base);
-    else drawCharacter(ctx, 'hero', base);
+    else { drawCharacter(ctx, 'hero', base); drawHeroIdentity(base); }
     // D8：穿搭换色（画完再叠 source-atop 染色，只染已有像素）
     var of3 = curOutfit();
     var ofInfo = OUTFIT_INFO[of3];
@@ -11773,6 +11773,49 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // D7：奶光渲染 —— 从奶妈身上拉出一条粗光柱连到目标
+  // 角色外观差异（在 drawHero 的局部坐标里画，已做过 facing / squash / 体型的变换）
+  // 奶蛙：原样；奶皮：奶白更亮 + 尿布；奶妈：长发 + 红色比基尼
+  function drawHeroIdentity(base) {
+    var u = base / 128;                 // 以 128 为设计基准
+    var id = curHero.id;
+    if (id === 'naipi') {
+      // 尿布：腰部一条白布
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(0, 16 * u, 22 * u, 12 * u, 0, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(150,170,190,0.7)';
+      ctx.lineWidth = 2 * u;
+      ctx.stroke();
+      // 头顶呆毛
+      ctx.strokeStyle = '#ffe066';
+      ctx.lineWidth = 3 * u;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -44 * u);
+      ctx.quadraticCurveTo(6 * u, -56 * u, 2 * u, -64 * u);
+      ctx.stroke();
+    } else if (id === 'naima') {
+      // 长发：两侧垂到身下
+      ctx.fillStyle = '#8a4a2a';
+      ctx.beginPath();
+      ctx.ellipse(-24 * u, 4 * u, 11 * u, 30 * u, 0.18, 0, TAU); ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(24 * u, 4 * u, 11 * u, 30 * u, -0.18, 0, TAU); ctx.fill();
+      // 头顶发盖
+      ctx.beginPath();
+      ctx.ellipse(0, -34 * u, 26 * u, 14 * u, 0, Math.PI, TAU); ctx.fill();
+      // 红色比基尼（胸前一横 + 两肩带）
+      ctx.fillStyle = '#e8402f';
+      ctx.beginPath();
+      ctx.ellipse(0, -6 * u, 20 * u, 8 * u, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#e8402f';
+      ctx.lineWidth = 3 * u;
+      ctx.beginPath(); ctx.moveTo(-16 * u, -12 * u); ctx.lineTo(-6 * u, -34 * u); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(16 * u, -12 * u); ctx.lineTo(6 * u, -34 * u); ctx.stroke();
+    }
+  }
+
   function drawMilkBeam() {
     if (weaponDef().key !== 'staff') return;
     if ((hero.milkFloodT || 0) > 0) return;
@@ -15071,6 +15114,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       comboMult: r2(comboMult()),
       weapon: hero.weapon,
       weaponName: weaponDef().name,
+      heroId: curHero.id,          // 调试/自动测试用：当前角色
+      heroName: heroDef(curHero.id).name,
       stage: run.stage,
       stages: R.stages,
       biome: biome.name,
@@ -15624,7 +15669,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     say('调试：换成 ' + df.name + '（' + WEAPONS[df.weaponA].name + '）', '#9dffb0', 1.6);
     // 同步下拉框到当前武器
     try { if ($('dbg-weapon')) $('dbg-weapon').value = df.weaponA; } catch (e) {  }
+    // 下拉框同步到实际角色（切换成功后这里是唯一一次回写）
+    try { if ($('dbg-hero')) $('dbg-hero').value = id; } catch (e) {  }
   }
+  // 给自动测试用：直接切角色
+  window.__dbgSwitchHero = function (id) { dbgSwitchHero(id); return curHero.id; };
 
   // 调试台：一键全解锁（角色 / 武器 / 技能 / 敌人 / 穿搭）
   function dbgUnlockAll() {
@@ -15797,6 +15846,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       else { box.style.left = 'auto'; box.style.right = '8px'; }
     };
     $('dbg-hero-set').onclick = function () { dbgSwitchHero($('dbg-hero').value); };
+    // 换下拉直接生效，不依赖「切换」按钮（少一步、也不会读到旧值）
+    try {
+      $('dbg-hero').onchange = function () { dbgSwitchHero(this.value); };
+    } catch (e) {  }
+    // 初始化下拉框到当前角色（只做一次，之后不再回写）
+    try { if ($('dbg-hero')) $('dbg-hero').value = curHero.id; } catch (e) {  }
     $('dbg-unlock-all').onclick = function () { dbgUnlockAll(); };
     $('dbg-weapon-set').onclick = function () { equipWeapon($('dbg-weapon').value); say('装上 ' + WEAPONS[$('dbg-weapon').value].name, '#ffe98a', 1.2); };
     var doSpawn = function (n) {
@@ -15870,10 +15925,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       DEBUG.info.textContent = '第 ' + run.stage + ' 关 · 营地 ' + ((run.camps || []).length) + ' · 敌人 ' + alive +
         '\n' + heroDef(curHero.id).name + ' · x ' + Math.round(hero.x) + '/' + L + ' · hp ' + Math.round(hero.hp) + ' · 气 ' + Math.round(hero.ki) +
         '\nfps ' + fps + ' · Boss ' + (bossRef ? bossLabel(bossRef) : '无');
-      // 下拉框跟随当前角色
+      // 下拉框跟随当前角色 —— 但只在它没有获得焦点时才写回。
+      // 之前无条件写回，用户刚选中奶皮就被改回奶蛙，点「切换」永远读到旧值。
       try {
         var hsel = $('dbg-hero');
-        if (hsel && hsel.value !== curHero.id) hsel.value = curHero.id;
+        if (hsel && hsel.value !== curHero.id && document.activeElement !== hsel) hsel.value = curHero.id;
       } catch (e) {  }
     }, 250);
     DEBUG.ready = true;
