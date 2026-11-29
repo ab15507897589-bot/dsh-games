@@ -262,13 +262,18 @@ var WORLD_TOP = -1100;
     menuSel = hasSave() ? 1 : 0;
     emitPhase();
   }
-  // 建角：从已解锁穿搭里随机抽 3 套展示
+  // 新游戏：不再走「选穿搭」的建角页，直接建默认档进据点
   function beginCreate() {
     if (hasSave()) return;           // 一档制：已有存档就不再建
-    phase = 'create';
-    createRoll = rollOutfitShowcase(3);
-    createOutfit = createRoll[0] || 'default';
-    emitPhase();
+    SAVE = defaultSave('naiwa');
+    SAVE.hero.outfit = 'default';
+    SAVE.heroes.naiwa.outfit = 'default';
+    curHero.id = 'naiwa';
+    curHero.outfit = 'default';
+    syncRecordFromSave();
+    writeSave();
+    toast('奶蛙醒来啦 —— 先去据点看看', '#b6ff9d', 2.6);
+    enterHub();
   }
   var OUTFIT_INFO = {
     default: { name: '默认款', rare: '普通', body: '#f7f3e6' },
@@ -1255,6 +1260,17 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
     buildLevel();
     if (run.mode === 'dummy') { enemies.length = 0; spawnDummyTargets(); }   // 训练木桩：清掉敌人，放假人
+    // 开局保护：贴脸刷出来的怪一律推到 620px 外，再给 1.6 秒无敌，避免一进场就被秒
+    for (var sp0 = 0; sp0 < enemies.length; sp0++) {
+      var spe = enemies[sp0];
+      if (!spe || spe.isStageBoss || spe.isBoss) continue;
+      if (Math.abs(spe.x - hero.x) < 620) {
+        spe.x = clamp(hero.x + 620 + rand(0, 160), 60, L - 60);
+        spe.vx = 0;
+        spe.stun = Math.max(spe.stun || 0, 0.4);
+      }
+    }
+    hero.invuln = Math.max(hero.invuln || 0, 1.6);
     cam.x = 0; cam.lockX = null;
     autoDir = 0;
     runBanner();
@@ -1934,7 +1950,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     pesticide: {
       key: 'pesticide', name: '农药', kind: 'spray', speed: 0, flight: 0.55, dmgMul: 1.65, lock: 0.34,
       color: '#7fd45a', glow: '#d8ffc0', status: 'poison', range: '喷霭', category: 'magic',
-      s1: 'poisonCloud', s2: 'poisonShield'
+      s1: 'poisonShield', s2: 'poisonCloud'
     },
     bubblegun: {
       key: 'bubblegun', name: '泡泡枪', kind: 'bubble', speed: 300, flight: 2.2, dmgMul: 1.90, lock: 0.26,
@@ -2142,9 +2158,15 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return WEAPON_CATS[c] ? c : 'melee';
   }
   function enemyAtkCatName(e) { return WEAPON_CATS[enemyAtkCat(e)].name; }
+  // 初始武器（角色自带 A 槽）不再作为掉落出现：否则会捡到"本来就是自己的"
+  function isInitialWeapon(k) {
+    if (!k) return false;
+    if (k === hero.weaponA) return true;
+    return k === heroInitialWeapon();
+  }
   // 掉武器时用的池子：70% 倾向「和这只怪同一攻击类别」的武器
   function rollWeaponKey(cat) {
-    var all = weaponKeys().filter(function (k) { return k !== hero.weapon; });
+    var all = weaponKeys().filter(function (k) { return k !== hero.weapon && !isInitialWeapon(k); });
     if (!all.length) all = weaponKeys().slice();
     if (!all.length) return null;
     if (cat && Math.random() < 0.7) {
@@ -2235,17 +2257,18 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 武器「特殊攻击」：连击第 4 段 与 冲刺中攻击 共用这一套
   // 立镜：全场永远只有一面；生命很短，停止普攻就立刻消失
   function placeMirror(dps) {
-    var carryAcc = 0, carryT = 0;
+    var carryAcc = 0, carryT = 0, carryTick = 0;
     for (var mr = effects.length - 1; mr >= 0; mr--) {
       if (effects[mr].kind === 'mirrorStand') {
         carryAcc = effects[mr].acc || 0;   // 继承已累积的伤害进度，连打时不会清零
         carryT = effects[mr].t || 0;
+        carryTick = effects[mr].tickT || 0;
         effects.splice(mr, 1);
       }
     }
     effects.push({
       kind: 'mirrorStand', x: hero.x + hero.facing * 62, y: hero.y,
-      h: HERO_H * 1.5, dir: hero.facing, life: 0.5, t: carryT, acc: carryAcc,
+      h: HERO_H * 1.5, dir: hero.facing, life: 0.5, t: carryT, acc: carryAcc, tickT: carryTick,
       dps: dps, reflect: true
     });
   }
@@ -2277,7 +2300,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     // 魔镜：无特殊攻击（保持与普攻一致的镜光）
     if (w.key === 'mirror') {
-      placeMirror(Math.max(20, Math.round(R.attackDamage * 16)));   // 每秒伤害（单目标），多目标可叠加
+      placeMirror(Math.max(20, Math.round(R.attackDamage * 12)));   // 每秒伤害（单目标），多目标可叠加
       hero.attackT = 0.3;
       addParticles(hero.x + hero.facing * 62, hero.y - 20, '#bfe0ff', 14, 220);
       return;
@@ -2558,8 +2581,15 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       return;
     }
 
-    // ===== D7 奶杖：普攻是自动连接的奶光，不走按键出招 =====
-    if (w.key === 'staff') return;   // 伤害在 updateMilkBeam 里按帧结算
+    // ===== D7 奶杖：普攻改成主动射出奶光，命中后才连着 =====
+    if (w.key === 'staff') {
+      hero.attackT = 0.25;
+      hero.attackLock = w.lock;
+      hero.comboT = R.comboWindow;
+      hero.attackId++;
+      fireMilkBeam();
+      return;
+    }
 
     // 枪炮普通攻击：直线高速子弹
     if (w.key === 'gun') {
@@ -2577,7 +2607,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
     // —— 魔镜：在身前立一面镜子，镜面朝前放光柱，持续照敌人（伤害低），期间把弹体反弹回去
     if (w.key === 'mirror') {
-      placeMirror(Math.max(20, Math.round(R.attackDamage * 16)));
+      placeMirror(Math.max(20, Math.round(R.attackDamage * 12)));
       hero.attackT = 0.3;
       return;
     }
@@ -2585,8 +2615,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     // —— 农药：往前喷一团绿雾，横向 2 个身位、纵向从 0.3 扩散到 0.8 个身位
     if (w.key === 'pesticide') {
       effects.push({
-        kind: 'sprayMist', x: hero.x + hero.facing * 60, y: hero.y - 10,
-        w: HERO_W * 2, h0: HERO_H * 0.3, h1: HERO_H * 0.8,
+        kind: 'sprayMist', x: hero.x + hero.facing * 90, y: hero.y - 10,
+        w: HERO_W * 4, h0: HERO_H * 0.3, h1: HERO_H * 0.8,   // 普攻距离翻倍
         dir: hero.facing, life: 0.55, t: 0,
         dmg: Math.max(2, Math.round(baseDmg * 0.8)), hit: {}, status: ''   // 普攻不带中毒
       });
@@ -2595,23 +2625,34 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       return;
     }
 
-    // —— 泡泡枪：从身体中间平着喷出，先飞一段再各自慢慢上飘；同屏最多 6 个
+    // —— 泡泡枪：每次喷一小簇，高度 / 大小 / 速度各不相同；连击越靠后喷得越多越密
     if (w.key === 'bubblegun') {
       var live = 0;
       for (var bi2 = 0; bi2 < projectiles.length; bi2++) if (projectiles[bi2].kind === 'bubble') live++;
-      if (live < 6) {
-        projectiles.push({
-          kind: 'bubble', x: hero.x + hero.facing * 36, y: hero.y - 4,
-          vx: hero.facing * w.speed, vy: 0, r: 20,
-          dmg: Math.round(baseDmg), life: w.flight * 2, gravity: 0,
-          pierce: 0, status: 'slow', statusT: 3,
-          riseT: 0.45 + Math.random() * 0.5,       // 平飞多久后才开始上飘
-          riseA: 40 + Math.random() * 95,          // 每个泡泡的上升弧度不同
-          riseV: 0,
-          hits: {}, facing: hero.facing, born: 0
-        });
-        addParticles(hero.x + hero.facing * 40, hero.y - 4, '#ffe0f0', 8, 180);
-        tone(880, 0.1, 'sine', 0.04, 900);
+      if (live < 26) {
+        var comboStep = Math.max(1, hero.comboIdx || 1);
+        var nB = 3 + Math.min(3, comboStep - 1);        // 第 1 击 3 个，连击最多 6 个
+        for (var bn = 0; bn < nB; bn++) {
+          var bR = 11 + Math.random() * 13;              // 大小不同
+          // 高度不同：先按 lane 均匀铺开，再加一点随机抖动，保证每一发都明显错开
+          var bLane = nB > 1 ? (bn / (nB - 1) - 0.5) : 0;
+          var bY = hero.y - 4 + bLane * 84 + (Math.random() - 0.5) * 20;
+          var bSpd = w.speed * (0.6 + Math.random() * 0.8);   // 速度不同
+          projectiles.push({
+            kind: 'bubble', x: hero.x + hero.facing * (26 + Math.random() * 24), y: bY,
+            vx: hero.facing * bSpd, vy: (Math.random() - 0.5) * 70, r: bR,
+            // 泡泡很密集，单颗伤害压低：满连击 6 颗一起也只有原来 2 颗的量
+            dmg: Math.max(1, Math.round(baseDmg * 0.17)),
+            life: w.flight * 2, gravity: 0,
+            pierce: 0, status: 'slow', statusT: 3,
+            riseT: 0.3 + Math.random() * 0.7,            // 平飞多久后才开始上飘
+            riseA: 30 + Math.random() * 110,             // 每个泡泡的上升弧度不同
+            riseV: 0,
+            hits: {}, facing: hero.facing, born: 0
+          });
+        }
+        addParticles(hero.x + hero.facing * 40, hero.y - 4, '#ffe0f0', 10, 200);
+        tone(860 + Math.random() * 140, 0.09, 'sine', 0.04, 900);
       }
       return;
     }
@@ -2727,20 +2768,23 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
   // 超级技能：邪恶栀子花 —— 空中半屏大花 + 屏幕内每个敌人脚下长花藤
   function superGardenia() {
-    var gx = clamp(hero.x + (hero.facing || 1) * VIEW_W * 0.1, 120, L - 120);
-    effects.push({ kind: 'gardenia', x: gx, y: GROUND_Y - 250, r: VIEW_W * 0.5, life: 4.8, t: 0 });
+    var n = 0;
     for (var i = 0; i < enemies.length; i++) {
       var en = enemies[i];
       if (en.dead || !onScreenX(en.x)) continue;
-      // 花藤长在敌人脚下：不依赖地面，空中敌人也照样长
+      var bossy = !!(en.isBoss || en.isStageBoss);
+      // 花直接长在敌人身上：缠绕 2 秒，绑在 unit 上，人走到哪花跟到哪
       effects.push({
-        kind: 'gardeniaVine', x: en.x, y: en.y + en.h * 0.5,
-        life: 1.5, t: 0, grow: 0, hit: false, h: HERO_H, w: 18
+        kind: 'gardeniaVine', unit: en, x: en.x, y: en.y, ty: en.y - en.h * 0.55,
+        r: en.w * 0.95, life: 2, t: 0, grow: 0, tickT: 0
       });
+      en.stun = Math.max(en.stun || 0, bossy ? 0.6 : 2);
+      n++;
     }
-    addParticles(gx, GROUND_Y - 320, '#dfffe8', 30, 420);
+    addParticles(hero.x, hero.y - 40, '#dfffe8', 26, 380);
     shake = Math.max(shake, 0.3);
     tone(520, 0.45, 'sine', 0.07, 1200);
+    say('邪恶栀子花 · 缠住 ' + n + ' 个敌人', '#dfffe8', 1.8);
   }
 
   // 超级技能：月光i人 —— 落在主角前方 4 个身位（施展瞬间锁定，之后不跟人走）
@@ -3172,11 +3216,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         }
       } else if (f.kind === 'mirrorStand') {
         // 立镜：镜面朝前放光束，持续照范围内的敌人
-        // 光束不间断：按秒累积，攒够 1 点伤害就结算一次（不会一帧打几十下）
-        f.acc = (f.acc || 0) + (f.dps || 2) * dt;
-        if (f.acc >= 1) {
-          var beamDmg = Math.floor(f.acc);
-          f.acc -= beamDmg;
+        // 固定每 0.25 秒结算一跳：以前按整数伤害攒，几乎每帧都在掉血，数字刷太快
+        f.tickT = (f.tickT || 0) + dt;
+        if (f.tickT >= 0.25) {
+          f.tickT -= 0.25;
+          var beamDmg = Math.max(1, Math.round((f.dps || 2) * 0.25));
           for (var ms3 = 0; ms3 < enemies.length; ms3++) {
             var mse = enemies[ms3];
             if (mse.dead) continue;
@@ -3193,11 +3237,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         var spH = f.h0 + (f.h1 - f.h0) * spP;
         for (var spI = 0; spI < enemies.length; spI++) {
           var spe = enemies[spI];
-          if (spe.dead || f.hit[spe.uid]) continue;
+          if (spe.dead || f.hit[spe.uid || ('i' + spI)]) continue;
           var spdx = (spe.x - f.x) * f.dir;
-          if (spdx < -f.w * 0.6 || spdx > f.w * 0.6) continue;
-          if (Math.abs(spe.y - f.y) > spH * 0.7) continue;
-          f.hit[spe.uid] = true;
+          // 判定放宽半个身位：雾边缘擦到、怪在雾里乱跑也算命中，别出现"看着喷上了却不掉血"
+          if (spdx < -f.w * 0.75 - spe.w * 0.5 || spdx > f.w * 0.75 + spe.w * 0.5) continue;
+          if (Math.abs(spe.y - f.y) > spH * 0.9 + spe.h * 0.4) continue;
+          f.hit[spe.uid || ('i' + spI)] = true;
           // 农药对植物类 / 虫类额外 +40%
           damageEnemy(spe, pestDamage(spe, f.dmg), 0, false, f.status || '');
           if (f.statusT && spe.status) spe.status.t = Math.max(spe.status.t, f.statusT);
@@ -3390,19 +3435,24 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         // 出场光柱：纯视觉，不造成伤害
         if (f.delay > 0) f.delay -= dt;
       } else if (f.kind === 'gardeniaVine') {
-        f.grow = Math.min(1, f.grow + dt / 0.28);
-        if (!f.hit && f.grow >= 0.7) {
-          f.hit = true;
-          for (var gv = 0; gv < enemies.length; gv++) {
-            var gve = enemies[gv];
-            if (gve.dead) continue;
-            if (Math.abs(gve.x - f.x) > f.w / 2 + gve.w * 0.5) continue;
-            if (Math.abs((gve.y + gve.h * 0.5) - f.y) > 130) continue;
-            damageEnemy(gve, Math.round(R.skill2Damage * 1.2), 0, false, 'poison');
-            addParticles(gve.x, gve.y, '#bfffd0', 12, 240);
+        f.grow = Math.min(1, f.grow + dt / 0.26);
+        var gu = f.unit;
+        if (gu && !gu.dead) {
+          // 跟着敌人走：花和藤一直贴在它身上
+          f.x = gu.x;
+          f.y = gu.y + gu.h * 0.5;
+          f.ty = gu.y - gu.h * 0.55;
+          f.r = gu.w * 0.95;
+          gu.stun = Math.max(gu.stun || 0, 0.2);          // 缠着就动不了
+          gu.vx *= 0.6;
+          f.tickT = (f.tickT || 0) + dt;
+          if (f.tickT >= 0.4) {
+            f.tickT -= 0.4;
+            damageEnemy(gu, Math.max(2, Math.round(R.skill2Damage * 0.16)), 0, false, 'poison');
+            addParticles(gu.x, gu.y, '#bfffd0', 7, 170);
           }
-          addParticles(f.x, f.y - f.h * 0.5, '#ffffff', 10, 200);
-          shake = Math.max(shake, 0.12);
+        } else {
+          f.life = Math.min(f.life, 0.2);                 // 目标没了，花很快消失
         }
       } else if (f.kind === 'vine') {
         // 锚点固定在施展那一刻的位置：奶蛙之后跑开，草也不跟
@@ -3993,23 +4043,33 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         ctx.lineTo(f.x - bkw, GROUND_Y);
         ctx.closePath(); ctx.fill();
       } else if (f.kind === 'gardeniaVine') {
-        var vhl = f.h * f.grow;
-        var sway2 = Math.sin(f.t * 7) * 6 * f.grow;
-        ctx.globalAlpha = 0.95 * clamp(f.life / 0.6, 0, 1);
+        var gv2 = f.grow;
+        var gr = (f.r || 40) * (0.55 + 0.5 * gv2);
+        var gyy = (f.ty !== undefined ? f.ty : f.y - 40);
+        ctx.save();
+        ctx.globalAlpha = 0.96 * clamp(f.life / 0.4, 0, 1);
+        // 缠在身上的藤：三圈，随呼吸微动
         ctx.strokeStyle = '#5fbf6e';
-        ctx.lineWidth = 7;
+        ctx.lineWidth = 5;
         ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(f.x, f.y);
-        ctx.quadraticCurveTo(f.x + sway2, f.y - vhl * 0.55, f.x + sway2 * 0.4, f.y - vhl);
-        ctx.stroke();
-        ctx.fillStyle = '#9dffb0';
-        ctx.beginPath(); ctx.ellipse(f.x - 8, f.y - vhl * 0.55, 10, 5, -0.5, 0, TAU); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(f.x + 8, f.y - vhl * 0.78, 9, 4.5, 0.5, 0, TAU); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(f.x + sway2 * 0.4, f.y - vhl - 2, 9 * f.grow + 2, 0, TAU); ctx.fill();
-        ctx.fillStyle = '#e8ff9a';
-        ctx.beginPath(); ctx.arc(f.x + sway2 * 0.4, f.y - vhl - 2, 4 * f.grow + 1, 0, TAU); ctx.fill();
+        for (var wv2 = 0; wv2 < 3; wv2++) {
+          ctx.beginPath();
+          ctx.ellipse(f.x, f.y - 14 + wv2 * 11, gr * (0.72 + wv2 * 0.08), 7,
+            Math.sin(f.t * 2.4 + wv2) * 0.22, 0, TAU);
+          ctx.stroke();
+        }
+        // 白色花瓣 + 黄芯，开在头顶
+        for (var pt2 = 0; pt2 < 6; pt2++) {
+          var pa2 = pt2 * TAU / 6 + Math.sin(f.t * 1.8) * 0.18;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(f.x + Math.cos(pa2) * gr * 0.34, gyy + Math.sin(pa2) * gr * 0.26,
+            gr * 0.3, gr * 0.17, pa2, 0, TAU);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#ffe98a';
+        ctx.beginPath(); ctx.arc(f.x, gyy, gr * 0.2, 0, TAU); ctx.fill();
+        ctx.restore();
       } else if (f.kind === 'vine') {
         var vg = f.grow;
         var dca = Math.cos(f.ang), dsa = Math.sin(f.ang);
@@ -4185,6 +4245,82 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         bb2.addColorStop(1, 'rgba(255,80,20,0)');
         ctx.fillStyle = bb2;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (0.5 + bp2 * 0.9), 0, TAU); ctx.fill();
+        // 冲击环：两道白边向外扩，让爆炸"有边"
+        var ringP = clamp(bp2 * 1.15, 0, 1);
+        ctx.globalAlpha = (1 - ringP) * 0.85;
+        ctx.strokeStyle = '#fff8e0';
+        ctx.lineWidth = 4 * (1 - ringP) + 1;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (0.35 + ringP * 0.95), 0, TAU); ctx.stroke();
+        ctx.globalAlpha = (1 - ringP) * 0.45;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (0.2 + ringP * 0.65), 0, TAU); ctx.stroke();
+      } else if (f.kind === 'castRing') {
+        // 技能释放环：脚下往外扩的彩色冲击环（所有技能共用）
+        var crp = clamp(f.t / Math.max(0.01, f.life), 0, 1);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        // 扁平环（贴地）
+        ctx.globalAlpha = (1 - crp) * 0.85;
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 6 * (1 - crp) + 1;
+        ctx.beginPath();
+        ctx.ellipse(f.x, f.y, f.r * (0.3 + crp * 1.1), f.r * 0.28 * (0.3 + crp * 1.1), 0, 0, TAU);
+        ctx.stroke();
+        // 竖直光柱余韵
+        ctx.globalAlpha = (1 - crp) * 0.35;
+        var cg2 = ctx.createLinearGradient(f.x, f.y - f.r, f.x, f.y);
+        cg2.addColorStop(0, 'rgba(255,255,255,0)');
+        cg2.addColorStop(1, f.color);
+        ctx.fillStyle = cg2;
+        ctx.fillRect(f.x - f.r * 0.12, f.y - f.r * (0.6 + crp * 0.3), f.r * 0.24, f.r * (0.6 + crp * 0.3));
+        ctx.restore();
+      } else if (f.kind === 'tongueLash') {
+        // 舌鞭第四击：舌头横扫出去的粉色弧带（之前没有绘制分支，玩家看不见）
+        var lp = clamp(f.t / Math.max(0.01, f.life), 0, 1);
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.scale(f.facing, 1);
+        ctx.rotate(-0.45 + lp * 1.1);           // 从上往下扫
+        var lon = f.reach || 240;
+        ctx.globalAlpha = (1 - lp) * 0.95;
+        var lg2 = ctx.createLinearGradient(0, 0, lon, 0);
+        lg2.addColorStop(0, 'rgba(255,127,190,0.95)');
+        lg2.addColorStop(0.65, 'rgba(255,190,225,0.8)');
+        lg2.addColorStop(1, 'rgba(255,235,245,0.15)');
+        ctx.fillStyle = lg2;
+        ctx.beginPath();
+        ctx.moveTo(0, -9);
+        ctx.quadraticCurveTo(lon * 0.5, -16, lon, -2);
+        ctx.quadraticCurveTo(lon * 0.5, 12, 0, 8);
+        ctx.closePath();
+        ctx.fill();
+        // 舌尖的小圆头
+        ctx.fillStyle = 'rgba(255,150,205,0.9)';
+        ctx.beginPath(); ctx.arc(lon, 0, 10 * (1 - lp * 0.5), 0, TAU); ctx.fill();
+        ctx.restore();
+      } else if (f.kind === 'burnWave') {
+        // 你好烧啊：整屏一层横扫的火焰波（之前只有逻辑没有画面）
+        var wp = clamp(f.t / Math.max(0.01, f.life), 0, 1);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        var wg2 = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+        wg2.addColorStop(0, 'rgba(255,90,30,0)');
+        wg2.addColorStop(0.45, 'rgba(255,140,40,' + (0.32 * (1 - wp)).toFixed(3) + ')');
+        wg2.addColorStop(1, 'rgba(255,70,10,0)');
+        ctx.fillStyle = wg2;
+        ctx.fillRect(f.x, 0, VIEW_W, VIEW_H);
+        // 几道向上的火舌
+        for (var bw = 0; bw < 14; bw++) {
+          var bwx = f.x + (bw + 0.5) * (VIEW_W / 14);
+          var bh2 = 90 + Math.sin(bw * 2.1 + elapsed * 9) * 45;
+          ctx.globalAlpha = (1 - wp) * 0.5;
+          ctx.fillStyle = bw % 2 ? '#ff7a2a' : '#ffb84d';
+          ctx.beginPath();
+          ctx.moveTo(bwx - 16, VIEW_H);
+          ctx.quadraticCurveTo(bwx, VIEW_H - bh2 * 1.4, bwx + 16, VIEW_H);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
       } else if (f.kind === 'psychic') {
         for (var pw = 0; pw < 3; pw++) {
           var pr2 = f.r * ((pw + 1) / 3) * (0.6 + f.t * 1.6);
@@ -4581,6 +4717,16 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     ctx.globalAlpha = 1;
   }
   // 一技能（L）：按当前武器分派
+  // 通用「技能释放」视觉反馈：脚下一圈彩色冲击环 + 上浮的光点
+  // 所有技能共用，保证任何技能按下去都"看得出发生了事"
+  function skillCastFx(color, radius) {
+    effects.push({
+      kind: 'castRing', x: hero.x, y: hero.y + HERO_H / 2 - 8,
+      r: radius || 90, color: color || '#ffe066', life: 0.42, t: 0
+    });
+    addParticles(hero.x, hero.y + 10, color || '#ffe066', 12, 190);
+  }
+
   function castSkill1() {
     if (phase !== 'playing' || paused || cinematicT > 0) return;
     if (statusMuted(hero)) return;
@@ -4594,6 +4740,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     hero.ki -= R.skill1Cost;
     hero.s1Cd = R.skill1Cd;
     bump('s_' + w.s1);
+    skillCastFx(w.glow || w.color, 96);   // 统一的"技能按出来了"反馈
     if (w.s1 === 'shield') skillShield();
     else if (w.s1 === 'dragon') skillDragon();
     else if (w.s1 === 'arrowRain') skillArrowRain();
@@ -4603,7 +4750,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     else if (w.s1 === 'swordRing') skillSwordRing();
     else if (w.s1 === 'tongueKiss') skillTongueKiss();
     else if (w.s1 === 'fenPet') skillFenPet();
-    else if (w.s1 === 'poisonCloud') skillPoisonCloud();
+    else if (w.s1 === 'poisonShield') skillPoisonShield();   // 农药：L = 毒罩（与 WEAPONS 里的 s1 对应）
     else if (w.s1 === 'bubbleWall') skillBubbleWall();
     else if (w.s1 === 'fastMan') skillFastMan();
     else if (w.s1 === 'milkSuck') skillMilkSuck();
@@ -4619,12 +4766,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     hero.ki -= R.skill2Cost;
     hero.s2Cd = R.skill2Cd;
     bump('s_' + (w.s2 === 'megaCheese' ? 'mega' : w.s2));
+    skillCastFx(w.glow || w.color, 110);   // 二技能也统一给反馈
     if (w.s2 === 'ghost') skillGhost();
     else if (w.s2 === 'meteor') skillMeteor();
     else if (w.s2 === 'phoenix') skillPhoenix();
     else if (w.s2 === 'arrowVolley') skillArrowVolley();
     else if (w.s2 === 'mirrorFall') skillMirrorFall();
-    else if (w.s2 === 'poisonShield') skillPoisonShield();
+    else if (w.s2 === 'poisonCloud') skillPoisonCloud();     // 农药：U = 毒云（与 WEAPONS 里的 s2 对应）
     else if (w.s2 === 'moonBubble') skillMoonBubble();
     else if (w.s2 === 'megaCheese') skillMegaCheese();
     else if (w.s2 === 'orochi') skillOrochi();
@@ -4648,18 +4796,19 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (hero.catapultT > 0) return;          // 已在蓄力
     hero.catapultT = 0.001;                  // >0 表示蓄力中
     hero.catapultHold = 0;
-    say('蓄力中… 松手投石', '#ffe0b0', 1.2);
+    say('蓄力中… 松手直射', '#ffe0b0', 1.2);
   }
   function releaseCatapult() {
     if (!(hero.catapultT > 0)) return;
     var ratio = clamp(hero.catapultHold / 2, 0, 1);       // 0~1，2 秒满
     var sizeMul = 1.5 + 1.5 * ratio;                       // 1.5x → 3x
     var dmg = Math.round(R.attackDamage * 0.7 * 3 * 1.3 * sizeMul);
+    // 直线射击：蓄力越久，石头更大更快，落点更远（不再抛物）
     projectiles.push({
       kind: 'slingBig', x: hero.x + hero.facing * 40, y: hero.y - 10,
-      vx: hero.facing * (420 + 260 * ratio), vy: -520 - 140 * ratio,
+      vx: hero.facing * (900 + 520 * ratio), vy: 0,
       r: HERO_H * 0.8 * sizeMul * 0.5,
-      dmg: dmg, life: 1.6, gravity: 900, pierce: 4,
+      dmg: dmg, life: 1.4, gravity: 0, pierce: 4,
       status: '', hits: {}, facing: hero.facing, born: 0, boomR: 120 * sizeMul
     });
     hero.catapultT = 0;
@@ -4678,61 +4827,107 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     addParticles(hero.x, hero.y, '#ffd6ea', 20, 280);
     tone(880, 0.16, 'sine', 0.06, 1200);
   }
-  // 二技能 · 奶奶滴凶：全屏牛奶，4.5 秒完全锁定
+  // 二技能 · 奶奶滴凶：三分之一高度的奶浪，从画面左侧一路冲到右侧，
+  // 淹掉这一条带子，被扫到的怪全被顶到屏幕最右边
+  var MILK_FLOOD_DUR = 3.6;      // 总时长
+  var MILK_FLOOD_RUSH = 1.15;    // 波前从左冲到右的时间
+  var MILK_FLOOD_FADE = 2.6;     // 开始退水的时间点
+  function milkFloodBandTop() { return cam.y + VIEW_H * (2 / 3); }   // 只淹下面 1/3 的画面
+  function milkFloodFrontX() {
+    var passed = MILK_FLOOD_DUR - (hero.milkFloodT || 0);
+    var f = clamp(passed / MILK_FLOOD_RUSH, 0, 1);
+    return cam.x + VIEW_W * f;
+  }
   function skillMilkFlood() {
-    hero.milkFloodT = 4.5;
-    hero.hp = Math.min(hero.maxHp, hero.hp + hero.maxHp * 0.5);   // 起手回 50%
+    hero.milkFloodT = MILK_FLOOD_DUR;
+    hero.milkFloodDur = MILK_FLOOD_DUR;
     hero.milkFloodHit = 0;
-    addFloater(hero.x, hero.y - 100, '奶奶滴凶！', '#fff0f6', true);
+    hero.hp = Math.min(hero.maxHp, hero.hp + hero.maxHp * 0.5);   // 起手回 50%
+    addFloater(hero.x, hero.y - 100, '奶奶滴凶！奶浪冲过去', '#fff0f6', true);
     shake = Math.max(shake, 0.4);
     flash = 0.2;
     tone(300, 0.4, 'sine', 0.08, 700);
   }
-  // 奶光按帧结算：自动锁定最近敌人，持续伤害 + 回血，每 3 秒脉冲
-  function updateMilkBeam(dt) {
-    if (weaponDef().key !== 'staff') return;
-    if (hero.milkFloodT > 0) return;             // 大招期间奶光消失
-    var range = 470 * (hero.milkSuckT > 0 ? 1.5 : 1);
-    var dmgMul = hero.milkSuckT > 0 ? 1.5 : 1;
-    var healMul = hero.milkSuckT > 0 ? 1.5 : 1;
-    var maxLinks = hero.milkSuckT > 0 ? 3 : 1;
-    // 找最近的 N 个敌人
+  // 奶光射程 = 半个画面（横向），走位不影响连接，拉开到这个距离才断
+  function staffBeamRange() { return VIEW_W * 0.5; }
+  function findMilkTargets(limit) {
+    var rng = staffBeamRange();
     var cands = [];
     for (var i = 0; i < enemies.length; i++) {
       var e = enemies[i];
       if (e.dead) continue;
       var dx = (e.x - hero.x) * (hero.facing || 1);
-      if (dx < -40 || dx > range) continue;
-      if (Math.abs(e.y - hero.y) > 150) continue;
-      cands.push({ e: e, d: Math.abs(e.x - hero.x) });
+      if (dx < -30 || dx > rng) continue;
+      if (Math.abs(e.y - hero.y) > 130) continue;
+      var linked = false;
+      for (var k = 0; k < (hero.beamTargets || []).length; k++) if (hero.beamTargets[k] === e) { linked = true; break; }
+      if (linked) continue;
+      cands.push({ e: e, d: Math.abs(dx) });
     }
     cands.sort(function (a, b) { return a.d - b.d; });
-    hero.beamTargets = cands.slice(0, maxLinks).map(function (c) { return c.e; });
-    if (!hero.beamTargets.length) return;
-    // 按 0.25 秒一跳结算：既保住 DPS，又不会把连击刷成 60 连/秒
+    return cands.slice(0, limit).map(function (c) { return c.e; });
+  }
+  // 主动射一发奶光：打中就连接，打空进入 2 秒冷却
+  function fireMilkBeam() {
+    if (hero.milkFloodT > 0) return false;
+    if ((hero.beamTargets || []).length) return false;      // 已经连着，不用再射
+    if (hero.milkCd > 0) {
+      if (hero.milkCd > 1.85) addFloater(hero.x, hero.y - 96, '奶光冷却 ' + hero.milkCd.toFixed(1) + ' 秒', '#ffd6ea');
+      return false;
+    }
+    var maxLinks = (hero.milkSuckT || 0) > 0 ? 3 : 1;
+    var got = findMilkTargets(maxLinks);
+    if (!got.length) {
+      hero.milkCd = 2;                                       // 落空：2 秒后才能再射
+      hero.beamTickT = 0;
+      addFloater(hero.x + hero.facing * 40, hero.y - 70, '奶光落空 · 冷却 2 秒', '#ffd6ea');
+      addParticles(hero.x + hero.facing * 40, hero.y - 10, '#ffd6ea', 8, 180);
+      tone(300, 0.1, 'sine', 0.04, 380);
+      return false;
+    }
+    hero.beamTargets = got;
+    hero.beamTickT = 0;
+    addParticles(hero.x + hero.facing * 30, hero.y - 10, '#ffd6ea', 12, 220);
+    tone(780, 0.1, 'sine', 0.05, 1150);
+    return true;
+  }
+  // 连接维护：跟着目标走，超出半个画面断链并冷却；每 0.25 秒结算一跳伤害 + 回血
+  function updateMilkBeam(dt) {
+    if (hero.milkCd > 0) hero.milkCd = Math.max(0, hero.milkCd - dt);
+    if (weaponDef().key !== 'staff') { hero.beamTargets = []; return; }
+    if (hero.milkFloodT > 0) { hero.beamTargets = []; return; }
+    var ts = hero.beamTargets || [];
+    var rng = staffBeamRange();
+    for (var i = ts.length - 1; i >= 0; i--) {
+      var e = ts[i];
+      if (!e || e.dead) { ts.splice(i, 1); continue; }          // 目标没了：不算断链，不惩罚
+      if (Math.abs(e.x - hero.x) > rng) {
+        ts.splice(i, 1);
+        addParticles(e.x, e.y, '#ffd6ea', 12, 220);
+        addFloater(hero.x, hero.y - 92, '奶光断开 · 冷却 2 秒', '#ffd6ea');
+        hero.milkCd = 2;
+        tone(300, 0.12, 'sine', 0.04, 420);
+      }
+    }
+    hero.beamTargets = ts;
+    if (!ts.length) return;
+    // 奶吸期间补到 3 根
+    if ((hero.milkSuckT || 0) > 0 && ts.length < 3) {
+      var more = findMilkTargets(3 - ts.length);
+      for (var m = 0; m < more.length; m++) ts.push(more[m]);
+    }
     hero.beamTickT = (hero.beamTickT || 0) + dt;
     if (hero.beamTickT < 0.25) return;
     var tickDt = hero.beamTickT;
     hero.beamTickT = 0;
-    hero.beamPulseT = (hero.beamPulseT || 0) + tickDt;
-    var pulse = 0;
-    if (hero.beamPulseT >= 3) { hero.beamPulseT -= 3; pulse = 1; }
-    var baseDps = R.attackDamage * 1.2;
-    var dmg = baseDps * dmgMul * tickDt * (pulse ? 1.5 : 1) * (hero.beamTargets.length > 1 ? 0.5 : 1);
-    for (var j = 0; j < hero.beamTargets.length; j++) {
-      var te = hero.beamTargets[j];
-      if (te.dead) continue;
-      var d2 = dmg;
-      // 单目标叠多根：乘性递减
-      if (hero.beamTargets.length === 1 && maxLinks > 1) d2 *= (1 + 0.5 + 0.25);
-      damageEnemy(te, Math.max(1, Math.round(d2)), 0, false, '');
+    var dmgMul = (hero.milkSuckT || 0) > 0 ? 1.5 : 1;
+    var per = Math.max(1, Math.round(R.attackDamage * 3 * dmgMul * tickDt));
+    for (var j = 0; j < ts.length; j++) {
+      var te = ts[j];
+      if (!te || te.dead) continue;
+      damageEnemy(te, per, 0, false, '');
     }
-    // 回血
-    hero.hp = Math.min(hero.maxHp, hero.hp + 2 * healMul * tickDt * (pulse ? 1.5 : 1));
-    if (pulse) {
-      addFloater(hero.x, hero.y - 90, '奶光脉冲', '#ffd6ea');
-      tone(760, 0.1, 'sine', 0.04, 1000);
-    }
+    hero.hp = Math.min(hero.maxHp, hero.hp + 1.2 * dmgMul * tickDt);
   }
 
   // 剑 L：2 秒免伤保护罩 + 弹开贴身敌人
@@ -5014,6 +5209,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       en.moonImmune = 6;
       en.stun = Math.max(en.stun || 0, 3);
       en.silenceT = 3;
+      en.moonBaseY = en.y;          // 从被泡住时所在的这个高度起飞
+      en.moonFall = 0;
+      en.moonVy = 0;
       effects.push({ kind: 'bigBubbleCage', x: en.x, y: en.y, r: en.w * 0.95, life: 3, t: 0, unit: en });
     }
     addParticles(hero.x, hero.y - 200, '#dfe8ff', 30, 420);
@@ -5035,10 +5233,18 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 两个悬浮武器气泡：走进去按 J 二选一；两个必须是不同武器类别，否则选择退化成比数字
   function spawnWeaponBubbles(x, y) {
     var curCat = weaponCat(weaponDef());
-    var keys6 = weaponKeys().filter(function (k) { return k !== hero.weapon; });
+    // 候选池：已解锁的武器，去掉手里这把和角色自带的初始武器
+    var keys6 = weaponKeys().filter(function (k) { return k !== hero.weapon && !isInitialWeapon(k); });
+    // 兜底：新档只解锁了 1 把时，补两把基础武器，保证宝箱永远有得选
+    var BASE_PICK = ['sword', 'wand', 'bow', 'gun', 'cheese', 'snake'].sort(function () { return Math.random() - 0.5; });
+    for (var bk = 0; bk < BASE_PICK.length && keys6.length < 2; bk++) {
+      var bkey = BASE_PICK[bk];
+      if (!WEAPONS[bkey] || bkey === hero.weapon || isInitialWeapon(bkey)) continue;
+      if (keys6.indexOf(bkey) < 0) keys6.push(bkey);
+    }
+    if (keys6.length < 2) return;
     var others = keys6.filter(function (k) { return weaponCat(WEAPONS[k]) !== curCat; });
     if (!others.length) others = keys6.slice();
-    if (!others.length) return;
     var a = weightedPick(others, freshWeaponWeight);
     var bPool = keys6.filter(function (k) { return k !== a && weaponCat(WEAPONS[k]) !== weaponCat(WEAPONS[a]); });
     if (!bPool.length) bPool = keys6.filter(function (k) { return k !== a; });
@@ -5196,12 +5402,19 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       hero.vx = bdir * 460;
       hero.vy = -280;
       hero.grounded = false;
+      var lowHp = hero.hp <= hero.maxHp * 0.2;
       var back = Math.max(1, Math.round(dmg * R.fatReflect));
+      if (lowHp) {
+        // 残血保护：血量低于 20% 时反伤不生效，只把人弹开
+        addFloater(e.x, e.y - e.h * 0.9, '残血 · 免反伤', '#9dffb0', true);
+        addParticles(e.x, e.y, '#9dffb0', 10, 220);
+        tone(520, 0.12, 'sine', 0.05, 900);
+        return;
+      }
       addFloater(e.x, e.y - e.h * 0.9, '反弹 ' + back + '！', '#ffe066', true);
       addParticles(e.x, e.y, '#ffe066', 12, 260);
       shake = Math.max(shake, 0.24);
       tone(260, 0.16, 'square', 0.07, 700);
-      var keepInv = hero.invuln;
       hero.invuln = 0;              // 拆掉无敌窗口，保证这一下真的弹到
       hurtHero(back, e.x, e.variant || e.type);
       hero.invuln = 0.45;           // 弹完给一点短暂保护，避免同帧被连弹
@@ -5253,28 +5466,28 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
        { w, kind: 'weapon' | 'super' | 'none' } → 直接是武器 / 超级技能 / 无掉落
   */
   var DROP_TABLES = {
-    // 小怪击杀：无30 / 奶瓶·奶茶50 / 武器5 / 红蓝奶杯10 / 牛奶·奶果·奶盖·奶皂5
+    // 小怪击杀：无37 / 奶瓶·奶茶54 / 红蓝奶杯5 / 稀有2 / 武器2（稀有与武器都压低了）
     normal: [
-      { w: 30, kind: 'none' },
-      { w: 50, group: ['heal', 'ki'] },
-      { w: 5, kind: 'weapon' },
-      { w: 10, group: ['redTea', 'blueCup'] },
-      { w: 5, group: ['milk', 'fruit', 'lid', 'soap'] }
+      { w: 37, kind: 'none' },
+      { w: 54, group: ['heal', 'ki'] },
+      { w: 5, group: ['redTea', 'blueCup'] },
+      { w: 2, group: ['milk', 'fruit', 'lid', 'soap'] },
+      { w: 2, kind: 'weapon' }
     ],
-    // 精英怪：红蓝奶杯40 / 牛奶·奶果·奶盖·奶皂30 / 武器20 / 超级技能10
+    // 精英怪：红蓝奶杯52 / 稀有20 / 武器8 / 超级技能2
     elite: [
-      { w: 40, group: ['redTea', 'blueCup'] },
-      { w: 30, group: ['milk', 'fruit', 'lid', 'soap'] },
-      { w: 20, kind: 'weapon' },
-      { w: 10, kind: 'super' }
+      { w: 52, group: ['redTea', 'blueCup'] },
+      { w: 20, group: ['milk', 'fruit', 'lid', 'soap'] },
+      { w: 8, kind: 'weapon' },
+      { w: 2, kind: 'super' }
     ],
-    // 宝箱：奶瓶·奶糖50 / 红蓝奶茶30 / 牛奶·奶果·奶盖·奶皂15 / 武器4 / 超级技能1
+    // 宝箱：奶瓶·奶糖58 / 红蓝奶茶26 / 稀有10 / 武器2 / 超级技能0.5
     chest: [
-      { w: 50, group: ['heal', 'ki'] },
-      { w: 30, group: ['redTea', 'blueCup'] },
-      { w: 15, group: ['milk', 'fruit', 'lid', 'soap'] },
-      { w: 4, kind: 'weapon' },
-      { w: 1, kind: 'super' }
+      { w: 58, group: ['heal', 'ki'] },
+      { w: 26, group: ['redTea', 'blueCup'] },
+      { w: 10, group: ['milk', 'fruit', 'lid', 'soap'] },
+      { w: 2, kind: 'weapon' },
+      { w: 0.5, kind: 'super' }
     ]
   };
   // 抽一层：先定组，再定组内物品
@@ -5313,13 +5526,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return k;
   }
 
-  // Boss 掉落表：道具 40% / 武器 30% / 超级技能 30%
+  // Boss 掉落表：道具 62% / 武器 28% / 超级技能 10%
   var BOSS_LOOT_ITEM = ['heal', 'ki', 'redTea', 'blueCup', 'milk', 'fruit', 'lid', 'soap'];
   function rollBossLootKind(banSuper) {
     // banSuper：这一份已经固定是超级技能了，随机那份只能在道具/武器里出
-    var r = Math.random() * (banSuper ? 70 : 100);
-    if (r < 40) return 'item';
-    if (r < 70) return 'weapon';
+    var r = Math.random() * (banSuper ? 90 : 100);
+    if (r < 62) return 'item';
+    if (r < 90) return 'weapon';
     return 'super';
   }
   function dropBossLoot(e, kind) {
@@ -5586,6 +5799,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       base.shieldCd = 0;
     }
     base.uid = ++enemyUidSeq;
+    if (type === 'cocoon') base.dmgReduce = 0.8;   // 白茧很硬：免伤 80%
     enemies.push(base);
     return base;
   }
@@ -5993,25 +6207,42 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (h.milkSuckT > 0) h.milkSuckT -= dt;
     if (h.milkFloodT > 0) {
       h.milkFloodT -= dt;
+      var mfTop = milkFloodBandTop();
+      var mfFrontX = milkFloodFrontX();
+      var mfRight = cam.x + VIEW_W - 70;
       h.milkFloodHit = (h.milkFloodHit || 0) + dt;
-      // 全屏持续伤害：每 0.25 秒一跳
+      // 波前扫过的、且在下面 1/3 带里的怪：每 0.25 秒吃一跳伤害
       if (h.milkFloodHit >= 0.25) {
         h.milkFloodHit -= 0.25;
         for (var mf = 0; mf < enemies.length; mf++) {
           var mfe = enemies[mf];
           if (mfe.dead) continue;
+          if (mfe.x > mfFrontX + 8) continue;          // 还没冲到
+          if (mfe.y < mfTop - 26) continue;            // 不在水位里
           damageEnemy(mfe, mfe.isBoss || mfe.isStageBoss ? 6 : 12, 0, false, '');
         }
+      }
+      // 冲水：带里的普通怪被水一路顶到画面最右侧（Boss 只吃伤害，不推走）
+      for (var mw = 0; mw < enemies.length; mw++) {
+        var mwe = enemies[mw];
+        if (mwe.dead || mwe.isBoss || mwe.isStageBoss) continue;
+        if (mwe.y < mfTop - 26) continue;
+        if (mwe.x >= mfRight) continue;
+        if (mwe.x > mfFrontX + 8) continue;            // 水还没到
+        mwe.x = Math.min(mfRight, mwe.x + 1100 * dt);  // 被水推着走
+        mwe.vx = 0;                                    // 贴着水走，别自带速度冲过头
+        mwe.stun = Math.max(mwe.stun || 0, 0.3);       // 被冲走时不能自己乱跑
+        mwe.moonBubble = 0; mwe.moonFall = 0;          // 从天上泡着也直接冲下来
       }
       if (h.milkFloodT <= 0) {
         h.milkFloodT = 0;
         h.invuln = Math.max(h.invuln, 1.2);      // 演出结束 1.2s 无敌余韵
+        // 收尾：水位里还没到最右的，一律顶到最右
         for (var kb = 0; kb < enemies.length; kb++) {
           var kbe = enemies[kb];
-          if (!kbe.dead && Math.abs(kbe.x - h.x) < 260) {
-            kbe.vx += Math.sign(kbe.x - h.x) * 420;
-            kbe.stun = Math.max(kbe.stun || 0, 0.6);
-          }
+          if (kbe.dead || kbe.isBoss || kbe.isStageBoss) continue;
+          if (kbe.y < mfTop - 26) continue;
+          if (kbe.x < mfRight) { kbe.x = mfRight; kbe.vx = 0; kbe.stun = Math.max(kbe.stun || 0, 0.5); }
         }
         addParticles(h.x, h.y, '#fff0f6', 30, 420);
       }
@@ -6317,16 +6548,36 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       if (e.moonImmune > 0) e.moonImmune -= dt;
       if (e.moonBubble > 0) {
         e.moonBubble -= dt;
-        // 一开始就快速上飘（开方曲线：前段猛、后段缓），不再慢慢起步
+        // 从「被泡住时所在的位置」起飞，而不是一律从地面起飞
+        if (e.moonBaseY === undefined || e.moonBaseY === null) e.moonBaseY = e.y;
         var mprog = 1 - Math.min(1, e.moonBubble / 3);
         var rise = 340 * Math.sqrt(mprog);
-        e.y = (GROUND_Y - e.h / 2) - rise;
+        e.y = e.moonBaseY - rise;
         e.vx = 0; e.grounded = false;
         if (e.moonBubble <= 0) {
-          e.y = GROUND_Y - e.h / 2;
+          // 泡破了不瞬移回地面：改成自由落体掉下去，落地才结算伤害
+          e.moonBubble = 0;
+          e.moonFall = 1;
+          e.moonVy = 80;
+        }
+        continue;
+      }
+      // 月泡坠落阶段：正常受重力往下掉，落地砸一次
+      if (e.moonFall > 0) {
+        e.moonVy = (e.moonVy || 0) + 2600 * dt;
+        e.y += e.moonVy * dt;
+        e.vx = 0; e.grounded = false;
+        var mgy = GROUND_Y - e.h / 2;
+        if (e.y >= mgy) {
+          e.y = mgy;
+          e.moonFall = 0;
+          e.moonVy = 0;
+          e.moonBaseY = undefined;
           damageEnemy(e, Math.max(6, Math.round(R.enemyDamage * 3.2)), 0, false, '');
-          addParticles(e.x, GROUND_Y - 10, '#dfe8ff', 16, 300);
+          addParticles(e.x, GROUND_Y - 10, '#dfe8ff', 18, 320);
+          addFloater(e.x, e.y - e.h * 0.9, '摔下来了！', '#dfe8ff', true);
           shake = Math.max(shake, 0.18);
+          tone(170, 0.16, 'square', 0.05, 90);
         }
         continue;
       }
@@ -8606,14 +8857,15 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       }
       if (canPick && p.kind !== 'weaponPick' && dist(p.x, p.y, hero.x, hero.y) < (p.float ? 52 : 46)) {
         if (p.kind === 'chestHigh') {
-          // 高空宝箱：必出一件稀有
+          // 高空宝箱：40% 出稀有，其余是奶瓶 / 奶茶（稀有不再必出）
           p.opened = true;
-          var rareK = pick(['milk', 'lid', 'redTea', 'blueCup']);
+          var isRare = Math.random() < 0.4;
+          var rareK = isRare ? pick(['milk', 'lid', 'redTea', 'blueCup']) : pick(['heal', 'ki']);
           pickups.push({ x: p.x, y: p.y - 10, kind: rareK, t: 0, drop: true, vy: -320, vx: rand(-60, 60) });
-          addParticles(p.x, p.y, '#ffe066', 26, 340);
-          addFloater(p.x, p.y - 60, '高空宝箱！', '#ffe066', true);
+          addParticles(p.x, p.y, isRare ? '#ffe066' : '#cfe8ff', 26, 340);
+          addFloater(p.x, p.y - 60, isRare ? '高空宝箱！稀有' : '高空宝箱', isRare ? '#ffe066' : '#cfe8ff', true);
           tone(880, 0.22, 'triangle', 0.07, 1300);
-          say('高空宝箱开出了一件稀有', '#ffe066', 1.6);
+          say(isRare ? '高空宝箱开出了一件稀有' : '高空宝箱开出了补给', isRare ? '#ffe066' : '#cfe8ff', 1.6);
         } else if (p.kind === 'highReward') {
           // 垂直段顶部奖励：武器二选一
           spawnWeaponBubbles(p.x, p.y + 26);
@@ -9188,6 +9440,59 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 按 key 画对应角色（自定义美术优先）
+  // 穿搭：把奶蛙先单独画到离屏画布再染色。
+  // 直接在主画布上用 source-atop 会把已经不透明的地方（背景）一起染色，画出一个方块框。
+  var outfitCv = null, outfitCvOf = '', outfitCvSize = 0, outfitCvArt = '';
+  // 穿搭主色：把款式色拉成饱和色，不然浅色款式染上去只是发灰
+  function outfitTintCss(key) {
+    var info = OUTFIT_INFO[key];
+    if (!info || !info.body || info.body.charAt(0) !== '#') return '#ffffff';
+    var hx = info.body.substring(1);
+    var rr = parseInt(hx.substring(0, 2), 16) || 0;
+    var gg = parseInt(hx.substring(2, 4), 16) || 0;
+    var bb = parseInt(hx.substring(4, 6), 16) || 0;
+    var hsl = rgbToHsl([rr, gg, bb]);
+    var c = hslToRgbArr(hsl[0], Math.max(0.66, hsl[1]), 0.56);
+    return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+  }
+  function drawHeroOutfit(g, size) {
+    var of = curOutfit();
+    var info = OUTFIT_INFO[of];
+    if (!info || of === 'default') {
+      drawHeroIdentityBack(size, g);
+      drawCharacter(g, 'hero', size);
+      drawHeroIdentityFront(size, g);
+      return;
+    }
+    var px = Math.max(64, Math.round(size));
+    var art = (customArt('hero') && images.hero) ? 'i' : 'v';
+    if (!outfitCv) {
+      try { outfitCv = document.createElement('canvas'); } catch (e) { outfitCv = null; }
+    }
+    if (!outfitCv) { drawCharacter(g, 'hero', size); return; }
+    if (outfitCvOf !== of || outfitCvSize !== px || outfitCvArt !== art) {
+      outfitCv.width = px; outfitCv.height = px;
+      var sg = null;
+      try { sg = outfitCv.getContext('2d'); } catch (e2) { sg = null; }
+      if (!sg) { outfitCv = null; drawCharacter(g, 'hero', size); return; }
+      sg.setTransform(1, 0, 0, 1, 0, 0);
+      sg.clearRect(0, 0, px, px);
+      sg.save();
+      sg.translate(px / 2, px / 2);
+      drawHeroIdentityBack(px, sg);
+      drawCharacter(sg, 'hero', px);
+      drawHeroIdentityFront(px, sg);
+      // 离屏画布上只有角色本身，source-atop 才是"只染角色"
+      sg.globalCompositeOperation = 'source-atop';
+      sg.globalAlpha = 0.58;
+      sg.fillStyle = outfitTintCss(of);
+      sg.fillRect(-px / 2, -px / 2, px, px);
+      sg.restore();
+      outfitCvOf = of; outfitCvSize = px; outfitCvArt = art;
+    }
+    g.drawImage(outfitCv, -px / 2, -px / 2, px, px);
+  }
+
   function drawCharacter(g, key, size, unit) {
     if (customArt(key) && images[key]) { drawImageFitted(g, images[key], size); return; }
     if (key === 'hero') drawNaiwa(g, size);
@@ -9521,6 +9826,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   function drawNaiwa(g, size) {
     var u = size / 100;
     var skin = '#f8d94f', skinHi = '#ffe98a', skinLo = '#dfb52c', limb = '#6f6a4a';
+    var belly = 'rgba(255,247,214,0.92)';
+    if (curHero && curHero.id === 'naipi') {
+      // 奶皮：白色小奶蛙
+      skin = '#f6fbff'; skinHi = '#ffffff'; skinLo = '#cfe1ee'; limb = '#8d9aa6';
+      belly = 'rgba(255,255,255,0.97)';
+    }
 
     g.fillStyle = 'rgba(120,90,30,0.13)';
     g.beginPath(); g.ellipse(0, 45 * u, 29 * u, 5 * u, 0, 0, TAU); g.fill();
@@ -9546,7 +9857,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     g.fillStyle = bg;
     g.fill();
 
-    g.fillStyle = 'rgba(255,247,214,0.92)';
+    g.fillStyle = belly;
     g.beginPath(); g.ellipse(0, 14 * u, 22 * u, 22 * u, 0, 0, TAU); g.fill();
 
     for (var s = 0; s < 2; s++) {
@@ -11390,21 +11701,11 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (szMul !== 1) ctx.scale(szMul, szMul);
     if (morphed) drawDoll(ctx, base);
     else if (h.megaT > 0) drawMegaCheese(ctx, base);
-    else { drawCharacter(ctx, 'hero', base); drawHeroIdentity(base); }
-    // D8：穿搭换色（画完再叠 source-atop 染色，只染已有像素）
-    var of3 = curOutfit();
-    var ofInfo = OUTFIT_INFO[of3];
-    if (ofInfo && of3 !== 'default') {
-      ctx.save();
-      ctx.globalCompositeOperation = 'source-atop';
-      ctx.globalAlpha = 0.3;
-      ctx.fillStyle = ofInfo.body;
-      ctx.fillRect(-base / 2, -base / 2, base, base);
-      ctx.restore();
-    }
+    else drawHeroOutfit(ctx, base);
     ctx.restore();
     if (!morphed) drawHeroWeapon(h);
     drawMilkBeam();          // D7：奶光画在角色之上
+    drawCatapultCharge();     // D6：投石机蓄力环
     drawStatusFx(h, base);
     drawHeroBuffs(h);
     if (h.shieldT > 0) {
@@ -11772,48 +12073,154 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     g.fillRect(-W * 0.18, yGripEnd + 3, W * 0.36, 3 * u);
   }
 
-  // D7：奶光渲染 —— 从奶妈身上拉出一条粗光柱连到目标
-  // 角色外观差异（在 drawHero 的局部坐标里画，已做过 facing / squash / 体型的变换）
-  // 奶蛙：原样；奶皮：奶白更亮 + 尿布；奶妈：长发 + 红色比基尼
-  function drawHeroIdentity(base) {
-    var u = base / 128;                 // 以 128 为设计基准
+  // 角色外观差异 —— 分「身后」和「身前」两层画，避免头发/配件盖住脸
+  // u = base / 128，坐标按 128 设计基准写；g 省略时用主 canvas
+  function drawHeroIdentityBack(base, g) {
+    var c = g || ctx;
+    var u = base / 128;
+    if (curHero.id !== 'naima') return;
+    // 奶妈：后脑一圈头发 + 两侧垂发（都在身体后面，所以先画）
+    c.fillStyle = 'rgba(122,62,34,0.95)';
+    c.beginPath(); c.ellipse(0, -20 * u, 31 * u, 31 * u, 0, 0, TAU); c.fill();
+    c.beginPath(); c.ellipse(-31 * u, 12 * u, 10 * u, 28 * u, 0.12, 0, TAU); c.fill();
+    c.beginPath(); c.ellipse(31 * u, 12 * u, 10 * u, 28 * u, -0.12, 0, TAU); c.fill();
+  }
+  function drawHeroIdentityFront(base, g) {
+    var c = g || ctx;
+    var u = base / 128;
     var id = curHero.id;
     if (id === 'naipi') {
-      // 尿布：腰部一条白布
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.ellipse(0, 16 * u, 22 * u, 12 * u, 0, 0, TAU);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(150,170,190,0.7)';
-      ctx.lineWidth = 2 * u;
-      ctx.stroke();
-      // 头顶呆毛
-      ctx.strokeStyle = '#ffe066';
-      ctx.lineWidth = 3 * u;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(0, -44 * u);
-      ctx.quadraticCurveTo(6 * u, -56 * u, 2 * u, -64 * u);
-      ctx.stroke();
+      // 背带裤：裤腿 + 胸片 + 两条肩带 + 纽扣
+      c.fillStyle = '#4a7fd0';
+      c.beginPath();
+      c.moveTo(-26 * u, 10 * u);
+      c.lineTo(26 * u, 10 * u);
+      c.lineTo(23 * u, 40 * u);
+      c.quadraticCurveTo(0, 45 * u, -23 * u, 40 * u);
+      c.closePath(); c.fill();
+      c.beginPath();
+      c.moveTo(-13 * u, 11 * u);
+      c.lineTo(13 * u, 11 * u);
+      c.lineTo(11 * u, -6 * u);
+      c.quadraticCurveTo(0, -10 * u, -11 * u, -6 * u);
+      c.closePath(); c.fill();
+      c.strokeStyle = '#4a7fd0';
+      c.lineWidth = 6 * u;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-11 * u, -6 * u); c.lineTo(-16 * u, -24 * u); c.stroke();
+      c.beginPath(); c.moveTo(11 * u, -6 * u); c.lineTo(16 * u, -24 * u); c.stroke();
+      c.fillStyle = '#ffe066';
+      c.beginPath(); c.arc(-12 * u, -12 * u, 2.8 * u, 0, TAU); c.fill();
+      c.beginPath(); c.arc(12 * u, -12 * u, 2.8 * u, 0, TAU); c.fill();
+      // 裤脚卷边
+      c.strokeStyle = '#35619f'; c.lineWidth = 3 * u;
+      c.beginPath(); c.moveTo(-22 * u, 37 * u); c.quadraticCurveTo(0, 43 * u, 22 * u, 37 * u); c.stroke();
+      // 鸭舌帽：帽身 + 前檐 + 顶扣
+      c.fillStyle = '#4a7fd0';
+      c.beginPath(); c.ellipse(0, -53 * u, 26 * u, 13 * u, 0, Math.PI, TAU); c.fill();
+      // 前檐：压低一点，但别盖住眼睛
+      c.fillStyle = '#35619f';
+      c.beginPath(); c.ellipse(9 * u, -50 * u, 27 * u, 5.5 * u, 0, 0, TAU); c.fill();
+      c.fillStyle = '#8cc0ff';
+      c.beginPath(); c.arc(0, -65 * u, 3.2 * u, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(28,56,104,0.65)';
+      c.lineWidth = 2 * u;
+      c.beginPath(); c.ellipse(0, -53 * u, 26 * u, 13 * u, 0, Math.PI, TAU); c.stroke();
     } else if (id === 'naima') {
-      // 长发：两侧垂到身下
-      ctx.fillStyle = '#8a4a2a';
-      ctx.beginPath();
-      ctx.ellipse(-24 * u, 4 * u, 11 * u, 30 * u, 0.18, 0, TAU); ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(24 * u, 4 * u, 11 * u, 30 * u, -0.18, 0, TAU); ctx.fill();
-      // 头顶发盖
-      ctx.beginPath();
-      ctx.ellipse(0, -34 * u, 26 * u, 14 * u, 0, Math.PI, TAU); ctx.fill();
-      // 红色比基尼（胸前一横 + 两肩带）
-      ctx.fillStyle = '#e8402f';
-      ctx.beginPath();
-      ctx.ellipse(0, -6 * u, 20 * u, 8 * u, 0, 0, TAU); ctx.fill();
-      ctx.strokeStyle = '#e8402f';
-      ctx.lineWidth = 3 * u;
-      ctx.beginPath(); ctx.moveTo(-16 * u, -12 * u); ctx.lineTo(-6 * u, -34 * u); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(16 * u, -12 * u); ctx.lineTo(6 * u, -34 * u); ctx.stroke();
+      // 头顶发盖：只盖到额头（上半弧），不遮眼睛
+      c.fillStyle = 'rgba(122,62,34,0.95)';
+      c.beginPath();
+      c.ellipse(0, -42 * u, 29 * u, 14 * u, 0, Math.PI, TAU);
+      c.fill();
+      // 两撮刘海垂到额前两侧
+      c.beginPath();
+      c.moveTo(-29 * u, -40 * u);
+      c.quadraticCurveTo(-20 * u, -22 * u, -12 * u, -34 * u);
+      c.closePath(); c.fill();
+      c.beginPath();
+      c.moveTo(29 * u, -40 * u);
+      c.quadraticCurveTo(20 * u, -22 * u, 12 * u, -34 * u);
+      c.closePath(); c.fill();
+      // 粉色裙子：腰部收、裙摆张开
+      c.fillStyle = '#ff9ecb';
+      c.beginPath();
+      c.moveTo(-15 * u, 2 * u);
+      c.lineTo(15 * u, 2 * u);
+      c.lineTo(30 * u, 39 * u);
+      c.quadraticCurveTo(0, 47 * u, -30 * u, 39 * u);
+      c.closePath(); c.fill();
+      // 裙摆白边 + 腰带
+      c.strokeStyle = 'rgba(255,255,255,0.95)';
+      c.lineWidth = 3.4 * u;
+      c.beginPath(); c.moveTo(-28 * u, 40 * u); c.quadraticCurveTo(0, 47 * u, 28 * u, 40 * u); c.stroke();
+      c.fillStyle = '#ff6f9c';
+      c.fillRect(-16 * u, 0, 32 * u, 5 * u);
+      // 裙身浅色高光
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      c.beginPath();
+      c.moveTo(-6 * u, 8 * u); c.lineTo(-2 * u, 8 * u);
+      c.lineTo(-9 * u, 36 * u); c.lineTo(-14 * u, 35 * u);
+      c.closePath(); c.fill();
+      // 头顶蝴蝶结（做大一点，压在头发上面）
+      c.fillStyle = '#ff5f96';
+      c.beginPath(); c.ellipse(-13 * u, -56 * u, 11.5 * u, 8 * u, -0.42, 0, TAU); c.fill();
+      c.beginPath(); c.ellipse(13 * u, -56 * u, 11.5 * u, 8 * u, 0.42, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(180,40,90,0.55)';
+      c.lineWidth = 2 * u;
+      c.beginPath(); c.ellipse(-13 * u, -56 * u, 11.5 * u, 8 * u, -0.42, 0, TAU); c.stroke();
+      c.beginPath(); c.ellipse(13 * u, -56 * u, 11.5 * u, 8 * u, 0.42, 0, TAU); c.stroke();
+      // 两条飘带
+      c.fillStyle = '#ff85b0';
+      c.beginPath();
+      c.moveTo(-2 * u, -56 * u); c.lineTo(-8 * u, -40 * u); c.lineTo(-3 * u, -41 * u); c.closePath(); c.fill();
+      c.beginPath();
+      c.moveTo(2 * u, -56 * u); c.lineTo(8 * u, -40 * u); c.lineTo(3 * u, -41 * u); c.closePath(); c.fill();
+      c.fillStyle = '#ffd1e2';
+      c.beginPath(); c.arc(0, -56 * u, 4.4 * u, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(180,40,90,0.45)';
+      c.lineWidth = 1.6 * u;
+      c.beginPath(); c.arc(0, -56 * u, 4.4 * u, 0, TAU); c.stroke();
     }
+  }
+
+  // 投石机蓄力：脚下蓄力环 + 手上越来越大的石头虚影
+  function drawCatapultCharge() {
+    if (!(hero.catapultT > 0)) return;
+    var ratio = clamp((hero.catapultHold || 0) / 2, 0, 1);
+    var rr = 34 + ratio * 46;
+    ctx.save();
+    // 蓄力环（地面）
+    ctx.globalAlpha = 0.55 + ratio * 0.35;
+    ctx.strokeStyle = ratio >= 0.99 ? '#ffd166' : '#c8a06a';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(hero.x, hero.y + 34, rr, rr * 0.32, 0, 0, TAU);
+    ctx.stroke();
+    // 进度弧
+    ctx.strokeStyle = '#fff2b0';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(hero.x, hero.y + 34, rr, rr * 0.32, 0, -Math.PI / 2, -Math.PI / 2 + TAU * ratio);
+    ctx.stroke();
+    // 手上的石头虚影
+    var sr = 14 + ratio * 34;
+    ctx.globalAlpha = 0.85;
+    ctx.translate(hero.x + hero.facing * 46, hero.y - 18);
+    var sg = ctx.createRadialGradient(-sr * 0.3, -sr * 0.3, 2, 0, 0, sr);
+    sg.addColorStop(0, 'rgba(255,240,210,0.95)');
+    sg.addColorStop(1, 'rgba(176,138,90,0.9)');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(0, 0, sr, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(70,45,20,0.85)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    // 满蓄力：描一圈金色
+    if (ratio >= 0.99) {
+      ctx.strokeStyle = '#ffe066';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, sr + 5, 0, TAU); ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function drawMilkBeam() {
@@ -11844,36 +12251,104 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       // 目标处的小光点
       ctx.fillStyle = cols[i % cols.length];
       ctx.beginPath(); ctx.arc(x1, y1, 10 + Math.sin(elapsed * 12) * 2, 0, TAU); ctx.fill();
+      // 沿光束流动的奶滴（让"持续连接"看得出在输能量）
+      var dx0 = x1 - x0, dy0 = y1 - y0;
+      var segLen = Math.sqrt(dx0 * dx0 + dy0 * dy0) || 1;
+      var drops = Math.min(6, 2 + Math.floor(segLen / 120));
+      for (var d = 0; d < drops; d++) {
+        var ph = ((elapsed * 1.6 + d / drops + i * 0.2) % 1);
+        var px2 = x0 + dx0 * ph, py2 = y0 + dy0 * ph;
+        var dr2 = 3 + Math.sin(elapsed * 14 + d) * 1.2;
+        ctx.globalAlpha = 0.75 * Math.sin(ph * Math.PI);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(px2, py2 - 4 * Math.sin(ph * Math.PI), dr2, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      // 脉冲：每 3 秒一圈冲出去
+      if ((hero.beamPulseT || 0) > 2.82) {
+        var pp2 = clamp((hero.beamPulseT - 2.82) / 0.18, 0, 1);
+        ctx.globalAlpha = 1 - pp2;
+        ctx.strokeStyle = '#ffe6f2';
+        ctx.lineWidth = 4 * (1 - pp2) + 1;
+        ctx.beginPath(); ctx.arc(x1, y1, 14 + pp2 * 42, 0, TAU); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
       ctx.restore();
     }
   }
 
-  // D7：全屏牛奶演出
+  // D7：奶浪演出 —— 只有下面 1/3 的一条带子，水从左侧冲到右侧
   function drawMilkFlood() {
     if ((hero.milkFloodT || 0) <= 0) return;
-    var total = 4.5, left = hero.milkFloodT, passed = total - left;
-    var h01;
-    if (passed < 1.5) h01 = (1 / 3) * (passed / 1.5);        // 起：1/3 → 满
-    else if (passed < 3.5) h01 = 1;                           // 淹没 2 秒
-    else h01 = Math.max(0, 1 - (passed - 3.5));               // 退去 1 秒
-    var fh = cssH * h01;
+    var dur = hero.milkFloodDur || 3.6;
+    var passed = dur - hero.milkFloodT;
+    var bandH = cssH / 3;                                     // 只有 1/3 屏幕高度
+    var grow = Math.min(1, passed / 0.3);                     // 起手 0.3 秒涨到满
+    var fade = passed > MILK_FLOOD_FADE ? Math.max(0, 1 - (passed - MILK_FLOOD_FADE) / (dur - MILK_FLOOD_FADE)) : 1;
+    var fh = bandH * grow * fade;
+    if (fh < 1) return;
+    var frontP = clamp(passed / MILK_FLOOD_RUSH, 0, 1);
+    var frontX = cssW * frontP;
+    var top = cssH - fh;
     ctx.save();
-    var g = ctx.createLinearGradient(0, cssH - fh, 0, cssH);
-    g.addColorStop(0, 'rgba(255,252,246,0.86)');
-    g.addColorStop(1, 'rgba(255,240,220,0.96)');
+    // 主角脚下留一块干地：反向绕圈裁掉一个洞，水画不进去，人也不会被盖住
+    var mk = cssW / VIEW_W;
+    var mhx = (hero.x - cam.x) * mk;
+    var mhy = (hero.y - cam.y) * mk;
+    ctx.beginPath();
+    ctx.rect(0, 0, cssW, cssH);
+    ctx.ellipse(mhx, mhy, 72, 96, 0, 0, TAU, true);
+    ctx.clip();
+    // 已经淹到的部分：从左边 0 一直铺到波前
+    var g = ctx.createLinearGradient(0, top, 0, cssH);
+    g.addColorStop(0, 'rgba(255,252,246,0.9)');
+    g.addColorStop(1, 'rgba(255,240,220,0.97)');
     ctx.fillStyle = g;
-    ctx.fillRect(0, cssH - fh, cssW, fh);
-    // 浪头
-    if (h01 > 0.02) {
-      ctx.fillStyle = 'rgba(255,255,255,0.95)';
-      ctx.beginPath();
-      ctx.moveTo(0, cssH - fh);
-      for (var wx = 0; wx <= cssW; wx += 24) {
-        ctx.lineTo(wx, cssH - fh + Math.sin(wx * 0.02 + elapsed * 6) * 9);
-      }
-      ctx.lineTo(cssW, cssH); ctx.lineTo(0, cssH);
-      ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, cssH);
+    for (var wx = 0; wx <= frontX; wx += 22) {
+      ctx.lineTo(wx, top + Math.sin(wx * 0.028 + elapsed * 7) * 8 + Math.sin(wx * 0.011 - elapsed * 3) * 5);
     }
+    ctx.lineTo(frontX, cssH);
+    ctx.closePath(); ctx.fill();
+    // 波前那道竖浪 + 泡沫
+    if (frontP < 1) {
+      var crestG = ctx.createLinearGradient(frontX - 46, 0, frontX + 10, 0);
+      crestG.addColorStop(0, 'rgba(255,255,255,0)');
+      crestG.addColorStop(0.7, 'rgba(255,255,255,0.92)');
+      crestG.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = crestG;
+      ctx.fillRect(frontX - 46, top - 14, 56, fh + 14);
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      for (var fb = 0; fb < 5; fb++) {
+        var fby = top + (fh / 5) * (fb + 0.5);
+        ctx.beginPath();
+        ctx.arc(frontX - 6 + Math.sin(elapsed * 12 + fb) * 8, fby, 7 + (fb % 2) * 4, 0, TAU);
+        ctx.fill();
+      }
+    }
+    // 洞边泡沫：奶水让开主角的那一圈
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(mhx, mhy - 34, 72, 24, 0, Math.PI * 0.06, Math.PI * 0.94);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    for (var fb2 = 0; fb2 < 6; fb2++) {
+      var ba = Math.PI * (0.12 + 0.76 * (fb2 / 5));
+      ctx.beginPath();
+      ctx.arc(mhx + Math.cos(ba) * 74, mhy - 34 + Math.sin(ba) * 26, 4 + (fb2 % 3) * 2.4, 0, TAU);
+      ctx.fill();
+    }
+    // 水面高光
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (var gx = 0; gx <= Math.max(4, frontX); gx += 26) {
+      var gy2 = top + Math.sin(gx * 0.028 + elapsed * 7) * 8;
+      if (gx === 0) ctx.moveTo(gx, gy2); else ctx.lineTo(gx, gy2);
+    }
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -11907,6 +12382,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       ctx.translate(h.x + h.facing * (30 + swing * 16), h.y - 8 - swing * 6);
       ctx.scale(h.facing, 1);
       ctx.rotate(-0.5 + swing * 1.3);
+      if (w.key === 'bubblegun') ctx.scale(-1, 1);   // 枪口朝前：图标本身朝左，这里翻一下
       drawWeaponIcon(ctx, w.key, 110);
       ctx.restore();
       return;
@@ -12723,6 +13199,17 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         // 弹弓石头：灰褐色不规则圆，大石头有描边与拖尾
         ctx.save();
         ctx.translate(p.x, p.y);
+        // 拖尾：沿速度反方向拉一道半透明尘迹
+        var spdL = Math.hypot(p.vx || 0, p.vy || 0) || 1;
+        var tgx = -(p.vx || 0) / spdL, tgy = -(p.vy || 0) / spdL;
+        var tl = p.kind === 'slingBig' ? p.r * 2.4 : p.r * 1.6;
+        var tg2 = ctx.createLinearGradient(0, 0, tgx * tl, tgy * tl);
+        tg2.addColorStop(0, 'rgba(200,160,106,0.5)');
+        tg2.addColorStop(1, 'rgba(200,160,106,0)');
+        ctx.strokeStyle = tg2;
+        ctx.lineWidth = p.r * (p.kind === 'slingBig' ? 1.5 : 1.2);
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(tgx * tl, tgy * tl); ctx.stroke();
         ctx.rotate(p.born * 8);
         ctx.fillStyle = p.kind === 'slingBig' ? '#b08a5a' : '#c8a06a';
         ctx.beginPath();
@@ -12735,6 +13222,51 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           ctx.fillStyle = 'rgba(255,240,210,0.5)';
           ctx.beginPath(); ctx.ellipse(-p.r * 0.3, -p.r * 0.3, p.r * 0.28, p.r * 0.22, 0, 0, TAU); ctx.fill();
         }
+        ctx.restore();
+      } else if (p.kind === 'wave') {
+        // Boss 冲击波：贴地推进的新月形气浪（之前没有绘制分支，Boss 的 wave 技能完全看不见）
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.scale(p.facing || 1, 1);
+        var wlp = clamp(p.born / Math.max(0.01, p.life), 0, 1);
+        ctx.globalAlpha = 1 - wlp * 0.65;
+        var wlg = ctx.createLinearGradient(-p.r, 0, p.r, 0);
+        wlg.addColorStop(0, 'rgba(255,210,120,0.15)');
+        wlg.addColorStop(0.6, 'rgba(255,180,90,0.85)');
+        wlg.addColorStop(1, 'rgba(255,255,230,0.95)');
+        ctx.strokeStyle = wlg;
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r * 1.3, -0.9, 0.9);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r * 1.3 - 5, -0.78, 0.78);
+        ctx.stroke();
+        // 地面尘土
+        ctx.globalAlpha = (1 - wlp) * 0.4;
+        ctx.fillStyle = '#d8b080';
+        ctx.beginPath(); ctx.ellipse(0, p.r * 0.9, p.r * 0.9, 6, 0, 0, TAU); ctx.fill();
+        ctx.restore();
+      } else if (p.kind === 'arrowflyUp') {
+        // 冲天箭雨的起手箭：竖直向上的箭（之前没有绘制分支）
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.globalAlpha = 0.95;
+        var aug = ctx.createLinearGradient(0, 20, 0, -20);
+        aug.addColorStop(0, 'rgba(217,255,184,0)');
+        aug.addColorStop(0.5, 'rgba(217,255,184,0.9)');
+        aug.addColorStop(1, 'rgba(255,255,255,1)');
+        ctx.strokeStyle = aug;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(0, -18); ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(0, -30); ctx.lineTo(-8, -16); ctx.lineTo(8, -16);
+        ctx.closePath(); ctx.fill();
         ctx.restore();
       } else if (p.kind === 'gunBullet') {
         ctx.save();
@@ -15177,7 +15709,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
   window.__autoplay = function (state) {
     // 开局界面：自动点进游戏（供自动试玩/测试用）
-    if (phase === 'menu' && !settingsOpen) {
+    if (phase === 'title') { enterMenu(); return; }
+    if (phase === 'menu') {
+      if (settingsOpen) { settingsOpen = false; return; }
       if (hasSave()) continueSave(); else beginCreate();
       return;
     }
@@ -15382,7 +15916,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           if (hasSave()) toast('已有存档 —— 新角色在据点衣柜里切换', '#ffd166', 2.2);
           else beginCreate();
         } else if (mb[i].id === 'cont') {
-          if (hasSave()) continueSave(); else toast('还没有存档，先点「新游戏」', '#ffd166', 2);
+          // 没有存档时点「继续游戏」直接开新档，别让按钮变成死键
+          if (hasSave()) continueSave(); else beginCreate();
         } else if (mb[i].id === 'set') {
           settingsOpen = true;
         }
@@ -15663,8 +16198,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     hero.weapon = df.weaponA;
     hero.comboIdx = 0;
     hero.attackLock = 0;
-    hero.milkFloodT = 0; hero.milkSuckT = 0; hero.fastManT = 0; hero.catapultT = 0;
-    hero.beamTargets = [];
+    hero.milkFloodT = 0; hero.milkFloodDur = 0; hero.milkFloodHit = 0; hero.milkSuckT = 0; hero.fastManT = 0; hero.catapultT = 0;
+    hero.beamTargets = []; hero.milkCd = 0; hero.beamTickT = 0;
     addFloater(hero.x, hero.y - 100, '切换到 ' + df.name, '#9dffb0', true);
     say('调试：换成 ' + df.name + '（' + WEAPONS[df.weaponA].name + '）', '#9dffb0', 1.6);
     // 同步下拉框到当前武器
