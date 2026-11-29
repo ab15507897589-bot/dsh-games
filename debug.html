@@ -555,10 +555,18 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
     run.miniFound = 0;
 
-    // ===== 营地：12 个固定刷新点（分级：5 轻 / 5 重 / 2 精英）+ 营地之间的野外散兵 =====
+    // ===== 营地：12 个固定刷新点，按关卡换配方（第 1 关标准 / 第 2 关重营地多 / 第 3 关垂直多 / 第 4 关起精英多）=====
     var campN = Math.max(6, Math.round(R.campCount));
     var campStep = (L - 3300) / Math.max(1, campN - 1);
-    var CAMP_KINDS = ['heavy', 'light', 'elite', 'light', 'heavy', 'light', 'elite', 'heavy', 'light', 'heavy', 'light', 'heavy'];
+    var CAMP_KINDS;
+    var stgK = run.stage || 1;
+    if (stgK === 2) {
+      CAMP_KINDS = ['heavy', 'heavy', 'elite', 'heavy', 'light', 'heavy', 'elite', 'heavy', 'heavy', 'light', 'heavy', 'heavy'];
+    } else if (stgK >= 4) {
+      CAMP_KINDS = ['elite', 'light', 'elite', 'heavy', 'elite', 'light', 'heavy', 'elite', 'light', 'heavy', 'light', 'heavy'];
+    } else {
+      CAMP_KINDS = ['heavy', 'light', 'elite', 'light', 'heavy', 'light', 'elite', 'heavy', 'light', 'heavy', 'light', 'heavy'];
+    }
     run.camps = [];
     run.eliteThisStage = pickStageElite();
     for (var ci3 = 0; ci3 < campN; ci3++) {
@@ -654,36 +662,37 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           y: GROUND_Y - 16, cool: 0, squash: 0
         });
       }
-      // 4) 垂直段（营地 7→8）：3 层 → 7 层之字形，每层 1 只怪，顶部随机奖励
-      if (run.camps[8]) {
-        var va = run.camps[7].x + 380, vb = run.camps[8].x - 380;
-        if (vb - va > 700) {
-          var layersY = [190, 340, 490, 640, 790];
-          var vstep = Math.min(300, (vb - va) * 0.19);   // 平台横向间距不超过一次跳跃距离（约 300）
-          for (i = 0; i < layersY.length; i++) {
-            var vx2 = va + vstep * i;
-            platforms.push({ x: vx2, y: GROUND_Y - layersY[i], w: 190 + rnd() * 70 });
-            if (i > 0) {
-              var vt = pickWildTypeAt(vx2, true);
-              var vg2 = spawnEnemy(vt, clamp(vx2 + 60, 120, L - 120));
-              vg2.y = GROUND_Y - layersY[i] - vg2.h / 2;
-              vg2.grounded = true;
-              vg2.spec = Object.assign({}, vg2.spec, { speed: Math.round(vg2.spec.speed * 0.6) });
-            }
+      // 4) 垂直段：3 层 → 7 层之字形，每层 1 只怪，顶部随机奖励
+      //    第 3 关起放两个（垂直内容多），其余关卡放一个
+      function buildVertical(gapIdx) {
+        if (!run.camps[gapIdx] || !run.camps[gapIdx + 1]) return;
+        var va = run.camps[gapIdx].x + 380, vb = run.camps[gapIdx + 1].x - 380;
+        if (vb - va < 700) return;
+        var layersY = [190, 340, 490, 640, 790];
+        var vstep = Math.min(300, (vb - va) * 0.19);
+        for (var li = 0; li < layersY.length; li++) {
+          var vx2 = va + vstep * li;
+          platforms.push({ x: vx2, y: GROUND_Y - layersY[li], w: 190 + rnd() * 70 });
+          if (li > 0) {
+            var vt = pickWildTypeAt(vx2, true);
+            var vg2 = spawnEnemy(vt, clamp(vx2 + 60, 120, L - 120));
+            vg2.y = GROUND_Y - layersY[li] - vg2.h / 2;
+            vg2.grounded = true;
+            vg2.spec = Object.assign({}, vg2.spec, { speed: Math.round(vg2.spec.speed * 0.6) });
           }
-          // 顶部奖励：一半概率是武器二选一，一半是稀有补给
-          var topPlat = { x: va + vstep * layersY.length + 40, y: GROUND_Y - 790, w: 230 };
-          platforms.push(topPlat);
-          if (rnd() < 0.5) {
-            pickups.push({ x: topPlat.x + topPlat.w * 0.5, y: topPlat.y - 30, kind: 'highReward', t: 0 });
-          } else {
-            pickups.push({ x: topPlat.x + topPlat.w * 0.5, y: topPlat.y - 30, kind: 'chestHigh', t: 0, opened: false });
-          }
-          run.verticalSection = { x: va, top: GROUND_Y - 790, seen: false };
-          // 垂直段底部再给一部上升气流：爬累了可以直接坐电梯上去
-          run.updrafts.push({ x: va + 40, y0: GROUND_Y, y1: GROUND_Y - 420, r: 100 });
         }
+        var topPlat = { x: va + vstep * layersY.length + 40, y: GROUND_Y - 790, w: 230 };
+        platforms.push(topPlat);
+        if (rnd() < 0.5) {
+          pickups.push({ x: topPlat.x + topPlat.w * 0.5, y: topPlat.y - 30, kind: 'highReward', t: 0 });
+        } else {
+          pickups.push({ x: topPlat.x + topPlat.w * 0.5, y: topPlat.y - 30, kind: 'chestHigh', t: 0, opened: false });
+        }
+        if (!run.verticalSection) run.verticalSection = { x: va, top: GROUND_Y - 790, seen: false };
+        run.updrafts.push({ x: va + 40, y0: GROUND_Y, y1: GROUND_Y - 420, r: 100 });
       }
+      var vGaps = ((run.stage || 1) >= 3) ? [7, 3] : [7];
+      for (i = 0; i < vGaps.length; i++) buildVertical(vGaps[i]);
       // 5) 空中精英 ×1：6 层平台，血少掉得狠
       pfx = needPlat(L * 0.5 + 300, 700, 900);
       var ae = spawnEnemy(run.eliteThisStage || 'axeDuck', clamp(pfx.x + pfx.w * 0.5, 120, L - 120));
@@ -708,7 +717,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       }
     }
     // 宝箱：固定 2 个（0.25L / 0.60L），每次打开都是一次武器二选一
-    var chestSpots = [0.25, 0.60];
+    var chestSpots = (run.stage === 1) ? [0.07, 0.34, 0.66] : [0.25, 0.60];   // 第一关第一个宝箱提前到 7%，开局就有盼头
     for (var ci2 = 0; ci2 < chestSpots.length; ci2++) {
       pickups.push({ x: clamp(L * chestSpots[ci2], 700, L - 900), y: GROUND_Y - 30, kind: 'chest', t: rnd() * 5, opened: false });
     }
@@ -1189,6 +1198,14 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   }
 
   // 施加状态（不可叠加；Boss 时长减半）
+  // 控制类状态（迟缓/冰冻/沉默/变形/魅惑/麻痹）一律不超过 2 秒
+  var CONTROL_STATUS = { slow: 1, freeze: 1, silence: 1, morph: 1, charm: 1, paralysis: 1 };
+  var CONTROL_MAX = 2;
+  function clampControl(type, dur) {
+    if (CONTROL_STATUS[type] && dur > CONTROL_MAX) return CONTROL_MAX;
+    return dur;
+  }
+
   function applyStatus(u, type) {
     if (!u || u.dead || !STATUS[type]) return false;
     // 抗性：同一个负面状态 5 秒内不会再次被叠上（不同类型的互不影响）
@@ -1202,13 +1219,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       for (var qi = 0; qi < u.statusQueue.length; qi++) {
         if (u.statusQueue[qi].type === type) return false;
       }
-      var qdur = STATUS[type].dur * ((u.isStageBoss || u.isBoss) ? 0.5 : 1);
+      var qdur = clampControl(type, STATUS[type].dur * ((u.isStageBoss || u.isBoss) ? 0.5 : 1));
       u.statusQueue.push({ type: type, t: qdur });
       u.statusCd[type] = 5;
       addFloater(u.x, u.y - (u.h || 60) * 0.9, STATUS[type].name + '（待生效）', STATUS[type].color);
       return true;
     }
-    var dur = STATUS[type].dur * ((u.isStageBoss || u.isBoss) ? 0.5 : 1);
+    var dur = clampControl(type, STATUS[type].dur * ((u.isStageBoss || u.isBoss) ? 0.5 : 1));
     u.statusCd[type] = 5;
     u.status = { type: type, t: dur, tick: 0 };
     var col = STATUS[type].color;
@@ -1438,7 +1455,9 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (R.startWeapon && WEAPONS[R.startWeapon]) return R.startWeapon;
     // 局外解锁：图鉴集齐 6 种 → 起始武器固定枪炮
     if (record.unlocked && record.unlocked.length >= 6) return 'gun';
-    return 'fist';   // 默认赤手空拳
+    // 前 90 秒：不再赤手空拳，开局随机给一把基础武器，先让玩家摸到"武器差异"
+    var starters = ['sword', 'bow', 'wand', 'gun'];
+    return starters[Math.floor(Math.random() * starters.length)];
   }
 
   // 局外解锁进度（标题屏显示）
@@ -2249,8 +2268,8 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           var sdx2 = (se2.x - f.x) * f.facing;
           if (sdx2 < -f.w / 2 || sdx2 > f.w / 2) continue;
           if (Math.abs(se2.y - f.y) > f.h / 2 + se2.h * 0.4) continue;
-          if (applyStatus(se2, 'charm')) { if (se2.status) se2.status.t = 4; }
-          else if (se2.status && se2.status.type === 'charm') se2.status.t = Math.max(se2.status.t, 4);
+          if (applyStatus(se2, 'charm')) { if (se2.status) se2.status.t = 2; }
+          else if (se2.status && se2.status.type === 'charm') se2.status.t = Math.min(2, Math.max(se2.status.t, 2));
           if (tsDo) damageEnemy(se2, Math.round(R.skill2Damage * 0.14), 0, false, '');
         }
         if (tsDo) f.tick = 0;
@@ -2545,6 +2564,67 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       } else if (f.kind === 'bigBubbleCage') {
         // 泡泡罩：跟着被罩住的单位走
         if (f.unit && !f.unit.dead) { f.x = f.unit.x; f.y = f.unit.y; }
+      } else if (f.kind === 'rollingStone') {
+        if (f.delay > 0) { f.delay -= dt; }
+        else {
+          f.vx *= (1 + dt * 0.55);                 // 越滚越快
+          var prevY = f.y;
+          f.x += f.vx * dt;
+          f.y += (f.vy || 0) * dt;
+          f.vy = Math.min((f.vy || 0) + 1500 * dt, 900);
+          f.spin += dt * (Math.abs(f.vx) / 40);
+          // 落到平台顶面：第一次弹一下，之后在平台上来回滚
+          for (var rp = 0; rp < platforms.length; rp++) {
+            var rpl = platforms[rp];
+            var rLo = rpl.x - f.r, rHi = rpl.x + (rpl.w || 120) + f.r;
+            if (f.x < rLo || f.x > rHi) continue;
+            var topY = rpl.y;
+            if (prevY + f.r <= topY + 2 && f.y + f.r >= topY) {
+              f.y = topY - f.r;
+              if (!f.bounced[rp]) {
+                f.bounced[rp] = true;
+                f.vy = -420;                        // 弹一下
+                addParticles(f.x, f.y + f.r, '#c9a37a', 16, 260);
+                tone(160, 0.14, 'square', 0.05, 90);
+                shake = Math.max(shake, 0.16);
+              } else {
+                f.vy = 0;
+              }
+            }
+          }
+          // 落到地面
+          if (f.y + f.r >= GROUND_Y) {
+            f.y = GROUND_Y - f.r;
+            if (f.vy > 300) addParticles(f.x, GROUND_Y - 8, '#c9a37a', 12, 220);
+            f.vy = 0;
+          }
+          if (!f.hitHero && Math.abs(f.x - hero.x) < f.r + HERO_W * 0.5 && Math.abs(f.y - hero.y) < f.r + HERO_H * 0.5) {
+            f.hitHero = true;
+            hurtHero(f.dmg, f.x, 'rollingStone');
+            hero.vx = Math.sign(f.vx) * 520;
+            hero.vy = -420; hero.grounded = false;
+            f.vx *= 0.5;
+            addParticles(hero.x, hero.y, '#ffb36e', 16, 300);
+            shake = Math.max(shake, 0.3);
+          }
+        }
+      } else if (f.kind === 'caveBlockDrop') {
+        if (f.delay > 0) { f.delay -= dt; }
+        else if (!f.hit) {
+          if ((f.t || 0) >= 0.5) {
+            f.hit = true;
+            // 土块砸的是地面落点：只判横向范围，主角站在里面就中
+            if (Math.abs(hero.x - f.x) < f.r + HERO_W * 0.4 && hero.y > GROUND_Y - 200) {
+              hurtHero(f.dmg, f.x, 'caveIn');
+              applyStatus(hero, 'paralysis');
+              if (hero.status && hero.status.type === 'paralysis') hero.status.t = 1.2;
+            }
+            addParticles(f.x, GROUND_Y - 10, '#b08a5a', 18, 300);
+            shake = Math.max(shake, 0.22);
+          }
+        }
+      } else if (f.kind === 'reviveRise') {
+        // 仅视觉
       } else if (f.kind === 'heishanSpike') {
         // 黑山老妖：半径 5 身位的地刺，只结算一次
         if (!f.hit) {
@@ -3048,6 +3128,60 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU); ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else if (f.kind === 'rollingStone') {
+        if (f.delay > 0) { ctx.restore(); continue; }
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.spin || 0);
+        var rsG = ctx.createRadialGradient(-f.r * 0.3, -f.r * 0.3, f.r * 0.2, 0, 0, f.r);
+        rsG.addColorStop(0, '#b9a184');
+        rsG.addColorStop(0.6, '#8a7358');
+        rsG.addColorStop(1, '#5e4c36');
+        ctx.fillStyle = rsG;
+        ctx.beginPath(); ctx.arc(0, 0, f.r, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(60,45,30,0.75)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, f.r, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = 'rgba(70,55,38,0.6)'; ctx.lineWidth = 2;
+        for (var rc = 0; rc < 3; rc++) {
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(rc * 2.1) * f.r * 0.25, Math.sin(rc * 2.1) * f.r * 0.25);
+          ctx.lineTo(Math.cos(rc * 2.1 + 2) * f.r * 0.8, Math.sin(rc * 2.1 + 2) * f.r * 0.8);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (f.kind === 'caveBlockDrop') {
+        // 0.5 秒阴影预警，之后土块落下来
+        var cbShadow = (f.t || 0) < 0.5 || f.delay > 0;
+        if (cbShadow) {
+          ctx.globalAlpha = 0.35;
+          ctx.fillStyle = '#3a2a1a';
+          ctx.beginPath(); ctx.ellipse(f.x, GROUND_Y - 6, f.r, f.r * 0.34, 0, 0, TAU); ctx.fill();
+          ctx.globalAlpha = 0.8;
+          ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(f.x, GROUND_Y - 6, f.r, f.r * 0.34, 0, 0, TAU); ctx.stroke();
+          ctx.globalAlpha = 1;
+        } else {
+          ctx.fillStyle = '#8a6a44';
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(f.x - f.r * 0.7, f.y - f.r * 0.7, f.r * 1.4, f.r * 1.4, 8); ctx.fill(); }
+          else ctx.fillRect(f.x - f.r * 0.7, f.y - f.r * 0.7, f.r * 1.4, f.r * 1.4);
+          ctx.strokeStyle = '#5e4428'; ctx.lineWidth = 3;
+          ctx.strokeRect(f.x - f.r * 0.7, f.y - f.r * 0.7, f.r * 1.4, f.r * 1.4);
+        }
+      } else if (f.kind === 'reviveRise') {
+        var rrA = clamp(f.life / 0.7, 0, 1);
+        ctx.globalAlpha = 0.55 * rrA;
+        var rrG = ctx.createLinearGradient(f.x, GROUND_Y, f.x, GROUND_Y - 160);
+        rrG.addColorStop(0, 'rgba(160,255,180,0.85)');
+        rrG.addColorStop(1, 'rgba(120,255,160,0)');
+        ctx.fillStyle = rrG;
+        ctx.fillRect(f.x - 26, GROUND_Y - 160, 52, 160);
+        ctx.globalAlpha = 1;
+      } else if (f.kind === 'burrowBurst') {
+        var bbA = clamp(f.life / 0.5, 0, 1);
+        ctx.globalAlpha = 0.75 * bbA;
+        ctx.strokeStyle = '#d8b070'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.ellipse(f.x, GROUND_Y - 6, f.r * (1.2 - bbA * 0.3), f.r * 0.42, 0, 0, TAU); ctx.stroke();
         ctx.globalAlpha = 1;
       } else if (f.kind === 'heishanSpike') {
         var spa = clamp(f.life / 0.7, 0, 1);
@@ -4159,37 +4293,15 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (!(e.isBoss || e.isStageBoss || e.isMini)) return;
     if (e.hp > e.maxHp * 0.5) return;
     e.phase2 = true;
-    if (e.isBoss) {
-      // 大 BOSS：狂暴 或 解锁新技能
-      if (Math.random() < 0.5) {
-        e.rageT = 15;
-        e.rageDmg = e.spec.dmg;
-        e.rageSpd = e.spec.speed;
-        e.spec = Object.assign({}, e.spec, { dmg: Math.round(e.spec.dmg * 1.6), speed: e.spec.speed * 1.3 });
-        say('大 BOSS 狂暴！数值强化 15 秒', '#ff4a3a', 2.6);
-        shake = Math.max(shake, 0.55);
-        flash = Math.max(flash, 0.2);
-        addParticles(e.x, e.y, '#ff5a3a', 30, 400);
-        tone(140, 0.5, 'sawtooth', 0.08, 80);
-      } else {
-        e.skills.push('meteorStorm', 'tripleWave');
-        say('大 BOSS 解锁了新技能！', '#c9a6ff', 2.6);
-        shake = Math.max(shake, 0.4);
-        addParticles(e.x, e.y, '#c9a6ff', 26, 380);
-        tone(520, 0.4, 'triangle', 0.07, 1400);
-      }
-      return;
-    }
-    // 小 BOSS / 关底 BOSS：狂暴 + 新技能
+    // 二阶段：技能全部继承，只加快节拍 + 小幅数值强化，不换技能
     e.rageT = 15;
     e.rageDmg = e.spec.dmg;
     e.rageSpd = e.spec.speed;
     e.spec = Object.assign({}, e.spec, {
-      dmg: Math.round(e.spec.dmg * 2),
-      speed: e.spec.speed * 1.5
+      dmg: Math.round(e.spec.dmg * 1.25),
+      speed: e.spec.speed * 1.15
     });
-    e.skills = e.skills.concat(['meteorStorm', 'tripleWave']);
-    say(bossLabel(e) + ' 狂暴了！', '#ff4a3a', 2.4);
+    say(bossLabel(e) + ' 进入二阶段！出手更快了', '#ff4a3a', 2.4);
     shake = Math.max(shake, 0.5);
     flash = Math.max(flash, 0.18);
     addParticles(e.x, e.y, '#ff5a3a', 28, 400);
@@ -4337,6 +4449,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     if (entry.kind === 'super') { dropSuperSkill(x, y - 10); return 'super'; }
     var k = entry.item;
     pickups.push({ x: x + rand(-16, 16), y: y, kind: k, t: 0, drop: true, vy: -rand(280, 420), vx: rand(-190, 190) });
+    // 稀有掉落给点仪式感：金光 + 飘字 + 音效
+    var RARE_DROP = { milk: 1, lid: 1, redTea: 1, blueCup: 1, fruit: 1, soap: 1 };
+    if (RARE_DROP[k]) {
+      addParticles(x, y, '#ffe066', 22, 340);
+      addFloater(x, y - 46, '稀有！', '#ffe066', true);
+      tone(980, 0.22, 'triangle', 0.06, 1400);
+    }
     return k;
   }
 
@@ -4441,6 +4560,22 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     } else {
       // 整张地图的武器只有两把：一把打怪掉、一把开宝箱
     run.killCount = (run.killCount || 0) + 1;
+    // 前 90 秒：第 3 只怪必掉一把武器，保证开局就能体验到"换武器"
+    if (run.killCount === 3 && !run.stageWeaponDrops) {
+      var w3 = rollWeaponKey(enemyAtkCat(e)) || 'sword';
+      run.stageWeaponDrops = 1;
+      pickups.push({ x: e.x, y: e.y - 12, kind: 'weapon', weapon: w3, t: 0, drop: true, vy: -380, vx: 0 });
+      say('第 3 只怪必掉武器：' + (WEAPONS[w3] ? WEAPONS[w3].name : '一把武器'), '#ffe066', 2);
+      addParticles(e.x, e.y, '#ffe066', 22, 320);
+    }
+    // 每 10 连击必掉一件稀有：给"连续输出"一个可见的回报
+    if (combo > 0 && combo % 10 === 0) {
+      var rk2 = pick(['milk', 'lid', 'redTea', 'blueCup']);
+      pickups.push({ x: e.x, y: e.y - 12, kind: rk2, t: 0, drop: true, vy: -360, vx: rand(-90, 90) });
+      addFloater(e.x, e.y - 84, combo + ' 连击奖励！', '#ffd166', true);
+      addParticles(e.x, e.y, '#ffd166', 24, 340);
+      say(combo + ' 连击 · 掉了一件稀有', '#ffd166', 1.6);
+    }
     // 一局三次武器机会之一：第 3 只怪必出一把
       // 精英怪只走上面那张自己的掉落表，这里整段跳过（否则会多掉一件）
       if (!e.isElite) dropFromTable('normal', e, e.x, e.y - 10);
@@ -5468,14 +5603,10 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
       // ===== Boss 强化层：小 Boss 继承原角色 AI，额外加技能 / 二阶段 =====
       if (e.isStageBoss || e.isMini) {
+        if (updateBossSkillState(e, dt)) continue;
         if (!e.skills || !e.skills.length) {
-          // 每只 Boss 随机带 1~2 个强力技能
-          var bpool = ['shockWave', 'summon', 'leapSlam', 'rage', 'meteor', 'earthFire', 'thunderStrike', 'coldWind', 'diamondBody', 'mudField', 'spikeTrap'];
-          var bcnt = 2 + Math.floor(Math.random() * 2);
-          e.skills = [];
-          for (var bk = 0; bk < bcnt && bpool.length; bk++) {
-            e.skills.push(bpool.splice(Math.floor(Math.random() * bpool.length), 1)[0]);
-          }
+          // 小 Boss：2–3 个，必带 1 地面压制 + 1 位移，不能两个都是弹幕
+          e.skills = rollMiniSkills();
         }
         // 半血二阶段：掉到 50% 那一刻就触发（damageEnemy 里直接调）
         tryBossEnterPhase2(e);
@@ -5730,7 +5861,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
             if (Math.abs(hero.x - en.x) < biteR) {
               applyStatus(hero, 'bleed');
               applyStatus(hero, 'slow');
-              if (hero.status && hero.status.type === 'slow') hero.status.t = 4;
+              if (hero.status && hero.status.type === 'slow') hero.status.t = 2;   // 控制类上限 2 秒
               addFloater(hero.x, hero.y - 70, '被咬住了！', '#ff8a8a', true);
               tone(220, 0.3, 'sawtooth', 0.07, 140);
             }
@@ -6588,9 +6719,107 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return cl;
   }
 
+  // 新技能的状态机：返回 true 表示这一帧已接管 Boss 的行动
+  function updateBossSkillState(e, dt) {
+    // 浴火焚身
+    if (e.burningBodyT > 0) {
+      e.burningBodyT -= dt;
+      if (Math.random() < dt * 14) addParticles(e.x + rand(-30, 30), e.y + rand(-30, 30), '#ff8a3a', 2, 140);
+      if (Math.abs(hero.x - e.x) < 120 && Math.abs(hero.y - e.y) < 110) {
+        e.burnTick2 = (e.burnTick2 || 0) - dt;
+        if (e.burnTick2 <= 0) {
+          e.burnTick2 = 0.5;
+          hurtHero(Math.max(1, Math.round(bossSkillDmg(R.bossDamage * 0.22))), e.x, 'burningBody');
+          applyStatus(hero, 'burn');
+        }
+      }
+      if (e.burningBodyT <= 0 && e.burnBuffApplied) {
+        e.burnBuffApplied = false;
+        e.spec = Object.assign({}, e.spec, { dmg: Math.max(1, Math.round(e.spec.dmg / 1.3)) });
+      }
+    }
+    // 三连突进
+    if (e.dashQueue > 0) {
+      e.dashT2 = (e.dashT2 || 0) - dt;
+      if (e.dashT2 <= 0) {
+        e.dashQueue--;
+        e.dashT2 = 0.5;
+        // 第二次必转向玩家，第一/第三次随机
+        var towardHero = (e.dashQueue === 1) || Math.random() < 0.5;
+        e.dashDir2 = towardHero ? Math.sign(hero.x - e.x) || 1 : (Math.random() < 0.5 ? -1 : 1);
+        e.dashT2 = 0.5;
+        e.vx = e.dashDir2 * 700;
+        e.dashRunT = 0.34;
+        addParticles(e.x, e.y, '#ff8f5e', 16, 300);
+        tone(240, 0.18, 'sawtooth', 0.06, 200);
+      }
+      if (e.dashRunT > 0) {
+        e.dashRunT -= dt;
+        e.x += e.dashDir2 * 700 * dt;
+        e.x = clamp(e.x, 60, L - 60);
+        if (Math.abs(hero.x - e.x) < e.w * 0.6 && Math.abs(hero.y - e.y) < 100 && !(e.dashHitT > 0)) {
+          e.dashHitT = 0.4;
+          hurtHero(bossSkillDmg(R.bossDamage * 1.1), e.x, 'tripleDash');
+          hero.vx = e.dashDir2 * 480; hero.vy = -300; hero.grounded = false;
+        }
+      }
+      e.dashHitT = Math.max(0, (e.dashHitT || 0) - dt);
+      if (e.dashQueue <= 0 && e.dashRunT <= 0) e.dashQueue = 0;
+      return true;
+    }
+    // 瞬移背刺
+    if (e.blinkT > 0) {
+      e.blinkT -= dt;
+      e.noDraw = true;
+      if (e.blinkT <= 0) {
+        e.noDraw = false;
+        var behind = Math.sign(hero.facing || 1) * -1;
+        e.x = clamp(hero.x + behind * 100, 60, L - 60);
+        e.y = GROUND_Y - e.h / 2;
+        e.facing = hero.x >= e.x ? 1 : -1;
+        addParticles(e.x, e.y, '#a98cff', 24, 320);
+        if (Math.abs(hero.x - e.x) < 130 && Math.abs(hero.y - e.y) < 110) {
+          hurtHero(bossSkillDmg(R.bossDamage * 1.5), e.x, 'blinkBackstab');
+        }
+        shake = Math.max(shake, 0.35);
+        tone(880, 0.2, 'sine', 0.06, 400);
+      }
+      return true;
+    }
+    // 遁地
+    if (e.burrowT > 0) {
+      e.burrowT -= dt;
+      e.invuln = Math.max(e.invuln || 0, 0.2);
+      e.noDraw = true;
+      if (e.burrowT <= 0) {
+        e.noDraw = false;
+        e.x = clamp(hero.x + rand(-70, 70), 60, L - 60);
+        e.y = GROUND_Y - e.h / 2;
+        addParticles(e.x, GROUND_Y - 10, '#b08a5a', 26, 340);
+        effects.push({ kind: 'burrowBurst', x: e.x, y: GROUND_Y - 40, r: 120, life: 0.5, t: 0, hit: false, dmg: bossSkillDmg(R.bossDamage * 1.2) });
+        shake = Math.max(shake, 0.45);
+        tone(180, 0.3, 'sawtooth', 0.07, 80);
+      }
+      return true;
+    }
+    // 高台跳跃：停留 3 秒，只放远程技
+    if (e.highPerchT > 0) {
+      e.highPerchT -= dt;
+      e.x += Math.sign(e.perchTargetX - e.x) * 220 * dt;
+      e.y += (e.perchTargetY - e.y) * Math.min(1, dt * 6);
+      e.vx = 0;
+      e.perchLock = true;
+      if (e.highPerchT <= 0) { e.perchLock = false; e.rangedBuff = 1; e.jumping = false; e.grounded = false; }
+      return true;
+    }
+    return false;
+  }
+
   function updateBigBoss(e, dt, d) {
     // 出场准备期：不动、不出手，等倒计时结束
     if (e.introLock > 0) { e.vx = 0; return; }
+    // —— 新技能自身的状态机（对所有 Boss 通用，放在最前面优先级最高）——
+    if (updateBossSkillState(e, dt)) return;
     // 体型 3 倍的 Boss 落回地面：站到平台上玩家就打不到了（会卡死一局）
     if (!e.isFlyBoss && !e.jumping && e.y + e.h / 2 < GROUND_Y - 12) {
       e.y = GROUND_Y - e.h / 2; e.vy = 0; e.grounded = true;
@@ -6661,10 +6890,17 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       }
     }
     if (e.skillCd <= 0 && e.skills && e.skills.length && !(e.telT > 0)) {
-      // 狂暴期间技能触发频次降低 40%（间隔 ×1/0.6 ≈ 1.67 倍）
+      // 节拍：正常 2.8 秒一次，二阶段 1.3 秒一次（狂暴再降 40% 频次）
       var cdMul = bossEnraged(e) ? 1 / 0.6 : 1;
-      e.skillCd = (1.5 + Math.random() * 0.9) * cdMul;
-      var sk = pickBossSkill(e.skills);
+      e.skillCd = (e.phase2 ? 1.3 : 2.8) * cdMul;
+      var pickPool = e.skills;
+      // 高台停留期间只放远程技
+      if (e.perchLock) {
+        var ranged = e.skills.filter(function (k2) { return hasTag(k2, 'barrage') || hasTag(k2, 'control'); });
+        if (ranged.length) pickPool = ranged;
+      }
+      var sk = pickBossSkill(pickPool);
+      bossRangedBuff = (e.perchLock && (hasTag(sk, 'barrage') || hasTag(sk, 'control'))) ? 1.2 : 1;
       // 已经金刚不坏就不再续，避免无限免疫
       if (sk === 'diamondBody' && e.invuln > 0) sk = 'rage';
       enemyTelegraph(e, 0.45, function (en, s2) { castBigSkill(en, s2); }, sk);
@@ -6674,7 +6910,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 大 BOSS 随机技能：陨石 / 冲击波 / 召唤 / 跳砸 / 狂暴
   // Boss 技能对主角的伤害系数：整体 -20%
   var BOSS_SKILL_DMG_MUL = 0.64;   // 相对最初版本共降低 36%，即再降 20%
-  function bossSkillDmg(base) { return Math.max(1, Math.round(base * BOSS_SKILL_DMG_MUL)); }
+  function bossSkillDmg(base) {
+    var v = base * BOSS_SKILL_DMG_MUL;
+    if (typeof bossRangedBuff !== 'undefined' && bossRangedBuff > 1) v *= bossRangedBuff;
+    return Math.max(1, Math.round(v));
+  }
+  var bossRangedBuff = 1;
   // Boss 是否处于狂暴
   function bossEnraged(e) { return !!(e && e.rageT > 0); }
   // 技能全局限次：枯木逢春每关最多放 2 次
@@ -6700,7 +6941,135 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return avail[Math.floor(Math.random() * avail.length)];
   }
 
+
+  // ===== 三连突进：连续三次冲刺，每次间隔 0.5 秒、速度 700；第二次必转向玩家 =====
+  function castTripleDash(e) {
+    e.dashQueue = 3;
+    e.dashT2 = 0;
+    e.dashHits = {};
+    say('三连突进！', '#ff8f5e', 1.4);
+    shake = Math.max(shake, 0.25);
+  }
+
+  // ===== 滚石阵：三块大石头从右侧滚进来，越滚越快；撞到平台边缘会弹一下 =====
+  function castRollingStones(e) {
+    for (var rs = 0; rs < 3; rs++) {
+      effects.push({
+        kind: 'rollingStone', x: cam.x + VIEW_W + 120 + rs * 150, y: cam.y + 120 - rs * 40,
+        vx: -420, vy: 260, r: 40, dmg: bossSkillDmg(e.spec.dmg * 1.1),
+        life: 6, t: 0, delay: rs * 0.35, spin: 0, bounced: {}, hitHero: false
+      });
+    }
+    say('滚石阵！', '#c9a37a', 1.4);
+    shake = Math.max(shake, 0.3);
+  }
+
+  // ===== 塌方：随机 8 个落点掉土块，0.5 秒阴影预警，砸中扣血 + 短暂眩晕 =====
+  function castCaveIn(e) {
+    for (var cv = 0; cv < 8; cv++) {
+      effects.push({
+        kind: 'caveBlockDrop', x: clamp(hero.x + rand(-520, 520), cam.x + 60, cam.x + VIEW_W - 60),
+        y: cam.y + 40, r: 46, dmg: bossSkillDmg(e.spec.dmg * 0.9),
+        life: 1.6, t: 0, delay: 0.5 + cv * 0.12, hit: false
+      });
+    }
+    say('塌方！', '#b08a5a', 1.4);
+    shake = Math.max(shake, 0.35);
+  }
+
+  // ===== 扇形水枪：9 发扇形（二阶段 15 发），命中迟缓 =====
+  function castWaterFan(e) {
+    var n = e.phase2 ? 15 : 9;
+    for (var wf2 = 0; wf2 < n; wf2++) {
+      var t2 = n === 1 ? 0.5 : wf2 / (n - 1);
+      var ang = (-Math.PI / 4) + t2 * (Math.PI / 2);   // ±45°
+      projectiles.push({
+        kind: 'waterShot', x: e.x + e.facing * 30, y: e.y - 12,
+        vx: Math.cos(ang) * 520 * e.facing, vy: Math.sin(ang) * 520,
+        r: 13, dmg: bossSkillDmg(e.spec.dmg * 0.55), life: 2.2, gravity: 260,
+        status: 'slow', statusT: 2, hits: {}, facing: e.facing, born: 0, enemyOwned: true
+      });
+    }
+    say('扇形水枪！', '#7fd4ff', 1.4);
+    tone(620, 0.3, 'sine', 0.07, 900);
+  }
+
+  // ===== 复活旧敌：拉起 3 只本关已解锁的怪，血量 50% =====
+  function castReviveOld(e) {
+    var pool = (run.unlocked && run.unlocked.length) ? run.unlocked.slice() : ['grass'];
+    for (var rv = 0; rv < 3; rv++) {
+      var tp3 = pool[Math.floor(Math.random() * pool.length)] || 'grass';
+      var ex3 = clamp(e.x + rand(-220, 220), 80, L - 80);
+      var nu3 = spawnEnemy(tp3, ex3);
+      nu3.hp = Math.max(1, Math.round(nu3.maxHp * 0.5));
+      nu3.maxHp = Math.max(nu3.hp, nu3.maxHp);
+      effects.push({ kind: 'reviveRise', x: ex3, y: GROUND_Y - 20, life: 0.7, t: 0 });
+      addParticles(ex3, GROUND_Y - 20, '#9dffb0', 16, 260);
+    }
+    say('复活旧敌！', '#9dffb0', 1.5);
+    tone(300, 0.4, 'sine', 0.06, 600);
+  }
+
+  // ===== 瞬移背刺（大 Boss 专属）：消失 0.6 秒后出现在玩家身后 100px，一刀 150% =====
+  function castBlinkBackstab(e) {
+    e.blinkT = 0.6;
+    e.blinkFrom = { x: e.x, y: e.y };
+    addParticles(e.x, e.y, '#8a5ad8', 20, 300);
+    say('瞬移背刺！', '#a98cff', 1.3);
+    tone(700, 0.25, 'sine', 0.06, 200);
+  }
+
+  // ===== 遁地（近战类专属）：潜入 1.2 秒不可选中，从玩家脚边钻出，AOE 120 =====
+  function castBurrow(e) {
+    e.burrowT = 1.2;
+    e.burrowFrom = { x: e.x, y: e.y };
+    e.invuln = Math.max(e.invuln || 0, 1.2);
+    addParticles(e.x, GROUND_Y - 10, '#8a6a3a', 22, 300);
+    say('遁地！', '#b08a5a', 1.3);
+    tone(200, 0.5, 'sawtooth', 0.07, 90);
+  }
+
+  // ===== 高台跳跃：跳到附近最高平台，停留 3 秒，期间只放远程技且伤害 +20% =====
+  function castHighJump(e) {
+    var best = null, bestY = 1e9;
+    for (var pf = 0; pf < platforms.length; pf++) {
+      var pl = platforms[pf];
+      if (Math.abs(pl.x + (pl.w || 0) / 2 - e.x) > 900) continue;
+      if (pl.y < bestY) { bestY = pl.y; best = pl; }
+    }
+    var tx = best ? (best.x + (best.w || 120) / 2) : (e.x + e.facing * 260);
+    e.highPerchT = 3.0;
+    e.perchTargetX = clamp(tx, 80, L - 80);
+    e.perchTargetY = best ? (best.y - e.h / 2) : (GROUND_Y - e.h / 2 - 220);
+    e.jumping = true; e.grounded = false;
+    e.vy = -Math.max(700, Math.abs(e.perchTargetY - e.y) * 2.2);
+    e.vx = Math.sign(e.perchTargetX - e.x) * 260;
+    e.rangedBuff = 1.2;
+    say('高台跳跃！', '#ffe066', 1.4);
+    tone(560, 0.3, 'triangle', 0.06, 1200);
+  }
+
+  // ===== 浴火焚身：全身着火 8 秒，近身 120px 持续灼烧，攻击力 +30% =====
+  function castBurningBody(e) {
+    e.burningBodyT = 8.0;
+    e.spec = Object.assign({}, e.spec, { dmg: Math.round(e.spec.dmg * 1.3) });
+    e.burnBuffApplied = true;
+    addParticles(e.x, e.y, '#ff8a3a', 30, 380);
+    say('浴火焚身！', '#ff8a3a', 1.6);
+    shake = Math.max(shake, 0.35);
+    tone(180, 0.5, 'sawtooth', 0.08, 90);
+  }
+
   function castBigSkill(e, sk) {
+    if (sk === 'rollingStones') return castRollingStones(e);
+    if (sk === 'caveIn') return castCaveIn(e);
+    if (sk === 'waterFan') return castWaterFan(e);
+    if (sk === 'reviveOld') return castReviveOld(e);
+    if (sk === 'tripleDash') return castTripleDash(e);
+    if (sk === 'blinkBackstab') return castBlinkBackstab(e);
+    if (sk === 'burrow') return castBurrow(e);
+    if (sk === 'highJump') return castHighJump(e);
+    if (sk === 'burningBody') return castBurningBody(e);
     if (sk === 'meteor') {
       for (var i = 0; i < 5; i++) {
         projectiles.push({
@@ -7462,8 +7831,63 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
   // 预留：第 6 关起再给大 Boss 叠词条 / 元素变种（现在只占位，不启用）
   var BIG_BOSS_MODS = [];   // 例：'rage' / 'shield' / 'summon'
 
+  // 技能标签：地面压制 / 弹幕 / 位移 / 召唤 / 控制
+  var SKILL_TAGS = {
+    meteor: ['barrage'], meteorStorm: ['barrage'], tripleWave: ['barrage'],
+    shockWave: ['ground'], earthFire: ['ground'], mudField: ['ground'], spikeTrap: ['ground'],
+    rollingStones: ['ground'], caveIn: ['ground'],
+    waterFan: ['barrage', 'control'], coldWind: ['control'], thunderStrike: ['control'],
+    summon: ['summon'], reviveOld: ['summon'], reviveTree: ['summon', 'selfbuff'],
+    leapSlam: ['move'], skyCleave: ['move'], tripleDash: ['move'], blinkBackstab: ['move'],
+    burrow: ['move'], highJump: ['move', 'barrage'],
+    rage: ['selfbuff'], diamondBody: ['selfbuff'], burningBody: ['selfbuff'],
+    dragonPhoenix: ['move', 'control']
+  };
+  function skillTags(k) { return SKILL_TAGS[k] || []; }
+  function hasTag(k, tag) { return skillTags(k).indexOf(tag) >= 0; }
+
   var BIG_SKILL_POOL = ['meteor', 'shockWave', 'summon', 'leapSlam', 'rage',
-    'earthFire', 'thunderStrike', 'coldWind', 'diamondBody', 'mudField', 'spikeTrap', 'skyCleave', 'reviveTree', 'dragonPhoenix'];
+    'earthFire', 'thunderStrike', 'coldWind', 'diamondBody', 'mudField', 'spikeTrap', 'skyCleave', 'reviveTree', 'dragonPhoenix',
+    'rollingStones', 'caveIn', 'waterFan', 'reviveOld', 'tripleDash', 'blinkBackstab', 'burrow', 'highJump', 'burningBody'];
+  var MINI_SKILL_POOL = ['shockWave', 'leapSlam', 'rage', 'earthFire', 'thunderStrike', 'coldWind', 'diamondBody',
+    'mudField', 'spikeTrap', 'skyCleave', 'summon', 'rollingStones', 'caveIn', 'tripleDash', 'burrow', 'highJump'];
+
+  // 小 Boss：2–3 个，必带 1 个地面压制 + 1 个位移，不能两个都是弹幕
+  function rollMiniSkills() {
+    var ground = MINI_SKILL_POOL.filter(function (k) { return hasTag(k, 'ground'); });
+    var moveS = MINI_SKILL_POOL.filter(function (k) { return hasTag(k, 'move'); });
+    var rest = MINI_SKILL_POOL.filter(function (k) { return !hasTag(k, 'ground') && !hasTag(k, 'move'); });
+    var out = [];
+    if (ground.length) out.push(ground[Math.floor(Math.random() * ground.length)]);
+    if (moveS.length) {
+      var mv = moveS[Math.floor(Math.random() * moveS.length)];
+      if (out.indexOf(mv) < 0) out.push(mv);
+    }
+    var extra = Math.random() < 0.5 ? 1 : 0;
+    for (var ex2 = 0; ex2 < extra && rest.length; ex2++) {
+      var pick2 = rest.splice(Math.floor(Math.random() * rest.length), 1)[0];
+      if (out.indexOf(pick2) < 0) out.push(pick2);
+    }
+    return out.slice(0, 3);
+  }
+
+  // 大 Boss：5 个，至少 1 召唤 + 1 位移 + 1 控制
+  function rollBigSkills() {
+    var out = [];
+    function takeOne(tag) {
+      var pool = BIG_SKILL_POOL.filter(function (k) { return hasTag(k, tag) && out.indexOf(k) < 0; });
+      if (pool.length) out.push(pool[Math.floor(Math.random() * pool.length)]);
+    }
+    takeOne('summon');
+    takeOne('move');
+    takeOne('control');
+    takeOne('ground');
+    var rest = BIG_SKILL_POOL.filter(function (k) { return out.indexOf(k) < 0; });
+    while (out.length < 5 && rest.length) {
+      out.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+    }
+    return out.slice(0, 5);
+  }
   // 大 BOSS：小 Boss 的 3 倍强度 + 随机 2~3 个攻击技能
   // 先起 15 秒倒计时，真正的大 Boss 等倒计时结束才刷新出来
   function spawnBigBoss(x) {
@@ -7527,17 +7951,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     }
     bb.spec = Object.assign({}, bb.spec, { dmg: Math.round(bb.spec.dmg * 1.8) });
     if (btype === 'meimo') { bb.cloneCd = 5; bb.bigCd = 3; }   // 魅魔大 Boss 会召分身
-    var pool = BIG_SKILL_POOL.slice();
     bb.skills = [];
     // 黑山老妖当大 Boss：必定带「枯木逢春」，其余照常随机
     if (btype === 'heishan') {
       pool = pool.filter(function (k) { return k !== 'reviveTree'; });
       bb.skills.push('reviveTree');
     }
-    var n = 5;   // 大 Boss 每次随机 5 个技能
-    for (var i = 0; i < n && pool.length; i++) {
-      bb.skills.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    }
+    bb.skills = rollBigSkills();   // 大 Boss 5 个：必带召唤 + 位移 + 控制
     // 保证它开场就会放出来：第一次技能优先挑枯木逢春
     if (btype === 'heishan') bb.firstSkill = 'reviveTree';
     bb.skillCd = 0.8;
@@ -10573,6 +10993,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
   // 敌人（含变种色光、状态特效、血条）
   function drawEnemy(e) {
+    if (e.noDraw) return;
     var s = e.type === 'boss' ? BOSS_DRAW
       : (e.isClone ? ENEMY_DRAW * 1.5
         : (e.bigBoss ? ENEMY_DRAW * 2.2
@@ -10584,6 +11005,24 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     ctx.fillStyle = 'rgba(20,40,20,' + shadowA + ')';
     ctx.beginPath(); ctx.ellipse(e.x, GROUND_Y - 2, s * (e.isBoss ? 0.3 : 0.28), 8, 0, 0, TAU); ctx.fill();
     drawEnemyTelegraph(e);
+    // 浴火焚身：身上冒火
+    if (e.burningBodyT > 0) {
+      ctx.save();
+      for (var fb = 0; fb < 5; fb++) {
+        var fx2 = e.x + Math.sin(elapsed * 6 + fb * 1.7) * (e.w * 0.35);
+        var fh2 = 34 + Math.sin(elapsed * 9 + fb) * 14;
+        var fg2 = ctx.createLinearGradient(fx2, e.y + e.h * 0.4, fx2, e.y + e.h * 0.4 - fh2);
+        fg2.addColorStop(0, 'rgba(255,120,40,0.9)');
+        fg2.addColorStop(1, 'rgba(255,220,120,0)');
+        ctx.fillStyle = fg2;
+        ctx.beginPath();
+        ctx.moveTo(fx2 - 12, e.y + e.h * 0.42);
+        ctx.quadraticCurveTo(fx2 - 4, e.y + e.h * 0.42 - fh2 * 0.6, fx2, e.y + e.h * 0.42 - fh2);
+        ctx.quadraticCurveTo(fx2 + 6, e.y + e.h * 0.42 - fh2 * 0.5, fx2 + 12, e.y + e.h * 0.42);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
     ctx.translate(e.x, e.y + e.h * 0.42);
     ctx.scale(e.facing, 1);
     if (e.rolling) { ctx.rotate((e.flip || 0) * e.facing); }
@@ -10972,6 +11411,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
         ctx.globalAlpha = 1;
         ctx.fillStyle = '#c8ffb0';
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.6, 0, TAU); ctx.fill();
+      } else if (p.kind === 'waterShot') {
+        var wsG = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.r * 1.3);
+        wsG.addColorStop(0, 'rgba(230,250,255,0.95)');
+        wsG.addColorStop(0.6, 'rgba(120,200,255,0.85)');
+        wsG.addColorStop(1, 'rgba(80,160,240,0)');
+        ctx.fillStyle = wsG;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.3, 0, TAU); ctx.fill();
       } else if (p.kind === 'bubble') {
         // 肥皂泡
         var bg2 = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, 2, p.x, p.y, p.r);
@@ -12681,7 +13127,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
 
       ctx.font = 'bold ' + Math.min(26, cssW * 0.032) + 'px "Microsoft YaHei", sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillText('横屏动作闯关 · 无限流肉鸽：开局赤手空拳，武器全靠打怪掉', cssW / 2, cssH * 0.3 + Math.min(48, cssW * 0.05));
+      ctx.fillText('横屏动作闯关 · 无限流肉鸽：开局随机一把武器，越打越换新武器', cssW / 2, cssH * 0.3 + Math.min(48, cssW * 0.05));
 
       ctx.font = Math.min(16, cssW * 0.018) + 'px "Microsoft YaHei", sans-serif';
       ctx.fillStyle = 'rgba(255,246,200,0.85)';
