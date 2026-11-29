@@ -13050,15 +13050,21 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
           var ph2 = ((elapsed * 0.5 + ua2 * 0.25) % 1);
           var ay2 = ud2.y0 + (ud2.y1 - ud2.y0) * ph2;
           var ax2 = ud2.x + Math.sin(elapsed * 2 + ua2 * 1.7) * hu * 0.24;
-          ctx.globalAlpha = (1 - ph2) * 0.95;
+          ctx.globalAlpha = (1 - ph2) * 0.98;
+          // 先画深/亮描边打底，再用鲜艳色覆盖，亮暗地图上都立得住
           ctx.strokeStyle = upc.trim;
-          ctx.lineWidth = 8;
+          ctx.lineWidth = 10;
           ctx.beginPath(); ctx.moveTo(ax2, ay2); ctx.lineTo(ax2, ay2 - 22); ctx.stroke();
-          ctx.lineWidth = 4.5;
-          ctx.strokeStyle = upc.css(1);
           ctx.beginPath();
-          ctx.moveTo(ax2, ay2 - 22); ctx.lineTo(ax2 - 7, ay2 - 13);
-          ctx.moveTo(ax2, ay2 - 22); ctx.lineTo(ax2 + 7, ay2 - 13);
+          ctx.moveTo(ax2, ay2 - 24); ctx.lineTo(ax2 - 10, ay2 - 12);
+          ctx.moveTo(ax2, ay2 - 24); ctx.lineTo(ax2 + 10, ay2 - 12);
+          ctx.stroke();
+          ctx.strokeStyle = upc.css(1);
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(ax2, ay2); ctx.lineTo(ax2, ay2 - 21); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ax2, ay2 - 23); ctx.lineTo(ax2 - 7, ay2 - 13);
+          ctx.moveTo(ax2, ay2 - 23); ctx.lineTo(ax2 + 7, ay2 - 13);
           ctx.stroke();
         }
         ctx.restore();
@@ -15555,8 +15561,37 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
     return out;
   }
 
-  function buildDebugPanel() {
-    if (!debugWanted()) return;
+  // 调试台：局内换角色（自动解锁、重置血上限与 A 槽武器）
+  function dbgSwitchHero(id) {
+    if (!HERO_DEFS[id]) return;
+    curHero.id = id;
+    if (SAVE) {
+      if (SAVE.unlocked.heroes.indexOf(id) < 0) SAVE.unlocked.heroes.push(id);
+      SAVE.hero.id = id;
+      SAVE.hero.outfit = (SAVE.heroes[id] && SAVE.heroes[id].outfit) || 'default';
+      curHero.outfit = SAVE.hero.outfit;
+      writeSave();
+    }
+    var df = heroDef(id);
+    hero.maxHp = df.hp;
+    hero.hp = hero.maxHp;
+    hero.sizeMul = df.sizeMul;
+    hero.spdMul = df.spdMul;
+    hero.weaponA = df.weaponA;
+    hero.weaponB = '';
+    hero.weaponSlot = 'A';
+    hero.weapon = df.weaponA;
+    hero.comboIdx = 0;
+    hero.attackLock = 0;
+    hero.milkFloodT = 0; hero.milkSuckT = 0; hero.fastManT = 0; hero.catapultT = 0;
+    hero.beamTargets = [];
+    addFloater(hero.x, hero.y - 100, '切换到 ' + df.name, '#9dffb0', true);
+    say('调试：换成 ' + df.name + '（' + WEAPONS[df.weaponA].name + '）', '#9dffb0', 1.6);
+    // 同步下拉框到当前武器
+    try { if ($('dbg-weapon')) $('dbg-weapon').value = df.weaponA; } catch (e) {  }
+  }
+
+  function buildDebugPanel() {    if (!debugWanted()) return;
     DEBUG.on = true;
     var css = 'position:fixed;left:8px;top:8px;width:286px;max-height:94vh;overflow-y:auto;z-index:99999;' +
       'background:rgba(10,14,20,.93);color:#dfe7f2;font:12px/1.6 "Microsoft YaHei",monospace;' +
@@ -15570,6 +15605,12 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       '<span style="opacity:.6;cursor:pointer" id="dbg-swap">⇄ 换边</span>' +
       '<span style="opacity:.55;cursor:pointer" id="dbg-min">收起 F11</span></div>';
     h += '<div id="dbg-info" style="opacity:.8;margin-bottom:8px;white-space:pre-line">--</div>';
+
+    h += '<div style="color:#8fe3ff;margin-top:6px">角色</div>' +
+      '<div style="' + row + '"><select id="dbg-hero" style="' + sel + '">' +
+      HERO_ORDER.map(function (k) { return '<option value="' + k + '">' + HERO_DEFS[k].name + '（' + WEAPONS[HERO_DEFS[k].weaponA].name + '）</option>'; }).join('') +
+      '</select>' +
+      '<button id="dbg-hero-set" style="' + btn + '">切换</button></div>';
 
     h += '<div style="color:#8fe3ff;margin-top:6px">武器</div>' +
       '<div style="' + row + '"><select id="dbg-weapon" style="' + sel + '">' + dbgOpts(WEAPONS, function (w) { return w.name; }) + '</select>' +
@@ -15686,6 +15727,7 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       if (box.style.left === 'auto') { box.style.left = '8px'; box.style.right = 'auto'; }
       else { box.style.left = 'auto'; box.style.right = '8px'; }
     };
+    $('dbg-hero-set').onclick = function () { dbgSwitchHero($('dbg-hero').value); };
     $('dbg-weapon-set').onclick = function () { equipWeapon($('dbg-weapon').value); say('装上 ' + WEAPONS[$('dbg-weapon').value].name, '#ffe98a', 1.2); };
     var doSpawn = function (n) {
       var t = $('dbg-enemy').value;
@@ -15756,8 +15798,13 @@ var musicOn = true, sfxOn = true;   // 音乐 / 音效开关
       var alive = 0;
       for (var i = 0; i < enemies.length; i++) if (!enemies[i].dead) alive++;
       DEBUG.info.textContent = '第 ' + run.stage + ' 关 · 营地 ' + ((run.camps || []).length) + ' · 敌人 ' + alive +
-        '\nhero x ' + Math.round(hero.x) + '/' + L + ' · hp ' + Math.round(hero.hp) + ' · 气 ' + Math.round(hero.ki) +
+        '\n' + heroDef(curHero.id).name + ' · x ' + Math.round(hero.x) + '/' + L + ' · hp ' + Math.round(hero.hp) + ' · 气 ' + Math.round(hero.ki) +
         '\nfps ' + fps + ' · Boss ' + (bossRef ? bossLabel(bossRef) : '无');
+      // 下拉框跟随当前角色
+      try {
+        var hsel = $('dbg-hero');
+        if (hsel && hsel.value !== curHero.id) hsel.value = curHero.id;
+      } catch (e) {  }
     }, 250);
     DEBUG.ready = true;
   }
